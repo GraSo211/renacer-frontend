@@ -1,0 +1,76 @@
+
+.background{
+    background-image: url("../public/images/bosque.webp");
+}
+
+
+
+.fadeLeft{
+    animation: fadeLeft linear both ;
+    animation-timeline: view();
+    animation-range: 0 20%;
+    
+
+}
+
+@keyframes fadeLeft {
+    from{
+        transform: translateX(-40px);
+    }to{
+        transform: translateX(0px);
+    }
+    
+}
+
+.fadeIn{
+    animation: fadeIn  linear both ;
+    animation-timeline: view();
+    animation-range: 0 20%;
+
+}
+
+@keyframes fadeIn {
+    0%{
+        transform: translateY(100px);
+        opacity: 0;
+    }50%{
+        
+        opacity: 0.3;
+    }100%{
+        transform: translateY(0px);
+        opacity: 1;
+    }
+    
+}
+
+.fadeRight{
+    animation: fadeRight  linear both;
+    animation-timeline: view();
+    animation-range: 0 20%;
+}
+
+@keyframes fadeRight {
+    from{
+        transform: translateX(40px);
+    }to{
+        transform: translateX(0px);
+    }
+    
+}
+
+
+.fadeUp{
+    animation: fadeUp linear both;
+    animation-timeline: view();
+    animation-range: 0 25%;
+}
+
+@keyframes fadeUp {
+    from{
+        transform: translateY(100px);
+        opacity: 0;
+    }to{
+        transform: translateY(0px);
+        opacity: 1;
+    }
+}
