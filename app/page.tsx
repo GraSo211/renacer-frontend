@@ -78,7 +78,7 @@ export default function Home() {
                 <div
                     className={`${styles.background}  flex items-center justify-center filter saturate-100 opacity-95   bg-no-repeat bg-fixed bg-cover w-full bg-center min-h-96`}
                 >
-                    <h2 className="text-white [text-shadow:_2px_2px_0_black] text-center w-3/4 hd:w-full hd:text-xl full-hd:text-2xl 2k:text-3xl">
+                    <h2 className="text-white [text-shadow:_2px_2px_0_black] text-center w-3/4 xl:w-full xl:text-xl ">
                         Enciende la esencia espiritual con fragancias que iluminan el corazón
                     </h2>
                 </div>
@@ -88,16 +88,16 @@ export default function Home() {
                 <div className="w-3/5 min-h-full flex flex-col gap-8 items-center  mt-7">
                     {/*ACA ESTA EL TITULO DE LAS CATEGORIAS */}
                     <div className="flex flex-col justify-center items-center gap-2">
-                        <h1 className={` hd:text-2xl full-hd:text-3xl 2k:text-4xl  `}>Categorias</h1>
-                        <span className="h-[1px] bg-black w-10 full-hd:w-16 2k:w-20 2k:h-[2px]"></span>
+                        <h1 className={` xl:text-2xl  `}>Categorias</h1>
+                        <span className="h-[1px] bg-black w-10  "></span>
                     </div>
 
                     {/*ACA ESTAN LAS CATEGORIAS */}
-                    <div className={` w-10/12 grid  place-items-center mb-10 grid-cols-1 gap-5  hd:grid-cols-3  `}>
+                    <div className={` w-10/12 grid  place-items-center mb-10 grid-cols-1 gap-5  xl:grid-cols-3  `}>
                         <div>
                             <Link
                                 href={"/productos/envase"}
-                                className={`${styles.fadeUp} w-48 aspect-square   flex justify-center items-center  bg-vela-c bg-cover hd:hover:before:content-['Velas_en_Envase'] hd:hover:before:text-center  hd:hover:before:flex hd:hover:before:items-center hover:before:justify-center  hd:hover:before:text-white hd:hover:before:w-full hd:hover:before:h-full hd:hover:before:content-center hd:hover:before:backdrop-blur-sm hd:hover:before:text-4xl full-hd:hover:before:text-5xl full-hd:w-72   2k:hover:before:text-6xl  2k:w-96 `}
+                                className={`${styles.fadeUp} w-48 aspect-square   flex justify-center items-center  bg-vela-c bg-cover xl:hover:before:content-['Velas_en_Envase'] xl:hover:before:text-center  xl:hover:before:flex xl:hover:before:items-center hover:before:justify-center  xl:hover:before:text-white xl:hover:before:w-full xl:hover:before:h-full xl:hover:before:content-center xl:hover:before:backdrop-blur-sm xl:hover:before:text-4xl full-hd:hover:before:text-5xl full-hd:w-72   2k:hover:before:text-6xl  2k:w-96 `}
                             ></Link>
                             <h3 className="text-center hd:hidden">Velas en envase</h3>
                         </div>
