@@ -128,14 +128,14 @@ export default function Page({ params }: Props) {
                 <h1 className="font-bold antialiased text-xl   ">{product?.name.toUpperCase()}</h1>
 
                 {/* Categoria  */}
-                <h2 className="font-bold text-lg ">{product?.category}</h2>
+                <h2 className="font-bold  text-base ">{product?.category}</h2>
 
                 {/* Precio */}
-                <p className="text-red-600 text-lg  font-bold ">$ {product?.price}</p>
+                <p className="text-red-600 text-base  font-bold ">$ {product?.price}</p>
 
                 {/* Selector Color */}
-                <p className="font-bold text-base full-hd:text-lg 2k:text-xl">Color</p>
-                <div className="flex flex-row   w-4/5 gap-1 hd:w-full">
+                <p className="font-bold text-base ">Color</p>
+                <div className="flex flex-row   w-4/5 gap-1 xl:w-full">
                     <select
                         onChange={(e) => {
                             setColorSeleccionado(e.currentTarget.value);
@@ -156,7 +156,7 @@ export default function Page({ params }: Props) {
                 </div>
 
                 {/* Selector Aroma */}
-                <p className="font-bold text-base full-hd:text-lg 2k:text-xl">Aroma</p>
+                <p className="font-bold text-base ">Aroma</p>
                 
                 <select
                     onChange={(e) => {
@@ -173,7 +173,7 @@ export default function Page({ params }: Props) {
                 </select>
 
                 {/* Selector Cantidad */}
-                <p className="font-bold text-base full-hd:text-lg 2k:text-xl ">Cantidad:</p>
+                <p className="font-bold text-base  ">Cantidad:</p>
                 <QuantitySelector setCantProducts={setCantproducts} ></QuantitySelector>
 
                 {/* Agregar al Carro*/}
@@ -182,7 +182,7 @@ export default function Page({ params }: Props) {
                                     if (product) agregarAlCarrito(product.id, product.name, product.category, product.image, colorSeleccionado, aromaSeleccionado, cantproducts, product.price);
                                 }}*/
                     onClick={()=>addProductToCart(product!)}
-                    className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center text-xs hover:bg-blue-500 hd:text-sm full-hd:text-base 2k:text-xl"
+                    className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center text-xs text-white hover:bg-blue-500 xl:text-base"
                 >
 
                     <MdAddShoppingCart size={25} className="mr-2" />
@@ -197,8 +197,8 @@ export default function Page({ params }: Props) {
 
             <div className="col-span-full  bg-gray-200 h-[1px] "></div>
 
-            <div className="col-span-full grid-cols-3 flex flex-col text-left w-4/5 hd:w-full">
-                <h3 className="text-2xl hd:text-4xl">Instrucciones de uso</h3>
+            <div className="col-span-full grid-cols-3 flex flex-col text-left w-4/5 xl:w-full">
+                <h3 className="text-2xl xl:text-4xl">Instrucciones de uso</h3>
                 <p>
                     Aconsejamos como primer uso, encender la vela un aproximado de 3 horas o hasta que la pileta de cera derretida llegue hasta los bordes. Esto hace que la vida promedio de la vela
                     dura mas, y que su posterior quemado sea correcto evitando el efecto tunel.

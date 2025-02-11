@@ -14,11 +14,11 @@ export default function Cartel({ titulo, texto, children }: Props) {
                {children}
                 <div className="w-3/4 flex  gap-2 flex-col items-start flex-1">
                     <div className="gap-1 w-full flex flex-col items-start justify-start">
-                        <h2 className="w-1/4 font-bold  xl:w-full xl:text-sm ">{titulo}</h2>
+                        <h2 className="w-1/4 font-bold  xl:w-full xl:text-sm 2xl:text-xl ">{titulo}</h2>
                         <div className="h-px  bg-gray-200 hidden xl:block w-1/4"></div>
                     </div>
 
-                    <p className=" w-3/4   text-balance xl:w-full xl:text-xs  ">{texto}</p>
+                    <p className=" w-3/4   text-balance xl:w-full xl:text-xs 2xl:text-lg  ">{texto}</p>
                 </div>
             </div>
         </article>

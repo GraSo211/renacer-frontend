@@ -2,11 +2,15 @@
 @tailwind components;
 @tailwind utilities;
 
-body{
-  background-color: white; /* Color de fondo */
+
+:root {
+  --font-montserrat: 'Montserrat', sans-serif;
 }
 
-
+body {
+  background-color: white; 
+  font-family: var(--font-montserrat);
+}
 
 @layer utilities {
   .text-balance {

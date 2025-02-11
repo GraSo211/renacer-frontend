@@ -6,7 +6,7 @@ import { IoCardOutline } from "react-icons/io5";
 export default function page() {
     return (
         <div className="flex  flex-col p-4 gap-5">
-            <h1 className={`font-bold  text-4xl   `}>Pedidos</h1>
+            <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Pedidos</h1>
 
             <div className="mb-10 bg-sky-400">
                 <table className="min-w-full  ">

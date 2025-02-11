@@ -62,7 +62,7 @@ export default function Page({ params }: Props) {
     return (
         <div className="flex justify-center items-center  px-10 sm:px-0">
             <div className="flex flex-col  ">
-                <h1 className={`font-bold  text-4xl `}>Pedido #{id}</h1>
+                <h1 className={`font-bold text-2xl  2xl:text-4xl `}>Pedido #{id}</h1>
                 <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px] ">
                     {/* Carrito */}
                     <section className="flex flex-col mt-5 ">

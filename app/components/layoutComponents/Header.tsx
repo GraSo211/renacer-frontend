@@ -38,17 +38,17 @@ export default function Header() {
 
     return (
         <header className={`${headerClass}   w-full z-50 md:h-28  top-0 `}>
-            <div className="w-full h-full flex flex-row items-center z-40 justify-around hd:justify-evenly ">
+            <div className="w-full h-full flex flex-row items-center z-40 justify-around xl:justify-evenly ">
                 <article className="flex items-center justify-center z-40 w-1/3 ">
-                    <Link style={{ backgroundImage: "url(/images/logo.svg)" }} href={"/"} className={`rounded-full bg-black bg-opacity-40 w-14 h-14 bg-cover 2k:w-20 2k:h-20 `}></Link>
+                    <Link style={{ backgroundImage: "url(/images/logo.svg)" }} href={"/"} className={`rounded-full bg-black bg-opacity-40 w-14 h-14 bg-cover 2xl:w-20 2xl:h-20 `}></Link>
                 </article>
 
                 <div className="w-1/3 text-center">
                     <Link
                         href={"/"}
-                        className={`${roboto.className} flex  flex-col   bottom-12 text-center z-40 [text-shadow:1px_1px_0_black] text-white text-2xl hd:text-5xl full-hd:text-6xl 2k:text-7xl`}
+                        className={`${roboto.className} flex  flex-col   bottom-12 text-center z-40 [text-shadow:1px_1px_0_black] text-white text-2xl xl:text-5xl 2xl:text-6xl `}
                     >
-                        Renacer <span className={`${monserrat.className} self text-xs hd:text-base full-hd:text-lg 2k:text-xl`}>Velas y Aromas</span>
+                        Renacer <span className={`${monserrat.className} self text-xs xl:text-base 2xl:text-lg `}>Velas y Aromas</span>
                     </Link>
                 </div>
                 <div className="w-1/3 flex justify-end pr-6 items-center">

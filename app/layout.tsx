@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="es">
-            <body className={` ${montserrat.variable} antialiased grid  min-h-[100dvh] grid-rows-[auto,1fr,auto]`}>
+            <body className={` ${montserrat.variable}  antialiased grid  min-h-[100dvh] grid-rows-[auto,1fr,auto]`}>
                 <Header />
                 <SideBar></SideBar>
                 {children}

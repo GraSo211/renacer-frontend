@@ -19,7 +19,7 @@ export default function Page() {
                 if (!res.ok) throw new Error("Error en la carga: " + res.statusText);
                 const data = await res.json();
                 setAromas(data);
-            } catch (error: any) {
+            } catch (error:unknown) {
                 setError("Problemas al cargar los aromas: "+ error.message || "Ocurrió un error");
                 
             } finally {
@@ -47,20 +47,20 @@ export default function Page() {
 
     return (
         <div className="flex flex-col items-center">
-            <h1 className="font-bold mt-2 hd:text-4xl full-hd:text-5xl 2k:text-6xl">Aromas</h1>
-            <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border mb-[2rem] grid-cols-1 hd:grid-cols-3">
+            <h1 className=" mt-2 font-bold text-2xl 2xl:text-4xl ">Aromas</h1>
+            <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border mb-[2rem] grid-cols-1 xl:grid-cols-3">
                 {aromas.map((aroma) => (
                     <li key={aroma.id} className="border p-2 flex flex-col items-center">
                         <div
                             style={{ backgroundImage: `url(${aroma.image})` }}
-                            className="bg-cover mb-2 rounded bg-center text-white w-52 h-52 hd:w-[250px] hd:h-[250px] full-hd:w-[400px] full-hd:h-[400px] 2k:w-[550px] 2k:h-[550px]"
+                            className="bg-cover mb-2 rounded bg-center text-white w-full h-full aspect-square"
                         >
-                            <article className="items-center text-center w-full h-full bg-opacity-50 bg-black backdrop-blur-lg opacity-0 hidden hover:opacity-100 hd:flex hd:text-lg full-hd:text-xl 2k:text-2xl">
+                            <article className="items-center text-center w-full h-full bg-opacity-50 bg-black backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:flex xl:text-lg 2xl:text-xl ">
                                 {aroma.description}
                             </article>
                         </div>
-                        <h1 className="border-t-[1px] text-center hd:text-xl full-hd:text-2xl 2k:text-3xl">{aroma.name}</h1>
-                        <article className="text-pretty text-sm text-left w-full h-full px-5 flex hd:hidden">{aroma.description}</article>
+                        <h1 className="border-t-[1px] text-center xl:text-xl 2xl:text-2xl ">{aroma.name}</h1>
+                        <article className="text-pretty text-sm text-left w-full h-full px-5 flex xl:hidden">{aroma.description}</article>
                     </li>
                 ))}
             </ul>

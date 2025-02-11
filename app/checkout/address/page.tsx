@@ -8,7 +8,7 @@ export default function page() {
 
 
       <div className="w-full  xl:w-[1000px] flex flex-col justify-center text-left">
-        <h1 className='text-2xl font-bold' >Direccion</h1>
+        <h1 className='text-2xl 2xl:text-4xl font-bold' >Direccion</h1>
         <h2 className='text-xl font-bold'>Dirección de entrega </h2>
 
         <div className="grid grid-cols-1 gap-2 sm:gap-5 sm:grid-cols-2">

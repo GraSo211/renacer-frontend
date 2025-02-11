@@ -78,7 +78,7 @@ export default function Home() {
                 <div
                     className={`${styles.background}  flex items-center justify-center filter saturate-100 opacity-95   bg-no-repeat bg-fixed bg-cover w-full bg-center min-h-96`}
                 >
-                    <h2 className="text-white [text-shadow:_2px_2px_0_black] text-center w-3/4 xl:w-full xl:text-xl ">
+                    <h2 className="text-white [text-shadow:_2px_2px_0_black] text-center w-3/4 xl:w-full xl:text-xl 2xl:text-2xl ">
                         Enciende la esencia espiritual con fragancias que iluminan el corazón
                     </h2>
                 </div>
@@ -88,7 +88,7 @@ export default function Home() {
                 <div className="w-3/5 min-h-full flex flex-col gap-8 items-center  mt-7">
                     {/*ACA ESTA EL TITULO DE LAS CATEGORIAS */}
                     <div className="flex flex-col justify-center items-center gap-2">
-                        <h1 className={` xl:text-2xl  `}>Categorias</h1>
+                        <h1 className={` xl:text-2xl 2xl:text-4xl font-bold `}>Categorias</h1>
                         <span className="h-[1px] bg-black w-10  "></span>
                     </div>
 
@@ -97,23 +97,23 @@ export default function Home() {
                         <div>
                             <Link
                                 href={"/productos/envase"}
-                                className={`${styles.fadeUp} w-48 aspect-square   flex justify-center items-center  bg-vela-c bg-cover xl:hover:before:content-['Velas_en_Envase'] xl:hover:before:text-center  xl:hover:before:flex xl:hover:before:items-center hover:before:justify-center  xl:hover:before:text-white xl:hover:before:w-full xl:hover:before:h-full xl:hover:before:content-center xl:hover:before:backdrop-blur-sm xl:hover:before:text-4xl full-hd:hover:before:text-5xl full-hd:w-72   2k:hover:before:text-6xl  2k:w-96 `}
+                                className={`${styles.fadeUp} w-48 aspect-square   flex justify-center items-center  bg-vela-c bg-cover xl:hover:before:content-['Velas_en_Envase'] xl:hover:before:text-center  xl:hover:before:flex xl:hover:before:items-center hover:before:justify-center  xl:hover:before:text-white xl:hover:before:w-full xl:hover:before:h-full xl:hover:before:content-center xl:hover:before:backdrop-blur-sm xl:hover:before:text-4xl 2xl:hover:before:text-4xl 2xl:w-80    `}
                             ></Link>
-                            <h3 className="text-center hd:hidden">Velas en envase</h3>
+                            <h3 className="text-center xl:hidden">Velas en envase</h3>
                         </div>
                         <div>
                             <Link
                                 href={"/productos/molde"}
-                                className={`${styles.fadeUp} w-48  aspect-square  flex justify-center items-center  bg-vela-m bg-cover hd:hover:before:content-['Velas_de_Molde'] hd:hover:before:text-center  hd:hover:before:flex hd:hover:before:items-center hd:hover:before:justify-center  hd:hover:before:text-white hd:hover:before:w-full hd:hover:before:h-full hd:hover:before:content-center hd:hover:before:backdrop-blur-sm hd:hover:before:text-4xl full-hd:hover:before:text-5xl full-hd:w-72   2k:hover:before:text-6xl  2k:w-96 `}
+                                className={`${styles.fadeUp} w-48  aspect-square  flex justify-center items-center  bg-vela-m bg-cover xl:hover:before:content-['Velas_de_Molde'] xl:hover:before:text-center  xl:hover:before:flex xl:hover:before:items-center xl:hover:before:justify-center  xl:hover:before:text-white xl:hover:before:w-full xl:hover:before:h-full xl:hover:before:content-center xl:hover:before:backdrop-blur-sm xl:hover:before:text-4xl 2xl:hover:before:text-4xl 2xl:w-80  `}
                             ></Link>
-                            <h3 className="text-center hd:hidden">Velas de molde</h3>
+                            <h3 className="text-center xl:hidden">Velas de molde</h3>
                         </div>
                         <div>
                             <Link
                                 href={""}
-                                className={`${styles.fadeUp} w-48 aspect-square   flex justify-center items-center  bg-esencias bg-cover hd:hover:before:content-['Esencias_Proximamente'] hd:hover:before:text-center  hd:hover:before:flex hd:hover:before:items-center hd:hover:before:justify-center  hd:hover:before:text-white hd:hover:before:w-full hd:hover:before:h-full hd:hover:before:content-center hd:hover:before:backdrop-blur-sm hd:hover:before:text-2xl full-hd:hover:before:text-3xl full-hd:w-72   2k:hover:before:text-5xl  2k:w-96 `}
+                                className={`${styles.fadeUp} w-48 aspect-square   flex justify-center items-center  bg-esencias bg-cover xl:hover:before:content-['Esencias_Proximamente'] xl:hover:before:text-center  xl:hover:before:flex xl:hover:before:items-center xl:hover:before:justify-center  xl:hover:before:text-white xl:hover:before:w-full xl:hover:before:h-full xl:hover:before:content-center xl:hover:before:backdrop-blur-sm xl:hover:before:text-2xl 2xl:hover:before:text-4xl 2xl:w-80  `}
                             ></Link>
-                            <h3 className="text-center hd:hidden">
+                            <h3 className="text-center xl:hidden">
                                 Esencias
                                 <br />
                                 Proximamente...
