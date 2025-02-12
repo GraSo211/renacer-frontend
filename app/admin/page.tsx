@@ -16,6 +16,7 @@ interface Producto {
     price: number;
 }
 
+
 import { useState, useEffect, useRef } from "react";
 
 export default function Page() {
