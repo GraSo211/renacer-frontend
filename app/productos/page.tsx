@@ -95,6 +95,7 @@ export default function Page() {
         <main className=" flex h-full flex-col items-center  justify-around ">
             <div className="relative flex flex-col justify-center items-center  xl:w-[60%] ">
                 <div className="w-full sticky   z-40 bg-white top-28 ">
+                    {/* test commit */}
                     <div className="flex flex-row  items-center  justify-between w-full  px-3 border-b mb-3 mt-5 xl:my-3">
                         <h1 className="font-bold text-2xl 2xl:text-4xl ">Productos</h1>
                         <button
