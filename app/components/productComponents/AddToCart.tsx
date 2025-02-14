@@ -1,0 +1,114 @@
+"use client";
+import React, { useEffect, useState } from "react";
+import QuantitySelector from "./QuantitySelector";
+import { MdAddShoppingCart } from "react-icons/md";
+import { useCart } from "@/app/services/cart";
+
+type ProductCart = {
+    id: string;
+    name: string;
+    category: string;
+    description: string;
+    image: string[];
+    price: number;
+    quantity: number;
+    color: string;
+    fragrance: string;
+};
+
+interface Product {
+    id: string;
+    name: string;
+    category: string;
+    description: string;
+    price: number;
+    image: string[];
+}
+
+interface Aroma {
+    id: number;
+    name: string;
+    description: string;
+    image: string;
+}
+
+export default function AddToCart() {
+    const [aromas, setAromas] = useState<Aroma[]>();
+
+    const [colorSeleccionado, setColorSeleccionado] = useState("white");
+    const [aromaSeleccionado, setAromaSeleccionado] = useState("Ninguno");
+
+    const [cantproducts, setCantproducts] = useState(1);
+    const addToCart = useCart((cart) => cart.addToCart);
+    useEffect(() => {
+        fetch("http://localhost:3000/api/fragrances/")
+            .then((response) => response.json())
+            .then((data) => {
+                setAromas(data);
+            });
+    }, []);
+
+    const addProductToCart = (product: Product) => {
+        const productCart: ProductCart = { ...product, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
+        addToCart(productCart);
+    };
+
+    return (
+        <>
+            {/* Selector Color */}
+            <p className="font-bold text-base ">Color</p>
+            <div className="flex flex-row   w-4/5 gap-1 xl:w-full">
+                <select
+                    onChange={(e) => {
+                        setColorSeleccionado(e.currentTarget.value);
+                    }}
+                    className="w-4/5"
+                >
+                    <option value={"white"}>Blanco</option>
+                    <option value={"red"}>Rojo</option>
+                    <option value={"blue"}>Azul</option>
+                    <option value={"black"}>Negro</option>
+                    <option value={"green"}>Verde</option>
+                    <option value={"yellow"}>Amarillo</option>
+                    <option value={"purple"}>Violeta</option>
+                    <option value={"pink"}>Rosa</option>
+                    <option value={"orange"}>Naranja</option>
+                </select>
+                <p className={` h-8 w-8 border border-black`} style={{ backgroundColor: `${colorSeleccionado}` }}></p>
+            </div>
+
+            {/* Selector Aroma */}
+            <p className="font-bold text-base ">Aroma</p>
+
+            <select
+                onChange={(e) => {
+                    setAromaSeleccionado(e.currentTarget.value);
+                }}
+                className="w-4/5 h-8"
+            >
+                <option value={"Ninguno"}>Sin Aroma</option>
+                {aromas?.map((aroma: Aroma) => (
+                    <option key={aroma.id} value={aroma.name}>
+                        {aroma.name}
+                    </option>
+                ))}
+            </select>
+
+            {/* Selector Cantidad */}
+            <p className="font-bold text-base  ">Cantidad:</p>
+            <QuantitySelector setCantProducts={setCantproducts}></QuantitySelector>
+
+            {/* Agregar al Carro*/}
+            <button
+                /*onClick={() => {
+                                    if (product) agregarAlCarrito(product.id, product.name, product.category, product.image, colorSeleccionado, aromaSeleccionado, cantproducts, product.price);
+                                }}*/
+
+                className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center text-xs text-white hover:bg-blue-500 xl:text-base"
+            >
+                <MdAddShoppingCart size={25} className="mr-2" />
+                Agregar al Carrito
+            </button>
+        </>
+    );
+}

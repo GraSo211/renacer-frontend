@@ -3,8 +3,8 @@ import Link from "next/link";
 import Cartel from "./components/homeComponents/Cartel";
 import Carrousel from "./components/homeComponents/Carrousel";
 
-
 export default function Home() {
+
     return (
         <main className="w-full">
             <section className="w-full  ">

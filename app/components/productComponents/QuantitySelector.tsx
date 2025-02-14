@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { IoAddCircleOutline, IoRemoveCircleOutline } from "react-icons/io5";
 
 interface Props {
@@ -14,7 +14,10 @@ export default function QuantitySelector({ quantity = 1, setCantProducts }: Prop
         setCount(count + quantity);
         
     };
-    if(setCantProducts)setCantProducts(count);
+    useEffect(()=>{
+        if(setCantProducts)setCantProducts(count);
+    },[count, setCantProducts])
+    
     return (
         <div className="flex flex-row gap-1 items-center   ">
 

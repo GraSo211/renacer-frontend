@@ -7,21 +7,24 @@ interface Producto {
     image: string;
     price: number;
 }
-type category = "MOLDE" | "ENVASE" | "";
-type Orden = "mayorMenor" | "menorMayor" | "ninguno";
 
 import Image from "next/image";
 import Link from "next/link";
+
+type category = "MOLDE" | "ENVASE" | "";
+type Orden = "mayorMenor" | "menorMayor" | "ninguno";
 import { useEffect, useState, useRef } from "react";
+import FilterProducts from "../components/productComponents/FilterProducts";
 
 export default function Page() {
-    const [price, setprice] = useState<number>(0);
-    const [category, setcategory] = useState<category>("");
-    const [orden, setOrden] = useState<Orden>("ninguno");
     const [cargando, setCargando] = useState<boolean>(true);
     const [productos, setProductos] = useState<Producto[] | null>(null);
     const [error, setError] = useState<string | null>(null);
-    const [mostrarFiltro, setMostrarFiltro] = useState<boolean>(false)
+
+    const [price, setprice] = useState<number>(0);
+    const [category, setcategory] = useState<category>("");
+    const [orden, setOrden] = useState<Orden>("ninguno");
+    const [mostrarFiltro, setMostrarFiltro] = useState<boolean>(false);
     const categoryRef = useRef<HTMLSelectElement | null>(null);
 
     const productosFiltrados = (productos: Producto[]) => {
@@ -66,7 +69,7 @@ export default function Page() {
                 const data = await res.json();
                 setProductos(data);
             } catch (error: any) {
-                setError("Problemas al cargar los productos: "+ error.message || "Ocurrió un error");
+                setError("Problemas al cargar los productos: " + error.message || "Ocurrió un error");
             } finally {
                 setCargando(false);
             }
@@ -95,20 +98,19 @@ export default function Page() {
         <main className=" flex h-full flex-col items-center  justify-around ">
             <div className="relative flex flex-col justify-center items-center  xl:w-[60%] ">
                 <div className="w-full sticky   z-40 bg-white top-28 ">
-                    {/* test commit */}
                     <div className="flex flex-row  items-center  justify-between w-full  px-3 border-b mb-3 mt-5 xl:my-3">
                         <h1 className="font-bold text-2xl 2xl:text-4xl ">Productos</h1>
                         <button
                             className="border rounded-sm mb-1 p-1 hover:scale-105 text-[8px] w-1/4 xl:text-base xl:w-auto"
                             onClick={() => {
-                                setMostrarFiltro(!mostrarFiltro)
+                                setMostrarFiltro(!mostrarFiltro);
                             }}
                         >
                             Filtrar u Ordenar
                         </button>
                     </div>
 
-                    <div className={`${mostrarFiltro?"flex":"hidden"} items-center  justify-around mb-1 gap-3 border p-3 flex-col xl:items-start xl:flex-row `}>
+                    <div className={`${mostrarFiltro ? "flex" : "hidden"} items-center  justify-around mb-1 gap-3 border p-3 flex-col xl:items-start xl:flex-row `}>
                         <div className="flex flex-col  justify-center p-1 border items-center w-full xl:w-3/4">
                             <h2 className="font-bold text-2xl border-b">Filtrar</h2>
 
@@ -147,7 +149,7 @@ export default function Page() {
                                     setprice(0);
                                     setcategory("");
 
-                                    if(categoryRef.current)categoryRef.current.value ="";
+                                    if (categoryRef.current) categoryRef.current.value = "";
                                 }}
                             >
                                 Reiniciar Filtros
@@ -183,32 +185,32 @@ export default function Page() {
                         </div>
                     </div>
                 </div>
-                {cargando ? (
-                    <Image className="w-20 flex justify-center items-center font-bold animate-spin " src="/images/cargando.png" height={100} width={100} alt="cargando..."></Image>
-                ) : (
-                    <ul className="grid  w-full  place-items-center gap-4 p-2 z-10    items-center grid-cols-1   xl:grid-cols-3 2xl:gap-10 2xl:grid-cols-4  ">
-                        {productos ? (
-                            ordenarProductos(productosFiltrados(productos)).map((prod: Producto) => (
-                                <li key={prod.id} className="border rounded-md hover:shadow-xl w-3/4 xl:w-full    ">
-                                    <Link href={`/productos/${prod?.category.toLowerCase() }/${prod?.id}`}>
-                                        <Image alt="image of product." src={prod.image} height={500} width={500} className="aspect-square object-cover w-full"></Image>
-                                        <div className="border-t px-4 ">
-                                            <div className="flex flex-row justify-between   ">
-                                                <h1 className="text-black   truncate   font-bold 2xl:text-xl ">{prod?.name}</h1>
-                                                <h2 className="text-black xl:text-xs 2xl:text-sm ">{prod?.category}</h2>
-                                            </div>
-
-                                            <p className="text-red-600 font-bold xl:text-lg 2xl:text-xl">{"$" + prod?.price}</p>
-                                        </div>
-                                    </Link>
-                                </li>
-                            ))
-                        ) : (
-                            <h2>No hay productos para mostrar</h2>
-                        )}
-                    </ul>
-                )}
             </div>
+            {cargando ? (
+                <Image className="w-20 flex justify-center items-center font-bold animate-spin " src="/images/cargando.png" height={100} width={100} alt="cargando..."></Image>
+            ) : (
+                <ul className="grid  w-full  place-items-center gap-4 p-2 z-10    items-center grid-cols-1   xl:grid-cols-3 2xl:gap-10 2xl:grid-cols-4  ">
+                    {productos ? (
+                        ordenarProductos(productosFiltrados(productos)).map((prod: Producto) => (
+                            <li key={prod.id} className="border rounded-md hover:shadow-xl w-3/4 xl:w-full    ">
+                                <Link href={`/producto/${prod?.id}`}>
+                                    <Image alt="image of product." src={prod.image} height={500} width={500} className="aspect-square object-cover w-full"></Image>
+                                    <div className="border-t px-4 ">
+                                        <div className="flex flex-row justify-between   ">
+                                            <h1 className="text-black   truncate   font-bold 2xl:text-xl ">{prod?.name}</h1>
+                                            <h2 className="text-black xl:text-xs 2xl:text-sm ">{prod?.category}</h2>
+                                        </div>
+
+                                        <p className="text-red-600 font-bold xl:text-lg 2xl:text-xl">{"$" + prod?.price}</p>
+                                    </div>
+                                </Link>
+                            </li>
+                        ))
+                    ) : (
+                        <h2>No hay productos para mostrar</h2>
+                    )}
+                </ul>
+            )}
         </main>
     );
 }
