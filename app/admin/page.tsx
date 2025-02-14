@@ -16,8 +16,8 @@ interface Producto {
     price: number;
 }
 
-
 import { useState, useEffect, useRef } from "react";
+import DragAndDrop from "../components/DragAndDrop"
 
 export default function Page() {
     const [aromas, setAroma] = useState<Aroma[] | undefined>([]);
@@ -157,10 +157,11 @@ export default function Page() {
 
                             <div className="border w-[80%] text-xs">
                                 <label className="font-bold">
-                                    Subir image: <input type="file" id="image" name="image" required></input>
+                                    Subir image: <input type="file" id="image" name="image" required multiple></input>
                                 </label>
                             </div>
-
+                            
+                            <DragAndDrop></DragAndDrop>
                             <input type="submit" className="border bg-red-500 w-[80%] hover:bg-red-600" value="AGREGAR"></input>
                         </fieldset>
                     </form>

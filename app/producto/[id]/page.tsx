@@ -4,7 +4,7 @@ interface Product {
     category: string;
     description: string;
     price: number;
-    image: string[];
+    images: string[];
 }
 
 interface Props {
@@ -32,9 +32,9 @@ export default async function Page({ params }: Props) {
         <main className="md:mt-5 mb-20 grid grid-cols-1 md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
             {/* Imagenes */}
             <div className=" col-span-1 md:col-span-2  ">
-                <ImgMobileCarousel images={[product.image, "/images/velaC.webp"] } title={product?.name} className="md:hidden block" />
+                <ImgMobileCarousel images={product.images } title={product?.name} className="md:hidden block" />
 
-                <ImgCarousel images={[product.image, "/images/velaC.webp"]} title={product?.name} className="hidden md:block" />
+                <ImgCarousel images={product.images} title={product?.name} className="hidden md:block" />
             </div>
 
             {/* Detalles */}
