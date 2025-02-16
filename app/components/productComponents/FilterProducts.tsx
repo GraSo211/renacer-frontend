@@ -22,9 +22,9 @@ export default function FilterProducts() {
 
     const ordenarProductos = (productos: Producto[]) => {
         return productos.sort((productoA, productoB) => {
-            //@ts-expect-error El price si  se puede convertir a float
+
             const priceA = parseFloat(productoA.price);
-            //@ts-expect-error El price si  se puede convertir a float
+
             const priceB = parseFloat(productoB.price);
             if (orden === "menorMayor") {
                 if (priceA > priceB) {

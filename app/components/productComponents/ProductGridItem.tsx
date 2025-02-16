@@ -23,7 +23,7 @@ export const ProductGridItem = ({ product }: Props) => {
 
     return (
         <div className="rounded-md overflow-hidden fade-in bg-slate-50">
-            <Link href={`/product/${product.id}`}>
+            <Link href={`/producto/${product.id}`}>
                 <Image
                     src={displayImage}
                     alt={product.name}
@@ -36,7 +36,7 @@ export const ProductGridItem = ({ product }: Props) => {
             </Link>
 
             <div className="p-4 flex flex-col">
-                <Link className="hover:text-blue-600" href={`/product/${product.id}`}>
+                <Link className="hover:text-blue-600" href={`/producto/${product.id}`}>
                     {product.name}
                 </Link>
                 <span className="font-bold">${product.price}</span>

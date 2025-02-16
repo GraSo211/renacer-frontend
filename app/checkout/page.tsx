@@ -1,5 +1,5 @@
 import React from "react";
-import { Montserrat } from "next/font/google";
+
 import Link from "next/link";
 import Image from "next/image";
 
@@ -106,7 +106,7 @@ export default function Page() {
                         <span></span>
                         <div className="mt-5 mb-2 w-full">
                             <p className="text-xs my-2">
-                                Al hacer click en "Generar Pedido", aceptas nuestros <span className="underline">términos y condiciones</span> y{" "}
+                                Al hacer click en &quot;Generar Pedido&quot;, aceptas nuestros <span className="underline">términos y condiciones</span> y{" "}
                                 <span className="underline">politica de privacidad.</span>{" "}
                             </p>
                             <Link href={"/checkout/address"} className="flex rounded border justify-center bg-blue-600 text-white hover:bg-blue-700 p-2 ">

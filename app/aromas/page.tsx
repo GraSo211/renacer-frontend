@@ -1,6 +1,4 @@
-"use client";
-import { useEffect, useState } from "react";
-import Image from "next/image";
+
 interface Aroma {
     id: number;
     name: string;
@@ -8,42 +6,12 @@ interface Aroma {
     image: string;
 }
 
-export default function Page() {
-    const [aromas, setAromas] = useState<Aroma[]>([]);
-    const [cargando, setCargando] = useState<boolean>(true);
-    const [error, setError] = useState<string | null>(null);
-    useEffect(() => {
-        const fetchAromas = async () => {
-            try {
-                const res = await fetch("http://localhost:3000/api/fragrances/");
-                if (!res.ok) throw new Error("Error en la carga: " + res.statusText);
-                const data = await res.json();
-                setAromas(data);
-            } catch (error:unknown) {
-                setError("Problemas al cargar los aromas: "+ error.message || "Ocurrió un error");
-                
-            } finally {
-                setCargando(false);
-            }
-        };
+export default async function Page() {
 
-        fetchAromas();
-    }, []);
-    if (cargando) {
-        return (
-            <div className="flex justify-center items-center h-screen">
-                <Image className="w-20 animate-spin" src="/images/cargando.png" height={100} width={100} alt="Cargando..." />
-            </div>
-        );
-    }
-
-    if (error) {
-        return (
-            <div className="flex justify-center items-center h-screen text-red-500">
-                <p>❌ Error: {error}</p>
-            </div>
-        );
-    }
+        const aromas:Aroma[] = await fetch("http://localhost:3000/api/fragrances/")
+            .then((res)=> res.json())
+            .then((data)=>{return data})
+            
 
     return (
         <div className="flex flex-col items-center">

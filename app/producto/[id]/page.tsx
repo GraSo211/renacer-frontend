@@ -20,7 +20,7 @@ import AddToCart from "@/app/components/productComponents/AddToCart";
 
 
 export default async function Page({ params }: Props) {
-    const { id } = params;
+    const { id } = await params;
 
     const product:Product = await fetch(`http://localhost:3000/api/products/id/${id}`)
     .then((response) => response.json())
