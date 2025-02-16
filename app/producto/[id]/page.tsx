@@ -18,21 +18,20 @@ import ImgMobileCarousel from "@/app/components/productComponents/carouselImages
 
 import AddToCart from "@/app/components/productComponents/AddToCart";
 
-
 export default async function Page({ params }: Props) {
     const { id } = await params;
 
-    const product:Product = await fetch(`http://localhost:3000/api/products/id/${id}`)
-    .then((response) => response.json())
-    .then((data) => {
-        return data;
-    });
+    const product: Product = await fetch(`http://localhost:3000/api/products/id/${id}`)
+        .then((response) => response.json())
+        .then((data) => {
+            return data;
+        });
 
     return (
-        <main className="md:mt-5 mb-20 grid grid-cols-1 md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
+        <main className="md:mt-5 mb-20 grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
             {/* Imagenes */}
             <div className=" col-span-1 md:col-span-2  ">
-                <ImgMobileCarousel images={product.images } title={product?.name} className="md:hidden block" />
+                <ImgMobileCarousel images={product.images} title={product?.name} className="md:hidden block" />
 
                 <ImgCarousel images={product.images} title={product?.name} className="hidden md:block" />
             </div>
@@ -57,24 +56,24 @@ export default async function Page({ params }: Props) {
 
             <div className="col-span-full  bg-gray-200 h-[1px] "></div>
 
-            <div className="col-span-full grid-cols-3 flex flex-col text-left w-4/5 xl:w-full">
-                <h3 className="text-2xl xl:text-4xl">Instrucciones de uso</h3>
-                <p>
-                    Aconsejamos como primer uso, encender la vela un aproximado de 3 horas o hasta que la pileta de cera derretida llegue hasta los bordes. Esto hace que la vida promedio de la vela
-                    dura mas, y que su posterior quemado sea correcto evitando el efecto tunel.
-                    <br /> Cuando la cera derretida no llega hasta el borde del envase, esto genera un efecto de tunel de quemado, generando residuos de cera en los costados que es totalmente normal.
-                    Para un mejor quemado remover ese exceso de cera con un utensillo y dejar la superficie de la misma plana. Es importante que cada vez que enciendas la vela esperes a que la cera
-                    derretida llegue hasta los bordes, asi evitamos el efecto tunel. En caso que quieras apagarla antes puedes hacerlo! pero necesitas al dia siguiente con la cera ya en estado solido,
-                    retirar los residuos que hayan quedado llegando a los bordes del recipiente. Te pasamos otro tip! si no tenes ganas de sacar el excedente de cera con un utensillo, podes encender
-                    la vela y colocarle alrededor de la misma un foil de aluminio cubriendo toda su superficie y dejando un pequeño orificio abierto en la parte superior. Dejas que la vela caliente
-                    hasta que toda la superficie este derretida, eso hara que la misma quede uniforme!. Es importante tambien que previo a cada encendido que recortes el excedente quemado del pabilo,
-                    para que la llama sea uniforme. En caso que sea la primera vez que enciendes la vela, el pabilo no tiene que tener una longitud mayor a 5mm. Muchas veces (suele pasar mayormente en
-                    los primeros encendidos) cuando encendemos nuestra Lovely George notamos que la llama es muy debil. En estos casos debemos apagar la vela, esperar a que solidifique la cera y con
-                    un utensillo limpiar el pabilo (es decir, le cortamos el excedente y removemos cualquier tipo de impureza del mismo. Esto va a lograr que en el proximo encendido, la llama recupere
-                    el tamaño normal. Es normal que luego de apagar la vela, en ocasiones el pabilo quede sumergido en la cera. Debes levantarlo con un palillo y centrarlo. En caso que la cera este
-                    solidificada, debes desenterrarlo con algun utensillo (como por ejemplo una cuchara) y volver a centrarlo con tus dedos.
+            <section className="w-4/5 xl:w-full flex flex-col col-span-full items-center justify-center text-center space-y-6 p-6 bg-white shadow-lg rounded-2xl">
+                <h3 className="text-3xl xl:text-5xl font-semibold text-gray-800">Instrucciones de Uso</h3>
+                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                    Para el primer uso, enciende la vela durante al menos <strong>tres horas</strong> o hasta que toda la superficie de cera se derrita por completo. Esto evita el efecto túnel y
+                    prolonga la vida útil de la vela.
                 </p>
-            </div>
+                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                    Si notas residuos de cera en los bordes, puedes removerlos suavemente con un utensilio o derretirlos cubriendo la vela con papel aluminio, dejando solo un pequeño orificio en la
+                    parte superior. Esto ayuda a que la cera se distribuya de manera uniforme.
+                </p>
+                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                    Antes de cada encendido, recorta el <strong>excedente del pabilo</strong> a no más de 5 mm para mantener una llama estable. Si la llama es demasiado débil, apaga la vela, deja que
+                    la cera se solidifique y limpia el pabilo.
+                </p>
+                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                    Si el pabilo queda sumergido en la cera al apagar la vela, usa un palillo o cuchara para levantarlo y centrarlo nuevamente.
+                </p>
+            </section>
         </main>
     );
 }
