@@ -18,7 +18,7 @@ export default function Cartel({ titulo, texto, children }: Props) {
                         <div className="h-px  bg-gray-200 hidden xl:block w-1/4"></div>
                     </div>
 
-                    <p className=" w-3/4   text-balance xl:w-full xl:text-xs 2xl:text-lg  ">{texto}</p>
+                    <p className=" w-3/4   text-balance xl:w-full xl:text-xs 2xl:text-lg  leading-relaxed ">{texto}</p>
                 </div>
             </div>
         </article>
