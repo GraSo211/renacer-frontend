@@ -38,14 +38,7 @@ const productsInCart = [
         image: ["https://res.cloudinary.com/dwseaaok1/image/upload/v1736997053/re-zero-emilia.jpg_20250116001053.jpg"],
         price: 129.99,
     },
-    {
-        id: "5",
-        name: "Mochila Antirrobo Urbana",
-        category: "Accesorios",
-        description: "Mochila impermeable con compartimientos ocultos y puerto USB.",
-        image: ["https://res.cloudinary.com/dwseaaok1/image/upload/v1736997053/re-zero-emilia.jpg_20250116001053.jpg"],
-        price: 59.99,
-    },
+
 ];
 
 export default function Page() {
