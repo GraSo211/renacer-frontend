@@ -14,7 +14,7 @@ export default async function Page() {
             
 
     return (
-        <div className="flex flex-col items-center">
+        <main className="flex flex-col items-center">
             <h1 className=" mt-2 font-bold text-2xl 2xl:text-4xl ">Aromas</h1>
             <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border border-gray-300 rounded-2xl mb-[2rem] grid-cols-1 xl:grid-cols-3">
                 {aromas.map((aroma) => (
@@ -32,6 +32,6 @@ export default async function Page() {
                     </li>
                 ))}
             </ul>
-        </div>
+        </main>
     );
 }

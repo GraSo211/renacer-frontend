@@ -3,7 +3,7 @@ import Link from 'next/link';
 
 export default function page() {
   return (
-    <div className="flex flex-col sm:justify-center sm:items-center my-3 px-10 sm:px-0">
+    <main className="flex flex-col sm:justify-center sm:items-center my-3 px-10 sm:px-0">
 
 
 
@@ -99,6 +99,6 @@ export default function page() {
 
 
 
-    </div>
+    </main>
   );
 }

@@ -74,7 +74,7 @@ export default function Page() {
         });
     }
     return (
-        <div>
+        <main>
             {token !== "" ? (
                 <main className="flex flex-col w-full min-h-screen justify-center items-center">
                     <form
@@ -470,6 +470,6 @@ export default function Page() {
                     </div>
                 </main>
             )}
-        </div>
+        </main>
     );
 }

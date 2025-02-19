@@ -17,7 +17,7 @@ export default function Page() {
     useEffect(() => {}, [productsInCart]);
 
     return (
-        <div className="flex justify-center items-center  px-10 sm:px-0">
+        <main className="flex justify-center items-center  px-10 sm:px-0">
             <div className="flex flex-col  ">
                 <h1 className={`font-bold text-2xl 2xl:text-4xl mt-3  `}>Carrito</h1>
                 <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px] ">
@@ -75,6 +75,6 @@ export default function Page() {
                     </section>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }

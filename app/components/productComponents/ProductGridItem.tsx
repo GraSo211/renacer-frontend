@@ -39,7 +39,7 @@ export const ProductGridItem = ({ product }: Props) => {
                 <Link className="hover:text-blue-600" href={`/producto/${product.id}`}>
                     {product.name}
                 </Link>
-                <span className="font-bold">${product.price}</span>
+                <span className="font-bold">${product.price.toFixed(2)}</span>
             </div>
         </div>
     );

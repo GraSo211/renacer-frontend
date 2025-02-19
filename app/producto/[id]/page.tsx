@@ -28,7 +28,7 @@ export default async function Page({ params }: Props) {
         });
 
     return (
-        <div className="md:mt-5 mb-20  grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
+        <main className="md:mt-5 mb-20  grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
             {/* Imagenes */}
             <div className=" col-span-1 md:col-span-2  ">
                 <ImgMobileCarousel images={product.images} title={product?.name} className="md:hidden block" />
@@ -74,6 +74,6 @@ export default async function Page({ params }: Props) {
                     Si el pabilo queda sumergido en la cera al apagar la vela, usa un palillo o cuchara para levantarlo y centrarlo nuevamente.
                 </p>
             </section>
-        </div>
+        </main>
     );
 }

@@ -29,7 +29,7 @@ export default function RootLayout({
 }>) {
     return (
         <html lang="es" className={montserrat.className}>
-            <body className={` z-50  antialiased   min-h-dvh grid-rows-[auto_1fr_auto]  `}>
+            <body className={` z-50  antialiased grid  min-h-dvh grid-rows-[auto_1fr_auto]  `}>
                 <Header />
                 <SideBar></SideBar>
                 {children}

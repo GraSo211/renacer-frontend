@@ -20,12 +20,12 @@ export default async function Page() {
     .then((data)=>{return data})
 
     return (
-        <div className="flex  flex-col items-center  ">
+        <main className="flex  flex-col items-center mb-5  ">
             <div className="relative flex flex-col justify-center items-center   xl:w-[60%] ">
                 <FilterProducts></FilterProducts>
             </div>
 
             <ProductGrid products={productos}></ProductGrid>
-        </div>
+        </main>
     );
 }

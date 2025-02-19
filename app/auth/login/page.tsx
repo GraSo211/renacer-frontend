@@ -42,7 +42,7 @@ export default function Page() {
         }
     }, [token]);*/
     return (
-        <div className="flex flex-col w-full bg-blue-600  justify-center items-center">
+        <main className="flex flex-col w-full bg-blue-600  justify-center items-center">
             <section className="bg-gray-100 ">
                 <div className="flex flex-col  items-center justify-center px-6    ">
                     <Link href="/" className="flex items-center mb-6 text-2xl font-semibold text-gray-900 ">
@@ -130,6 +130,6 @@ export default function Page() {
                     </button>
                 </div>
             </div>
-        </div>
+        </main>
     );
 }
