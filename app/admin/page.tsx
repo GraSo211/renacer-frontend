@@ -17,7 +17,7 @@ interface Producto {
 }
 
 import { useState, useEffect, useRef } from "react";
-import DragAndDrop from "../components/DragAndDrop"
+import DragAndDrop from "../components/utilComponents/DragAndDrop"
 
 export default function Page() {
     const [aromas, setAroma] = useState<Aroma[] | undefined>([]);

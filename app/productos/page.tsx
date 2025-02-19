@@ -1,5 +1,5 @@
 
-interface Producto {
+interface Product {
     id: string;
     name: string;
     category: string;
@@ -8,14 +8,37 @@ interface Producto {
     price: number;
 }
 
+interface ProductPageable {
+    content: Product[];
+    pageable:any;
+    last: boolean;
+    totalPages: number;
+    totalElements: number;
+    size: number;
+    number: number;
+    sort: any;
+    numberOfElements: number;
+    first: boolean;
+    empty: boolean;
 
+}
+
+interface Props{
+    searchParams:Promise<{[key: string]: string | string[] | undefined}>
+}
 
 import FilterProducts from "../components/productComponents/FilterProducts";
 import { ProductGrid } from "../components/productComponents/ProductGrid";
+import Pagination from "../components/utilComponents/Pagination";
 
-export default async function Page() {
+export default async function Page({searchParams}:Props) {
 
-    const productos:Producto[] = await fetch("http://localhost:3000/api/products/")
+    const size = 9;
+    const page= (await searchParams).page ?? 0;
+    console.log(page)
+
+
+    const productos:ProductPageable = await fetch(`http://localhost:3000/api/products/?size=${size}&page=${page}`)
     .then((response)=> response.json())
     .then((data)=>{return data})
 
@@ -25,7 +48,9 @@ export default async function Page() {
                 <FilterProducts></FilterProducts>
             </div>
 
-            <ProductGrid products={productos}></ProductGrid>
+            <ProductGrid products={productos.content}></ProductGrid>
+
+            <Pagination totalPages={productos.totalPages } firstPage={productos.first} lastPage={productos.last}></Pagination>
         </main>
     );
 }

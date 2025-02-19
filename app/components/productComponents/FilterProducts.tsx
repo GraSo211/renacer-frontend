@@ -48,26 +48,11 @@ export default function FilterProducts() {
         });
     };
 
-    useEffect(() => {
-        const fetchProductos = async () => {
-            try {
-                const res = await fetch("http://localhost:3000/api/products/");
-                if (!res.ok) throw new Error("Error en la carga: " + res.statusText);
-                const data = await res.json();
-                setProductos(data);
-            } catch (error: any) {
-                setError("Problemas al cargar los productos: " + error.message || "Ocurrió un error");
-            } finally {
-                setCargando(false);
-            }
-        };
 
-        fetchProductos();
-    }, []);
 
     return (
         <div className="w-full sticky   z-40 bg-white top-28 ">
-            <div className="flex flex-row  items-center  justify-between w-full  px-3 border-b mb-3 mt-5 xl:my-3">
+            <div className="flex flex-row  items-center  justify-between w-full  px-3 border-b border-b-gray-200 mb-3 mt-5 xl:my-3">
                 <h1 className="font-bold text-2xl 2xl:text-4xl ">Productos</h1>
                 <button
                     className="border rounded-sm mb-1 p-1 hover:scale-105 text-[8px] w-1/4 xl:text-base xl:w-auto"
