@@ -28,8 +28,8 @@ export default function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es" className="">
-            <body className={` ${montserrat.variable}  antialiased bg-red-600  min-h-dvh grid-rows-[auto,1fr,auto] `}>
+        <html lang="es" className={montserrat.className}>
+            <body className={` z-50  antialiased   min-h-dvh grid-rows-[auto_1fr_auto]  `}>
                 <Header />
                 <SideBar></SideBar>
                 {children}

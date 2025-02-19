@@ -20,7 +20,7 @@ export default async function Page() {
     .then((data)=>{return data})
 
     return (
-        <div className="bg-green-500  flex grow h-full flex-col items-center  ">
+        <div className="flex  flex-col items-center  ">
             <div className="relative flex flex-col justify-center items-center   xl:w-[60%] ">
                 <FilterProducts></FilterProducts>
             </div>

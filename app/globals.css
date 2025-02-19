@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 
-:root {
-  --font-montserrat: 'Montserrat', sans-serif;
-}
+
+
 
 body {
   background-color: white; 
