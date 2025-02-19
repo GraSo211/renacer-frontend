@@ -20,7 +20,7 @@ export default function Carrousel() {
             className="w-full h-full "
         >
             <SwiperSlide className=" ">
-                <Image src="/images/banner.jpg" width={2688} height={1200} className="object-cover  w-full h-full    " alt="Banner 1" />
+                <Image src="/images/banner.jpg" width={2688} height={1200} className="object-cover  w-full h-full" priority alt="Banner 1" />
             </SwiperSlide>
             <SwiperSlide>
                 {" "}

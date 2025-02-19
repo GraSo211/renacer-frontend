@@ -25,22 +25,27 @@ export default function Header() {
 
     useEffect(() => {
         const scrolled = () => {
-            window.scrollY > 0 ? setScroll(true) : setScroll(false);
+            if (window.scrollY > 0) {
+                setScroll(true);
+            } else {
+                setScroll(false);
+            }
         };
-
+    
         window.addEventListener("scroll", scrolled);
         return () => {
             window.removeEventListener("scroll", scrolled);
         };
     }, []);
+    
 
-    const headerClass = `${pathName === "/" ? "fixed" : "sticky bg-black"} ${scroll && pathName === "/" ? "bg-black bg-opacity-40 " : ""}    `;
+    const headerClass = `${pathName === "/" ? "fixed" : "sticky bg-black"} ${scroll && pathName === "/" ? " bg-black/40 " : ""}    `;
 
     return (
         <header className={`${headerClass}   w-full z-50 md:h-28  top-0 `}>
             <div className="w-full h-full flex flex-row items-center z-40 justify-around xl:justify-evenly ">
                 <article className="flex items-center justify-center z-40 w-1/3 ">
-                    <Link style={{ backgroundImage: "url(/images/logo.svg)" }} href={"/"} className={`rounded-full bg-black bg-opacity-40 w-14 h-14 bg-cover 2xl:w-20 2xl:h-20 `}></Link>
+                    <Link style={{ backgroundImage: "url(/images/logo.svg)" }} href={"/"} className={`rounded-full bg-black/40  w-14 h-14 bg-cover 2xl:w-20 2xl:h-20 `}></Link>
                 </article>
 
                 <div className="w-1/3 text-center">

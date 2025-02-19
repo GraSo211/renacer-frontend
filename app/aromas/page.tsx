@@ -16,18 +16,18 @@ export default async function Page() {
     return (
         <div className="flex flex-col items-center">
             <h1 className=" mt-2 font-bold text-2xl 2xl:text-4xl ">Aromas</h1>
-            <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border mb-[2rem] grid-cols-1 xl:grid-cols-3">
+            <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border border-gray-300 rounded-2xl mb-[2rem] grid-cols-1 xl:grid-cols-3">
                 {aromas.map((aroma) => (
-                    <li key={aroma.id} className="border p-2 flex flex-col items-center">
+                    <li key={aroma.id} className="border border-gray-300 p-2 flex flex-col rounded-lg items-center">
                         <div
                             style={{ backgroundImage: `url(${aroma.image})` }}
                             className="bg-cover mb-2 rounded bg-center text-white w-full h-full aspect-square"
                         >
-                            <article className="items-center text-center w-full h-full bg-opacity-50 bg-black backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:flex xl:text-lg 2xl:text-xl ">
+                            <article className="items-center text-center w-full h-full  bg-black/50 backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:flex xl:text-lg 2xl:text-xl ">
                                 {aroma.description}
                             </article>
                         </div>
-                        <h1 className="border-t-[1px] text-center xl:text-xl 2xl:text-2xl ">{aroma.name}</h1>
+                        <h1 className="border-t-[1px]  border-gray-300 text-center xl:text-xl 2xl:text-2xl ">{aroma.name}</h1>
                         <article className="text-pretty text-sm text-left w-full h-full px-5 flex xl:hidden">{aroma.description}</article>
                     </li>
                 ))}
