@@ -3,6 +3,15 @@
 import Link from "next/link";
 import { IoCardOutline } from "react-icons/io5";
 
+
+
+export const metadata = {
+ title: 'Pedidos',
+
+};
+
+
+
 export default function page() {
     return (
         <div className="flex  flex-col p-4 gap-5">

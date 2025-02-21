@@ -1,0 +1,80 @@
+import { type StateCreator, create } from "zustand";
+import { persist } from "zustand/middleware";
+
+type ProductCart = {
+    id: string;
+    slug: string;
+    name: string;
+    images: string[];
+    price: number;
+    quantity: number;
+    color: string;
+    fragrance: string;
+};
+
+interface Cart {
+    cart: ProductCart[];
+    getTotalProducts: () => number;
+    addToCart: (product: ProductCart) => void;
+    removeFromCart: (product: ProductCart) => void;
+    updateProductQuantity: (product: ProductCart, quantity: number) => void;
+    clearCart: () => void;
+}
+
+const cartStore: StateCreator<Cart> = (set, get) => ({
+    cart: [],
+
+    getTotalProducts: () => {
+        const { cart } = get();
+
+        return cart.reduce((total, i) => total + i.quantity, 0);
+    },
+
+    addToCart: (product: ProductCart) => {
+        const { cart } = get();
+
+        // Verifico si el producto esta en el carrito
+
+        const productInCart = cart.some((item: ProductCart) => item.id === product.id && item.color === product.color && item.fragrance === product.fragrance);
+
+        // Producto no esta en el carrito
+        if (!productInCart) {
+            set({ cart: [...cart, product] });
+            return;
+        }
+
+        // Producto ya esta en el carrito
+        const updatedCartProducts = cart.map((item) => {
+            if (item.id === product.id && item.color === product.color && item.fragrance === product.fragrance) {
+                return { ...item, quantity: item.quantity + product.quantity };
+            }
+            return item;
+        });
+        set({ cart: updatedCartProducts });
+        return;
+    },
+
+    removeFromCart: (product: ProductCart) => {
+        const { cart } = get();
+        const updatedProducts = cart.filter((item) => {
+            return item.id !== product.id || item.color !== product.color || item.fragrance !== product.fragrance;
+        });
+        set({ cart: updatedProducts });
+    },
+
+    updateProductQuantity: (product: ProductCart, quantity: number) => {
+        const { cart } = get();
+        const updatedProducts = cart.map((item) => {
+            if (item.id === product.id && item.color === product.color && item.fragrance === product.fragrance) {
+                return { ...item, quantity: quantity };
+            }
+            return item;
+        });
+
+        set({ cart: updatedProducts });
+    },
+
+    clearCart: () => set({ cart: [] }),
+});
+
+export const useCart = create<Cart>()(persist(cartStore, { name: "cart" }));

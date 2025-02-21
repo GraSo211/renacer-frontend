@@ -1,4 +1,4 @@
-"use client";
+/*"use client";
 import React, { useEffect } from "react";
 import { useState, useRef } from "react";
 type category = "MOLDE" | "ENVASE" | "";
@@ -137,6 +137,24 @@ export default function FilterProducts() {
                         </select>
                     </div>
                 </div>
+            </div>
+        </div>
+    );
+}
+*/
+import React from "react";
+
+export default function FilterProducts() {
+    return (
+        <div className="w-full sticky   z-40 bg-white top-28 ">
+            <div className="flex flex-row  items-center  justify-between w-full  px-3 border-b border-b-gray-200 mb-3 mt-5 xl:my-3">
+                <h1 className="font-bold text-2xl 2xl:text-4xl ">Productos</h1>
+                <button
+                    className="border rounded-sm mb-1 p-1 hover:scale-105 text-[8px] w-1/4 xl:text-base xl:w-auto"
+                    
+                >
+                    Filtrar u Ordenar
+                </button>
             </div>
         </div>
     );

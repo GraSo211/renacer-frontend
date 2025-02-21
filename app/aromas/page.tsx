@@ -1,4 +1,3 @@
-
 interface Aroma {
     id: number;
     name: string;
@@ -6,12 +5,18 @@ interface Aroma {
     image: string;
 }
 
-export default async function Page() {
+import type { Metadata } from "next";
 
-        const aromas:Aroma[] = await fetch("http://localhost:3000/api/fragrances/")
-            .then((res)=> res.json())
-            .then((data)=>{return data})
-            
+export const metadata: Metadata = {
+    title: "Aromas",
+};
+
+export default async function Page() {
+    const aromas: Aroma[] = await fetch("http://localhost:3000/api/fragrances/")
+        .then((res) => res.json())
+        .then((data) => {
+            return data;
+        });
 
     return (
         <main className="flex flex-col items-center">
@@ -19,10 +24,7 @@ export default async function Page() {
             <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border border-gray-300 rounded-2xl mb-[2rem] grid-cols-1 xl:grid-cols-3">
                 {aromas.map((aroma) => (
                     <li key={aroma.id} className="border border-gray-300 p-2 flex flex-col rounded-lg items-center">
-                        <div
-                            style={{ backgroundImage: `url(${aroma.image})` }}
-                            className="bg-cover mb-2 rounded bg-center text-white w-full h-full aspect-square"
-                        >
+                        <div style={{ backgroundImage: `url(${aroma.image})` }} className="bg-cover mb-2 rounded bg-center text-white w-full h-full aspect-square">
                             <article className="items-center text-center w-full h-full  bg-black/50 backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:flex xl:text-lg 2xl:text-xl ">
                                 {aroma.description}
                             </article>

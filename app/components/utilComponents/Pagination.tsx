@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import React, { useEffect } from "react";
+import React  from "react";
 import { IoChevronBackOutline, IoChevronForwardOutline } from "react-icons/io5";
 import { generatePaginationNumbers } from "../../services/generatePaginationNumbers";
 import clsx from "clsx";
@@ -15,7 +15,10 @@ interface Props {
 export default function Pagination({ totalPages, firstPage, lastPage }: Props) {
     const pathName = usePathname();
     const searchParams = useSearchParams();
-    const currentPage = Number(searchParams.get("page")) ?? 0;
+    
+    const pageString = searchParams.get("page") ?? 0;
+
+    const currentPage = isNaN(+pageString) ? 0 : +pageString;
 
     const paginationNumbers = generatePaginationNumbers(currentPage, totalPages);
 

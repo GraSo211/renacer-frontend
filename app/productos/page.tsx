@@ -1,3 +1,4 @@
+export const revalidate = 3600;
 
 interface Product {
     id: string;
@@ -6,6 +7,7 @@ interface Product {
     description: string;
     images: string[];
     price: number;
+    slug: string;
 }
 
 interface ProductPageable {
@@ -22,6 +24,12 @@ interface ProductPageable {
     empty: boolean;
 
 }
+
+
+export const metadata = {
+ title: 'Productos',
+};
+
 
 interface Props{
     searchParams:Promise<{[key: string]: string | string[] | undefined}>

@@ -4,17 +4,18 @@ import QuantitySelector from "./QuantitySelector";
 import { MdAddShoppingCart } from "react-icons/md";
 import { useCart } from "@/app/services/cart";
 
+
 type ProductCart = {
     id: string;
+    slug: string;
     name: string;
-    category: string;
-    description: string;
-    image: string[];
+    images: string[];
     price: number;
     quantity: number;
     color: string;
     fragrance: string;
 };
+
 
 interface Product {
     id: string;
@@ -22,7 +23,8 @@ interface Product {
     category: string;
     description: string;
     price: number;
-    image: string[];
+    images: string[];
+    slug:string;
 }
 
 interface Aroma {
@@ -32,13 +34,18 @@ interface Aroma {
     image: string;
 }
 
-export default function AddToCart() {
+interface Props{
+    product: Product;
+}
+
+export default function AddToCart({product}:Props) {
     const [aromas, setAromas] = useState<Aroma[]>();
 
     const [colorSeleccionado, setColorSeleccionado] = useState("white");
     const [aromaSeleccionado, setAromaSeleccionado] = useState("Ninguno");
-
     const [cantproducts, setCantproducts] = useState(1);
+    console.log(aromaSeleccionado, colorSeleccionado, cantproducts);
+
     const addToCart = useCart((cart) => cart.addToCart);
     useEffect(() => {
         fetch("http://localhost:3000/api/fragrances/")
@@ -48,8 +55,8 @@ export default function AddToCart() {
             });
     }, []);
 
-    const addProductToCart = (product: Product) => {
-        const productCart: ProductCart = { ...product, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
+    const addProductToCart = (producto: Product) => {
+        const productCart: ProductCart = { ...producto, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
         addToCart(productCart);
     };
 
@@ -62,7 +69,7 @@ export default function AddToCart() {
                     onChange={(e) => {
                         setColorSeleccionado(e.currentTarget.value);
                     }}
-                    className="w-4/5"
+                    className="w-4/5 cursor-pointer border border-gray-200"
                 >
                     <option value={"white"}>Blanco</option>
                     <option value={"red"}>Rojo</option>
@@ -84,7 +91,7 @@ export default function AddToCart() {
                 onChange={(e) => {
                     setAromaSeleccionado(e.currentTarget.value);
                 }}
-                className="w-4/5 h-8"
+                className="w-4/5 h-8 cursor-pointer border border-gray-200"
             >
                 <option value={"Ninguno"}>Sin Aroma</option>
                 {aromas?.map((aroma: Aroma) => (
@@ -96,15 +103,15 @@ export default function AddToCart() {
 
             {/* Selector Cantidad */}
             <p className="font-bold text-base  ">Cantidad:</p>
-            <QuantitySelector setCantProducts={setCantproducts}></QuantitySelector>
+            <QuantitySelector onQuantityChange={setCantproducts} quantity={cantproducts}></QuantitySelector>
 
             {/* Agregar al Carro*/}
             <button
-                /*onClick={() => {
-                                    if (product) agregarAlCarrito(product.id, product.name, product.category, product.image, colorSeleccionado, aromaSeleccionado, cantproducts, product.price);
-                                }}*/
+                onClick={() => {
+                                    addProductToCart(product);
+                                }}
 
-                className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center text-xs text-white hover:bg-blue-500 xl:text-base"
+                className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center cursor-pointer text-xs select-none text-white hover:bg-blue-500 xl:text-base"
             >
                 <MdAddShoppingCart size={25} className="mr-2" />
                 Agregar al Carrito

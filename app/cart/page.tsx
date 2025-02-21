@@ -1,23 +1,15 @@
-"use client";
-import React, { useEffect } from "react";
+import React from "react";
 
 import Link from "next/link";
-import Image from "next/image";
-import QuantitySelector from "../components/productComponents/QuantitySelector";
-import { redirect } from "next/navigation";
-import { useCart } from "../services/cart";
+import ProductsInCart from "../components/cartComponents/ProductsInCart";
+
 
 export default function Page() {
-    const productsInCart = useCart((state) => state.cart);
-    const removeFromCart = useCart((state) => state.removeFromCart);
-    /*if (productsInCart.length == 0) {
-        redirect("/empty")
-    }*/
 
-    useEffect(() => {}, [productsInCart]);
+
 
     return (
-        <main className="flex justify-center items-center  px-10 sm:px-0">
+        <main className="flex justify-center   px-10 sm:px-0">
             <div className="flex flex-col  ">
                 <h1 className={`font-bold text-2xl 2xl:text-4xl mt-3  `}>Carrito</h1>
                 <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px] ">
@@ -28,26 +20,9 @@ export default function Page() {
                             Continuar Comprando
                         </Link>
 
-                        {/* Items */}
-                        {productsInCart.map((product) => (
-                            <div key={product.id} className="flex mb-5 border justify-center items-center p-1 rounded-md ">
-                                <Image src={product.image} width={100} height={100} alt={product.name} className="mr-5 rounded w-[100px] h-[100px] object-contain"></Image>
-                                <div className="  w-full">
-                                    <p>{product.name}</p>
-                                    <div className="flex gap-10">
-                                        <p>{product.color}</p>
-                                        <p>{product.fragrance}</p>
-                                    </div>
 
-                                    <p>$ {product.price}</p>
-                                    <QuantitySelector quantity={product.quantity }></QuantitySelector>
-                                    <button className="underline mt-3" onClick={(product) => {}}>
-                                        {" "}
-                                        Remover{" "}
-                                    </button>
-                                </div>
-                            </div>
-                        ))}
+                        <ProductsInCart></ProductsInCart>
+             
                     </section>
 
                     {/* Checkout */}
@@ -55,7 +30,7 @@ export default function Page() {
                         <h2 className="text-2xl mb-2">Resumen de Pedido</h2>
                         <div className="grid grid-cols-2  ">
                             <span>Nro. Productos</span>
-                            <span className="text-right">{productsInCart.length}</span>
+                            <span className="text-right">{5}</span>
 
                             <span>Subtotal</span>
                             <span className="text-right">$ 100</span>
@@ -64,7 +39,7 @@ export default function Page() {
                             <span className="text-right">$ 100</span>
 
                             <span className="mt-5 text-2xl">Total:</span>
-                            <span className=" mt-5 text-2xl text-right">{productsInCart.length}</span>
+                            <span className=" mt-5 text-2xl text-right">{5}</span>
                         </div>
 
                         <div className="mt-5 mb-2 w-full">

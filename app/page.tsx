@@ -3,6 +3,14 @@ import Link from "next/link";
 import Cartel from "./components/homeComponents/Cartel";
 import Carrousel from "./components/homeComponents/Carrousel";
 
+
+import type { Metadata } from 'next'
+
+export const metadata: Metadata = {
+    title: "Home | Renacer - Tienda de Velas y Aromas"
+};
+
+
 export default function Home() {
 
     return (

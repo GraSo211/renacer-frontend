@@ -1,12 +1,14 @@
 "use client";
 
-
 import { Dancing_Script, Montserrat } from "next/font/google";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { usePathname } from "next/navigation";
 import { useSideMenu } from "../../services/sideMenu";
+import { IoCartOutline, IoMenuOutline } from "react-icons/io5";
+import { useCart } from '../../services/cart';
+
 
 const roboto = Dancing_Script({
     subsets: ["latin"],
@@ -23,6 +25,14 @@ export default function Header() {
     const [scroll, setScroll] = useState<boolean>(false);
     const openSideMenu = useSideMenu((state) => state.openSideMenu);
 
+    const totalItems = useCart(state=>state.getTotalProducts() );
+    const [loaded, setLoaded] = useState(false);
+
+    useEffect(() => {
+        setLoaded(true);
+
+    },[])
+
     useEffect(() => {
         const scrolled = () => {
             if (window.scrollY > 0) {
@@ -31,13 +41,12 @@ export default function Header() {
                 setScroll(false);
             }
         };
-    
+
         window.addEventListener("scroll", scrolled);
         return () => {
             window.removeEventListener("scroll", scrolled);
         };
     }, []);
-    
 
     const headerClass = `${pathName === "/" ? "fixed" : "sticky bg-black"} ${scroll && pathName === "/" ? " bg-black/40 " : ""}    `;
 
@@ -49,32 +58,19 @@ export default function Header() {
                 </article>
 
                 <div className="w-1/3 text-center">
-                    <Link
-                        href={"/"}
-                        className={`${roboto.className} flex  flex-col   bottom-12 text-center z-40 [text-shadow:1px_1px_0_black] text-white text-2xl xl:text-5xl 2xl:text-6xl `}
-                    >
+                    <Link href={"/"} className={`${roboto.className} flex  flex-col   bottom-12 text-center z-40 [text-shadow:1px_1px_0_black] text-white text-2xl xl:text-5xl 2xl:text-6xl `}>
                         Renacer <span className={`${monserrat.className} self text-xs xl:text-base 2xl:text-lg `}>Velas y Aromas</span>
                     </Link>
                 </div>
-                <div className="w-1/3 flex justify-end pr-6 items-center">
-                    <svg
-                        xmlns="http://www.w3.org/2000/svg"
-                        onClick={() => openSideMenu()}
-                        className="icon z-40 icon-tabler icon-tabler-menu-2 w-auto cursor-pointer   "
-                        width="44"
-                        height="44"
-                        viewBox="0 0 24 24"
-                        strokeWidth="1.5"
-                        stroke="white"
-                        fill="none"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                    >
-                        <path stroke="none" d="M0 0h24v24H0z" fill="none" />
-                        <path d="M4 6l16 0" />
-                        <path d="M4 12l16 0" />
-                        <path d="M4 18l16 0" />
-                    </svg>
+                <div className="w-1/3 flex justify-end gap-3 pr-6 items-center">
+                    <Link href={"/cart"} className="relative">
+                        {
+                            (loaded && totalItems > 0) && <span className="absolute text-white rounded-full right-1.5 -z-10 -top-2.5 text-sm  grid place-content-center w-6 h-6   bg-blue-500">{totalItems}</span>
+                        }
+                        <IoCartOutline size={40} className="text-white  cursor-pointer " />
+                    </Link>
+
+                    <IoMenuOutline onClick={() => openSideMenu()} className="z-50 text-white cursor-pointer" size={50} />
                 </div>
             </div>
         </header>

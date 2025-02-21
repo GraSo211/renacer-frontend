@@ -7,6 +7,7 @@ interface Producto {
     description: string;
     images: string[];
     price: number;
+    slug:string;
 }
 
 interface Props {

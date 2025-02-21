@@ -1,5 +1,5 @@
 import React from "react";
-import Link from "next/link";
+
 import Image from "next/image";
 import clsx from "clsx";
 import { IoCardOutline } from "react-icons/io5";
@@ -47,14 +47,20 @@ const productsInCart = [
     },
 ];
 
-interface Props {
-    params: {
-        id: string;
-    };
+import type { Metadata } from 'next'
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+ const {id}: {id:string} = await params;
+   return { title: "Pedido: "+ id }
 }
 
-export default function Page({ params }: Props) {
-    const { id } = params;
+
+interface Props {
+    params:Promise<{ id: string}>; 
+}
+
+export default async function Page({ params }: Props) {
+    const { id }:{id:string} = await params;
 
     // queda verificar
     // redirect
@@ -131,7 +137,6 @@ export default function Page({ params }: Props) {
                                 <span className="mx-2">Pendiente De Pago</span>
                                 <span className="mx-2">Pagada</span>
                             </div>
-                           
                         </div>
                     </section>
                 </div>

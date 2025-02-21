@@ -1,3 +1,5 @@
+export const revalidate = 10;
+export const dynamic = "force-static";
 interface Product {
     id: string;
     name: string;
@@ -5,11 +7,32 @@ interface Product {
     description: string;
     price: number;
     images: string[];
+    slug: string;
 }
 
 interface Props {
-    params: {
-        id: string;
+    params: Promise<{ slug: string }>;
+}
+
+
+
+export async function generateMetadata({ params }: Props,): Promise<Metadata> {
+    // read route params
+    const { slug }: { slug: string } = await params;
+
+    // fetch data
+    const response = await fetch(`http://localhost:3000/api/products/slug/${slug}`);
+    const product = await response.json();
+
+
+    return {
+        title: product.name ,
+        description: product.description,
+        openGraph: {
+            title: product.name,
+            description: product.description,
+            images: [product.images[0]],
+        },
     };
 }
 
@@ -17,15 +40,28 @@ import ImgCarousel from "@/app/components/productComponents/carouselImages/ImgCa
 import ImgMobileCarousel from "@/app/components/productComponents/carouselImages/ImgMobileCarousel";
 
 import AddToCart from "@/app/components/productComponents/AddToCart";
+import notFound from "@/app/not-found";
+import { Metadata } from "next";
 
 export default async function Page({ params }: Props) {
-    const { id } = await params;
+    const { slug }: { slug: string } = await params;
+    let product: Product | null = null;
+    try {
+        const response = await fetch(`http://localhost:3000/api/products/slug/${slug}`);
 
-    const product: Product = await fetch(`http://localhost:3000/api/products/id/${id}`)
-        .then((response) => response.json())
-        .then((data) => {
-            return data;
-        });
+        if (!response.ok) {
+            return notFound();
+        }
+
+        product = await response.json();
+
+        if (!product) {
+            return notFound();
+        }
+    } catch (e) {
+        console.log(e);
+        return notFound();
+    }
 
     return (
         <main className="md:mt-5 mb-20  grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
@@ -40,7 +76,7 @@ export default async function Page({ params }: Props) {
 
             <div className=" col-span-1 px-5">
                 {/* Titulo */}
-                <h1 className="font-bold antialiased text-xl   ">{product.name.toUpperCase()}</h1>
+                <h1 className="font-bold antialiased text-xl   ">{product.name}</h1>
 
                 {/* Categoria  */}
                 <h2 className="font-bold  text-base ">{product.category}</h2>
@@ -48,10 +84,11 @@ export default async function Page({ params }: Props) {
                 {/* Precio */}
                 <p className="text-red-600 text-base  font-bold ">$ {product.price}</p>
 
-                <AddToCart></AddToCart>
+                <AddToCart product={product} ></AddToCart>
 
                 {/* Descripcion */}
-                <p className="font-bold text-base">{product.description}</p>
+                <h3 className="font-bold mt-2">Descripción</h3>
+                <p className=" text-base">{product.description}</p>
             </div>
 
             <div className="col-span-full  bg-gray-200 h-[1px] "></div>
