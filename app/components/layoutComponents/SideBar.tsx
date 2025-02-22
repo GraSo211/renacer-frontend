@@ -11,6 +11,11 @@ export const SideBar = () => {
     const isSideMenuOpen = useSideMenu((state) => state.isSideMenuOpen);
     const closeMenu = useSideMenu((state) => state.closeSideMenu);
 
+    const logOut = () => {
+        localStorage.removeItem("token");
+        closeMenu();
+    };
+
     return (
         <>
             {isSideMenuOpen && (
@@ -33,7 +38,7 @@ export const SideBar = () => {
                 <IoCloseOutline size={50} className="absolute top-5 right-5 cursor-pointer" onClick={() => closeMenu()} />
                 <div className="relative mt-14">
                     <IoSearchOutline size={20} className={"absolute top-2 left-2"} />
-                    <input type="text" placeholder="Buscar" className="w-full bg-gray-50 rounded pl-10 py-1 pr-10 border-b-2 text-xl" />
+                    <input type="text" placeholder="Buscar" className="w-full bg-gray-50 rounded pl-10 py-1 pr-10 border-b-2 border-gray-200  text-xl" />
                 </div>
 
                 <Link href={"/xd"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
@@ -50,7 +55,7 @@ export const SideBar = () => {
                     <span className="ml-3 text-xl ">Ingresar</span>
                 </Link>
 
-                <Link href={"/xd"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
+                <Link href={"/"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={logOut}>
                     <IoLogOutOutline size={30} className="top-2 left-2 " />
                     <span className="ml-3 text-xl ">Salir</span>
                 </Link>

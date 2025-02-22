@@ -2,6 +2,7 @@ import React from "react";
 
 import Link from "next/link";
 import ProductsInCart from "../components/cartComponents/ProductsInCart";
+import OrderSummary from "../components/cartComponents/OrderSummary";
 
 
 export default function Page() {
@@ -26,28 +27,7 @@ export default function Page() {
                     </section>
 
                     {/* Checkout */}
-                    <section className="bg-white rounded-xl shadow-xl p-7 h-fit">
-                        <h2 className="text-2xl mb-2">Resumen de Pedido</h2>
-                        <div className="grid grid-cols-2  ">
-                            <span>Nro. Productos</span>
-                            <span className="text-right">{5}</span>
-
-                            <span>Subtotal</span>
-                            <span className="text-right">$ 100</span>
-
-                            <span>Impuestos</span>
-                            <span className="text-right">$ 100</span>
-
-                            <span className="mt-5 text-2xl">Total:</span>
-                            <span className=" mt-5 text-2xl text-right">{5}</span>
-                        </div>
-
-                        <div className="mt-5 mb-2 w-full">
-                            <Link href={"/checkout/address"} className="flex rounded border justify-center bg-blue-600 text-white hover:bg-blue-700 p-2 ">
-                                Checkout
-                            </Link>
-                        </div>
-                    </section>
+                    <OrderSummary></OrderSummary>
                 </div>
             </div>
         </main>

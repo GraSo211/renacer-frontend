@@ -15,6 +15,12 @@ type ProductCart = {
 interface Cart {
     cart: ProductCart[];
     getTotalProducts: () => number;
+    getOrderInformation: () => {
+        total: number;
+        subTotal: number;
+        taxes: number;
+        cantProds: number;
+    };
     addToCart: (product: ProductCart) => void;
     removeFromCart: (product: ProductCart) => void;
     updateProductQuantity: (product: ProductCart, quantity: number) => void;
@@ -29,6 +35,16 @@ const cartStore: StateCreator<Cart> = (set, get) => ({
 
         return cart.reduce((total, i) => total + i.quantity, 0);
     },
+
+    getOrderInformation:()=>{
+        const {cart} = get();
+        const subTotal = cart.reduce((total, i)=> total + i.price * i.quantity, 0);
+        const taxes = subTotal * 0.10;
+        const total = subTotal + taxes;
+        const cantProds = cart.reduce((total, i)=> total + i.quantity, 0);
+        return {total, subTotal, taxes, cantProds};
+    },
+
 
     addToCart: (product: ProductCart) => {
         const { cart } = get();

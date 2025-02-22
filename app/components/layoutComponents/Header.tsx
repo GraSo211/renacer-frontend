@@ -7,8 +7,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSideMenu } from "../../services/sideMenu";
 import { IoCartOutline, IoMenuOutline } from "react-icons/io5";
-import { useCart } from '../../services/cart';
-
+import { useCart } from "../../services/cart";
 
 const roboto = Dancing_Script({
     subsets: ["latin"],
@@ -25,13 +24,12 @@ export default function Header() {
     const [scroll, setScroll] = useState<boolean>(false);
     const openSideMenu = useSideMenu((state) => state.openSideMenu);
 
-    const totalItems = useCart(state=>state.getTotalProducts() );
+    const totalItems = useCart((state) => state.getTotalProducts());
     const [loaded, setLoaded] = useState(false);
 
     useEffect(() => {
         setLoaded(true);
-
-    },[])
+    }, []);
 
     useEffect(() => {
         const scrolled = () => {
@@ -64,9 +62,9 @@ export default function Header() {
                 </div>
                 <div className="w-1/3 flex justify-end gap-3 pr-6 items-center">
                     <Link href={"/cart"} className="relative">
-                        {
-                            (loaded && totalItems > 0) && <span className="absolute text-white rounded-full right-1.5 -z-10 -top-2.5 text-sm  grid place-content-center w-6 h-6   bg-blue-500">{totalItems}</span>
-                        }
+                        {loaded && totalItems > 0 && (
+                            <span className="absolute text-white rounded-full right-1.5 -z-10 -top-2.5 text-sm  grid place-content-center w-6 h-6   bg-blue-500">{totalItems}</span>
+                        )}
                         <IoCartOutline size={40} className="text-white  cursor-pointer " />
                     </Link>
 

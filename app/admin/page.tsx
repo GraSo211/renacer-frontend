@@ -90,7 +90,6 @@ export default function Page() {
                             });
 
                             const image = dataEntry.get("image")!;
-
                             const formData = new FormData();
                             formData.append("productModel", new Blob([productModel], { type: "application/json" }));
                             formData.append("image", image);
