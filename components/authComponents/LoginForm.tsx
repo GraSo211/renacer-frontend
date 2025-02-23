@@ -6,15 +6,15 @@ import React, {  useActionState, useEffect } from "react";
 import { IoInformationCircleOutline } from "react-icons/io5";
 import { authenticate } from "@/actions/login";
 import clsx from "clsx";
-import { useRouter } from "next/navigation";
+
 
 
 export default function LoginForm() {
     const [state, formAction, isPending] = useActionState(authenticate, undefined);
-    const router =  useRouter();
+
     useEffect(()=>{
         if(state === "success"){
-            router.replace("/")
+            window.location.replace("/")
         }
     },[state])
 

@@ -19,8 +19,7 @@ export const SideBar = () => {
     const isAdmin = session?.user.role === "ADMIN";
 
     const handleExit = () => {
-        logout();
-        closeMenu();
+        logout().finally(()=>(closeMenu(),window.location.reload()));
     };
 
     return (
@@ -75,7 +74,6 @@ export const SideBar = () => {
                     <>
                         {!isAdmin && (
                             <>
-                                
                                 <Link href={"/perfil"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
                                     <IoPersonOutline size={30} className="top-2 left-2 " />
                                     <span className="ml-3 text-xl ">Perfil</span>
