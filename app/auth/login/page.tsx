@@ -1,8 +1,14 @@
 
 
-import LoginForm from "@/app/components/authComponents/LoginForm";
+import { auth } from "@/auth.config";
+import LoginForm from "@/components/authComponents/LoginForm";
+import { redirect } from "next/navigation";
 
-export default function Page() {
+export default async function Page() {
+
+
+    const session = await auth();
+    if(session?.user){redirect("/")}
 
     return (
         <main className="flex flex-col w-full   ">

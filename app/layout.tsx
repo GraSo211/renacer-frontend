@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import { Montserrat } from "next/font/google";
 import "./globals.css";
-import Header from "./components/layoutComponents/Header";
-import { SideBar } from "./components/layoutComponents/SideBar";
-import Footer from "./components/layoutComponents/Footer";
+import Header from "../components/layoutComponents/Header";
+import { SideBar } from "../components/layoutComponents/SideBar";
+import Footer from "../components/layoutComponents/Footer";
+import { Provider } from "@/components/providers/Provider";
 
 const montserrat = Montserrat({
     subsets: ["latin"],
@@ -12,8 +13,8 @@ const montserrat = Montserrat({
 });
 export const metadata: Metadata = {
     title: {
-        template:"%s | Renacer - Tienda de Velas y Aromas",
-        default:"Renacer - Tienda de Velas y Aromas"
+        template: "%s | Renacer - Tienda de Velas y Aromas",
+        default: "Renacer - Tienda de Velas y Aromas",
     },
 
     authors: { name: "GraSo" },
@@ -26,7 +27,7 @@ export const viewport: Viewport = {
     initialScale: 1,
 };
 
-export default function RootLayout({
+export default async function RootLayout({
     children,
 }: Readonly<{
     children: React.ReactNode;
@@ -34,10 +35,12 @@ export default function RootLayout({
     return (
         <html lang="es" className={montserrat.className}>
             <body className={` z-50  antialiased grid  min-h-dvh grid-rows-[auto_1fr_auto]  `}>
-                <Header />
-                <SideBar></SideBar>
-                {children}
-                <Footer />
+                <Provider>
+                    <Header />
+                    <SideBar></SideBar>
+                    {children}
+                    <Footer />
+                </Provider>
             </body>
         </html>
     );

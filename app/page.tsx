@@ -1,7 +1,7 @@
 import styles from "./style.module.css";
 import Link from "next/link";
-import Cartel from "./components/homeComponents/Cartel";
-import Carrousel from "./components/homeComponents/Carrousel";
+import Cartel from "../components/homeComponents/Cartel";
+import Carrousel from "../components/homeComponents/Carrousel";
 
 
 import type { Metadata } from 'next'

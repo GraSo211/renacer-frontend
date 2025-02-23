@@ -36,10 +36,10 @@ export async function generateMetadata({ params }: Props,): Promise<Metadata> {
     };
 }
 
-import ImgCarousel from "@/app/components/productComponents/carouselImages/ImgCarousel";
-import ImgMobileCarousel from "@/app/components/productComponents/carouselImages/ImgMobileCarousel";
+import ImgCarousel from "@/components/productComponents/carouselImages/ImgCarousel";
+import ImgMobileCarousel from "@/components/productComponents/carouselImages/ImgMobileCarousel";
 
-import AddToCart from "@/app/components/productComponents/AddToCart";
+import AddToCart from "@/components/productComponents/AddToCart";
 import notFound from "@/app/not-found";
 import { Metadata } from "next";
 

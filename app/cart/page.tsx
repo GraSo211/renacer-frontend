@@ -1,8 +1,8 @@
 import React from "react";
 
 import Link from "next/link";
-import ProductsInCart from "../components/cartComponents/ProductsInCart";
-import OrderSummary from "../components/cartComponents/OrderSummary";
+import ProductsInCart from "../../components/cartComponents/ProductsInCart";
+import OrderSummary from "../../components/cartComponents/OrderSummary";
 
 
 export default function Page() {

@@ -35,9 +35,9 @@ interface Props{
     searchParams:Promise<{[key: string]: string | string[] | undefined}>
 }
 
-import FilterProducts from "../components/productComponents/FilterProducts";
-import { ProductGrid } from "../components/productComponents/ProductGrid";
-import Pagination from "../components/utilComponents/Pagination";
+import FilterProducts from "../../components/productComponents/FilterProducts";
+import { ProductGrid } from "../../components/productComponents/ProductGrid";
+import Pagination from "../../components/utilComponents/Pagination";
 
 export default async function Page({searchParams}:Props) {
 

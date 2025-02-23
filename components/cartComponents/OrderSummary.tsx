@@ -1,6 +1,6 @@
 "use client";
 
-import { useCart } from "@/app/services/cart";
+import { useCart } from "@/services/cart";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import React, { useEffect, useState } from "react";

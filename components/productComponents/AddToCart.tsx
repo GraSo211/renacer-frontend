@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import QuantitySelector from "./QuantitySelector";
 import { MdAddShoppingCart } from "react-icons/md";
-import { useCart } from "@/app/services/cart";
+import { useCart } from "@/services/cart";
 
 
 type ProductCart = {
