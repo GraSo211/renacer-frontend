@@ -17,3 +17,24 @@ export async function authenticate(prevState: string | undefined, formData: Form
         return "CredentialsSignin";
     }
 }
+
+
+
+export async function login(username:string, password:string){
+    try{
+        await signIn("credentials", {
+            username,
+            password,
+            redirect: false,
+        });
+        return {ok:true}
+    }catch{
+        return {
+            ok:false,
+            message:"No se pudo iniciar sesion."
+        }
+    }
+    
+    
+    
+}

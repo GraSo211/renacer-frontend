@@ -5,10 +5,9 @@ import { IoCartOutline, IoCloseOutline, IoHomeOutline, IoLogInOutline, IoLogOutO
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
 import { useSideMenu } from "../../services/sideMenu";
-import { useSession } from "next-auth/react";
+import { signOut, useSession } from "next-auth/react";
 
 import clsx from "clsx";
-import { logout } from "@/actions/logout";
 
 export const SideBar = () => {
     const isSideMenuOpen = useSideMenu((state) => state.isSideMenuOpen);
@@ -16,10 +15,10 @@ export const SideBar = () => {
 
     const { data: session } = useSession();
     const isAuthenticated = !!session?.user;
-    const isAdmin = session?.user.role === "ADMIN";
+    const isAdmin = session?.user?.role === "ADMIN";
 
     const handleExit = () => {
-        logout().finally(()=>(closeMenu(),window.location.reload()));
+       signOut();
     };
 
     return (

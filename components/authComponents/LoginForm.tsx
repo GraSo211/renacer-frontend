@@ -22,14 +22,14 @@ export default function LoginForm() {
         <form className="space-y-4 md:space-y-3 " action={formAction}>
             <div>
                 <label htmlFor="username" className="block mb-2 text-md font-medium text-gray-900 ">
-                    Usuario
+                    Email
                 </label>
                 <input
-                    type="text"
+                    type="email"
                     name="username"
                     id="username"
                     className="bg-gray-50 border text-md border-gray-300 text-gray-900 rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 "
-                    placeholder="Usuario"
+                    placeholder="email@gmail.com"
                     required={true}
                 />
             </div>

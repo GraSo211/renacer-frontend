@@ -1,20 +1,37 @@
-import NextAuth from "next-auth";
+import NextAuth, { NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 
+export const authConfig: NextAuthConfig = {
+    pages: {
+        signIn: "/auth/login",
+        newUser: "/auth/signup",
+    },
 
+    callbacks: {
+        async authorized({ auth, request: { nextUrl } }) {
+            const isLoggedIn = !!auth?.user;
+            const isOnProductPage = nextUrl.pathname.startsWith("/productos");
+            if (isOnProductPage) {
+                if (isLoggedIn) return true;
+                return false; // Redirect unauthenticated users to login page
+            } else if (isLoggedIn) {
+                
+            }
+            return true;
+        },
 
-export const { handlers, signIn, signOut, auth } = NextAuth({
+        async jwt({ token, user, account, profile }) {
 
-    callbacks:{
-        jwt({token, user}){
-            if(user) token.data = user;
+            if (user) {
+
+                token.data = user;
+            }
             return token;
         },
-        session({session,token,user}){
-            
+        async session({ session, token }) {
             session.user = token.data as any;
             return session;
-        }
+        },
     },
 
     providers: [
@@ -37,7 +54,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                 try {
                     dataToken = await resToken.json();
                 } catch {
-    
                     return null;
                 }
 
@@ -52,17 +68,11 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     return null;
                 }
 
-                let dataUser;
-                try {
-                    dataUser = await resUser.json();
-                } catch {
-                    return null;
-                }
-
+                const dataUser = await resUser.json();
                 return dataUser;
             },
         }),
     ],
+};
 
-    secret: process.env.NEXTAUTH_SECRET,
-});
+export const { signIn, signOut, auth, handlers } = NextAuth(authConfig);

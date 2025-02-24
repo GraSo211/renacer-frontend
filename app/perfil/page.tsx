@@ -5,7 +5,7 @@ import React from 'react'
 
 export default async function page() {
     const session = await auth();
-    console.log(session)
+
     if(!session?.user){
         redirect("/auth/login")
     }
