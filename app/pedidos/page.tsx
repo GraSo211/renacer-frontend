@@ -14,10 +14,10 @@ export const metadata = {
 
 export default function page() {
     return (
-        <div className="flex  flex-col p-4 gap-5">
+        <main className="flex  flex-col p-4 gap-5">
             <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Pedidos</h1>
 
-            <div className="mb-10 bg-sky-400">
+            <div className="mb-10 ">
                 <table className="min-w-full  ">
                     <thead className="bg-gray-200 border-b">
                         <tr>
@@ -66,6 +66,6 @@ export default function page() {
                     </tbody>
                 </table>
             </div>
-        </div>
+        </main>
     );
 }

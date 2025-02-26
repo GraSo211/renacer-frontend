@@ -12,7 +12,7 @@ export default async function page() {
 
     const user = JSON.stringify(session.user)
   return (
-    <div>perfil xd
+    <main>PERFIL
 
         <p> {user}</p>
         <div className='flex flex-col gap-1'>
@@ -23,7 +23,7 @@ export default async function page() {
         </div>
 
 
-    </div>
+    </main>
     
   )
 }
