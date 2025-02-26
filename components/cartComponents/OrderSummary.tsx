@@ -40,7 +40,7 @@ export default function OrderSummary() {
 
             <div className="mt-5 mb-2 w-full">
                 <Link href={"/checkout/address"} className="flex rounded border justify-center bg-blue-600 text-white hover:bg-blue-700 p-2 ">
-                    Checkout
+                    Finalizar Compra
                 </Link>
             </div>
         </section>
