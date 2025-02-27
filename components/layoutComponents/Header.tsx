@@ -5,9 +5,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 
 import { usePathname } from "next/navigation";
-import { useSideMenu } from "../../services/sideMenu";
+import { useSideMenu } from "../../services/stores/sideMenu";
 import { IoCartOutline, IoMenuOutline } from "react-icons/io5";
-import { useCart } from "../../services/cart";
+import { useCart } from "../../services/stores/cart";
 
 const roboto = Dancing_Script({
     subsets: ["latin"],

@@ -3,7 +3,7 @@ import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import QuantitySelector from "../productComponents/QuantitySelector";
 
-import { useCart } from "@/services/cart";
+import { useCart } from "@/services/stores/cart";
 import Link from "next/link";
 
 export default function ProductsInCart() {

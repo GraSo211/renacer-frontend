@@ -1,15 +1,17 @@
 "use client";
 
 import clsx from "clsx";
-import React from "react";
+import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { provincias } from "@/data/provincias-data";
+import { useAddressStore } from "@/services/stores/address";
+import { setUserAddress } from "@/actions/setUserAddress";
+import { useSession } from "next-auth/react";
 interface FormInput {
-    nombres: string;
-    apellidos: string;
+    nombre: string;
+    apellido: string;
     direccion: string;
-    direccion2?: string;
-    codigoPostal: number;
+    codigoPostal: string;
     ciudad: string;
     provincia: string;
     pais: string;
@@ -18,13 +20,36 @@ interface FormInput {
 }
 
 export default function AdressForm() {
+
+    const {data:session} = useSession({required:true});
+
+    const setAddress = useAddressStore((state)=>state.addAddress);
+    const address = useAddressStore((state)=>state.address);
     const {
         register,
+        reset,
         handleSubmit,
         formState: { isValid },
     } = useForm<FormInput>();
-    const onSubmit = (data) => {
-        console.log(data);
+
+    useEffect(() => {
+      if(address.nombre){
+        reset(address);
+      }
+    }, [reset, address])
+
+
+    const onSubmit = (data:FormInput) => {
+        setAddress(data)
+        console.log("entramos aca")
+        const {recordarDireccion, ...restoAddressForm} = data;
+        console.log(recordarDireccion)
+        if(recordarDireccion){
+            console.log("paserpor aca")
+            setUserAddress(restoAddressForm, session!.user.id)
+        }else{
+
+        }
     };
     return (
         <div className="w-full  xl:w-[1000px] flex flex-col justify-center text-left">
@@ -33,13 +58,13 @@ export default function AdressForm() {
 
             <form className="grid grid-cols-1 gap-2 sm:gap-5 sm:grid-cols-2" onSubmit={handleSubmit(onSubmit)}>
                 <div className="flex flex-col mb-2">
-                    <span>Nombres</span>
-                    <input type="text" className="p-1 border border-gray-200 rounded-md bg-gray-100" {...register("nombres", { required: true })} autoFocus />
+                    <span>Nombre</span>
+                    <input type="text" className="p-1 border border-gray-200 rounded-md bg-gray-100" {...register("nombre", { required: true })} autoFocus />
                 </div>
 
                 <div className="flex flex-col mb-2">
-                    <span>Apellidos</span>
-                    <input type="text" className="p-1 border border-gray-200 rounded-md bg-gray-100" {...register("apellidos", { required: true })} />
+                    <span>Apellido</span>
+                    <input type="text" className="p-1 border border-gray-200 rounded-md bg-gray-100" {...register("apellido", { required: true })} />
                 </div>
 
                 <div className="flex flex-col mb-2">
@@ -88,6 +113,7 @@ export default function AdressForm() {
                             type="checkbox"
                             className="before:content[''] peer relative h-5 w-5 cursor-pointer appearance-none rounded-md border border-teal-500 transition-all before:absolute before:top-2/4 before:left-2/4 before:block before:h-12 before:w-12 before:-translate-y-2/4 before:-translate-x-2/4 before:rounded-full before:bg-blue-gray-500 before:opacity-0 before:transition-opacity checked:border-teal-500 checked:bg-teal-500 checked:before:bg-teal-500 hover:before:opacity-10"
                             id="checkbox-5"
+                            {...register("recordarDireccion", { required: false })}
                         />
                         <div className="pointer-events-none absolute top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 text-white opacity-0 transition-opacity peer-checked:opacity-100">
                             <svg xmlns="http://www.w3.org/2000/svg" className="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" stroke="currentColor" strokeWidth="1">

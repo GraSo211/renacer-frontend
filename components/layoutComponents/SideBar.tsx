@@ -4,7 +4,7 @@ import React from "react";
 import { IoCartOutline, IoCloseOutline, IoHomeOutline, IoLogInOutline, IoLogOutOutline, IoPersonOutline, IoSearchOutline, IoTicketOutline } from "react-icons/io5";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
-import { useSideMenu } from "../../services/sideMenu";
+import { useSideMenu } from "../../services/stores/sideMenu";
 import { signOut, useSession } from "next-auth/react";
 
 import clsx from "clsx";
