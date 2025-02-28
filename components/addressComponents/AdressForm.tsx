@@ -5,8 +5,10 @@ import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { provincias } from "@/data/provincias-data";
 import { useAddressStore } from "@/services/stores/address";
-import { setUserAddress } from "@/actions/setUserAddress";
+import { setUserAddress } from "@/actions/address/setUserAddress";
 import { useSession } from "next-auth/react";
+import { deleteUserAddress } from "@/actions/address/deleteUserAddress";
+import { useRouter } from "next/navigation";
 interface FormInput {
     nombre: string;
     apellido: string;
@@ -19,8 +21,23 @@ interface FormInput {
     recordarDireccion: boolean;
 }
 
-export default function AdressForm() {
+interface Address {
+    nombre: string;
+    apellido: string;
+    direccion: string;
+    codigoPostal: string;
+    ciudad: string;
+    provincia: string;
+    pais: string;
+    telefono: string;
+}
 
+interface Props{
+    userStoredAdress?: Partial<Address>;
+}
+
+export default function AdressForm({ userStoredAdress={}}:Props) {
+    const router = useRouter();
     const {data:session} = useSession({required:true});
 
     const setAddress = useAddressStore((state)=>state.addAddress);
@@ -30,7 +47,12 @@ export default function AdressForm() {
         reset,
         handleSubmit,
         formState: { isValid },
-    } = useForm<FormInput>();
+    } = useForm<FormInput>({
+        defaultValues:{
+            ...userStoredAdress,
+            recordarDireccion:false,
+        }
+    });
 
     useEffect(() => {
       if(address.nombre){
@@ -41,15 +63,17 @@ export default function AdressForm() {
 
     const onSubmit = (data:FormInput) => {
         setAddress(data)
-        console.log("entramos aca")
+      
         const {recordarDireccion, ...restoAddressForm} = data;
-        console.log(recordarDireccion)
+        
         if(recordarDireccion){
-            console.log("paserpor aca")
             setUserAddress(restoAddressForm, session!.user.id)
         }else{
-
+            deleteUserAddress(session!.user.id)
+            
         }
+
+        router.replace("/checkout")
     };
     return (
         <div className="w-full  xl:w-[1000px] flex flex-col justify-center text-left">

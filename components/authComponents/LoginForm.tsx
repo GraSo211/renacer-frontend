@@ -4,7 +4,7 @@ import Link from "next/link";
 import React, {  useActionState, useEffect } from "react";
 
 import { IoInformationCircleOutline } from "react-icons/io5";
-import { authenticate } from "@/actions/login";
+import { authenticate } from "@/actions/auth/login";
 import clsx from "clsx";
 
 

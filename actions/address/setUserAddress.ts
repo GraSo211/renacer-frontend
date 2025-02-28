@@ -14,9 +14,6 @@ interface Address {
 export const setUserAddress = async (address: Address, userId: string) => {
     try {
         const newAddress = await createOrReplaceAddress(address, userId);
-
-        console.log("holaa");
-        console.log(newAddress)
         return {
             ok: true,
             address: newAddress,
@@ -32,8 +29,8 @@ export const setUserAddress = async (address: Address, userId: string) => {
 
 const createOrReplaceAddress = async (address: Address, userId: string) => {
     try {
-        console.log(userId);
-        const response = await fetch(`http://localhost:3000/api/address/${userId}`);
+
+        const response = await fetch(`http://localhost:3000/api/address/user/${userId}`);
 
         const existentAddress = await response.json();
 
@@ -50,7 +47,6 @@ const createOrReplaceAddress = async (address: Address, userId: string) => {
         });
 
         if (existentAddress.status===404) {
-            console.log(addressToSave)
             const newAddress = await fetch(`http://localhost:3000/api/address/`, {
                 method: "POST",
                 headers: {

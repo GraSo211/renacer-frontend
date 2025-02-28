@@ -5,8 +5,8 @@ import React from "react";
 
 import clsx from "clsx";
 import { SubmitHandler, useForm } from "react-hook-form";
-import { signUp } from "@/actions/signUp";
-import { login } from "@/actions/login";
+import { signUp } from "@/actions/auth/signUp";
+import { login } from "@/actions/auth/login";
 
 
 interface SignForm {
