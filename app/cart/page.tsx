@@ -20,7 +20,7 @@ export default function Page() {
                         <Link href="/productos" className="underline b-5">
                             Continuar Comprando
                         </Link>
-
+                    hgola
 
                         <ProductsInCart></ProductsInCart>
              
