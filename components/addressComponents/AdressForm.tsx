@@ -62,10 +62,9 @@ export default function AdressForm({ userStoredAdress={}}:Props) {
 
 
     const onSubmit = (data:FormInput) => {
-        setAddress(data)
-      
+    
         const {recordarDireccion, ...restoAddressForm} = data;
-        
+        setAddress(restoAddressForm)    
         if(recordarDireccion){
             setUserAddress(restoAddressForm, session!.user.id)
         }else{

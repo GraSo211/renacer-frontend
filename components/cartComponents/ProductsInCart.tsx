@@ -25,8 +25,8 @@ export default function ProductsInCart() {
                 <span className="text-center">Loading...</span>
             ) : (
                 productsInCart.map((product, index) => (
-                    <div key={index} className="flex mb-5 border border-gray-100 justify-center  p-1 rounded-md ">
-                        <Link className="mt-1.5 h-fit rounded mr-2" href={"/producto/" + product.slug}>
+                    <div key={index} className="flex mb-2 border border-gray-100 justify-center  p-1 rounded-md ">
+                        <Link className=" h-fit rounded mr-2" href={"/producto/" + product.slug}>
                             <Image src={product.images[0]} width={1000} height={1000} alt={product.name} className="mr-5 rounded   w-[100px] h-[100px] object-cover"></Image>
                         </Link>
                         <div className="  w-full">
@@ -34,7 +34,7 @@ export default function ProductsInCart() {
                                 <p>{product.name}</p>
                             </Link>
                             <div className="flex gap-10">
-                                <p>{product.color}</p>
+                                <div style={{backgroundColor:product.color}} className="border border-gray-300 h-5 w-5" ></div>
                                 <p>{product.fragrance}</p>
                             </div>
 

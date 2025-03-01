@@ -8,7 +8,7 @@ export const provincias: Provincias[] =  [
     { "id": "CAT", "nombre": "Catamarca" },
     { "id": "CHA", "nombre": "Chaco" },
     { "id": "CHU", "nombre": "Chubut" },
-    { "id": "COR", "nombre": "Córdoba" },
+    { "id": "CBA", "nombre": "Córdoba" },
     { "id": "CTES", "nombre": "Corrientes" },
     { "id": "ER", "nombre": "Entre Ríos" },
     { "id": "FOR", "nombre": "Formosa" },
