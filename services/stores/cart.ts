@@ -39,7 +39,7 @@ const cartStore: StateCreator<Cart> = (set, get) => ({
     getOrderInformation:()=>{
         const {cart} = get();
         const subTotal = cart.reduce((total, i)=> total + i.price * i.quantity, 0);
-        const taxes = subTotal * 0.10;
+        const taxes = subTotal * 0.15;
         const total = subTotal + taxes;
         const cantProds = cart.reduce((total, i)=> total + i.quantity, 0);
         return {total, subTotal, taxes, cantProds};

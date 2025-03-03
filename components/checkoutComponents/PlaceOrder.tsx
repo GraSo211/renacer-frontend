@@ -5,6 +5,7 @@ import { useAddressStore } from "../../services/stores/address";
 import { useShallow } from "zustand/shallow";
 import clsx from "clsx";
 import { provincias } from "@/data/provincias-data";
+import { placeOrder } from "@/actions/order/placeOrder";
 
 export default function PlaceOrder() {
     const [loaded, setLoaded] = useState<boolean>(false);
@@ -26,6 +27,10 @@ export default function PlaceOrder() {
 
         }))
         console.log(productsToOrder)
+
+
+        const res = await placeOrder(productsToOrder,address);
+        console.log(res)
 
         setIsPlacingOrder(false);
         
