@@ -3,13 +3,6 @@
 import { auth } from "@/auth.config";
 
 
-interface ProductToOrder{
-    productId: string,
-    quantity: number,
-    color: string,
-    aroma: string,
-
-}
 
 interface Address {
     nombre: string;
