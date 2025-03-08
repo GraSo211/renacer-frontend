@@ -36,7 +36,7 @@ interface Props{
     userStoredAdress?: Partial<Address>;
 }
 
-export default function AdressForm({ userStoredAdress={}}:Props) {
+export default function AdressForm({ }:Props) {
     const router = useRouter();
     const {data:session} = useSession({required:true});
 
@@ -49,7 +49,7 @@ export default function AdressForm({ userStoredAdress={}}:Props) {
         formState: { isValid },
     } = useForm<FormInput>({
         defaultValues:{
-            ...userStoredAdress,
+           
             recordarDireccion:false,
         }
     });
@@ -62,8 +62,9 @@ export default function AdressForm({ userStoredAdress={}}:Props) {
 
 
     const onSubmit = (data:FormInput) => {
-    
+        
         const {recordarDireccion, ...restoAddressForm} = data;
+        console.log("hola:",restoAddressForm)
         setAddress(restoAddressForm)    
         if(recordarDireccion){
             setUserAddress(restoAddressForm, session!.user.id)

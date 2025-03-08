@@ -10,15 +10,16 @@ import { placeOrder } from "@/actions/order/placeOrder";
 export default function PlaceOrder() {
     const [loaded, setLoaded] = useState<boolean>(false);
     const address = useAddressStore((state) => state.address);
+
     const { total, subTotal, taxes, cantProds } = useCart(useShallow((state) => state.getOrderInformation()));
 
-    const [isPlacingOrder,setIsPlacingOrder] = useState<boolean>(false);
+    const [isPlacingOrder, setIsPlacingOrder] = useState<boolean>(false);
 
-    const cart = useCart((state)=> state.cart)
+    const cart = useCart((state) => state.cart);
 
-    const onPlaceOrder = async ()=>{
+    const onPlaceOrder = async () => {
         setIsPlacingOrder(true);
-        
+       
         const productsToOrder = cart.map((product)=>({
             productId: product.id,
             quantity: product.quantity,
@@ -30,11 +31,9 @@ export default function PlaceOrder() {
 
 
         const res = await placeOrder(productsToOrder,address);
-        console.log(res)
-
+        console.log(res) 
         setIsPlacingOrder(false);
-        
-    }
+    };
 
     useEffect(() => {
         setLoaded(true);
@@ -48,7 +47,7 @@ export default function PlaceOrder() {
                 <p>{address.direccion}</p>
                 <p>{address.codigoPostal}</p>
                 <p>{address.ciudad}</p>
-                <p>{provincias.find(p => p.id === address.provincia)?.nombre }</p>
+                <p>{provincias.find((p) => p.id === address.provincia)?.nombre}</p>
                 <p>{address.pais}</p>
                 <p>{address.telefono}</p>
             </div>
@@ -74,13 +73,14 @@ export default function PlaceOrder() {
                     Al hacer click en &quot;Generar Pedido&quot;, aceptas nuestros <span className="underline">términos y condiciones</span> y{" "}
                     <span className="underline">politica de privacidad.</span>{" "}
                 </p>
-                <button onClick={onPlaceOrder} disabled={isPlacingOrder} className={clsx(
-                    "flex rounded border justify-center  text-white  p-2 ",
-                    {
-                        "bg-gray-500 cursor-not-allowed":isPlacingOrder,
-                        "bg-blue-600 hover:bg-blue-700 cursor-pointer":!isPlacingOrder
-                    }
-                )}>
+                <button
+                    onClick={onPlaceOrder}
+                    disabled={isPlacingOrder}
+                    className={clsx("flex rounded border justify-center  text-white  p-2 ", {
+                        "bg-gray-500 cursor-not-allowed": isPlacingOrder,
+                        "bg-blue-600 hover:bg-blue-700 cursor-pointer": !isPlacingOrder,
+                    })}
+                >
                     Generar Pedido
                 </button>
             </div>
