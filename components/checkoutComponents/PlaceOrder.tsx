@@ -6,10 +6,14 @@ import { useShallow } from "zustand/shallow";
 import clsx from "clsx";
 import { provincias } from "@/data/provincias-data";
 import { placeOrder } from "@/actions/order/placeOrder";
+import { useRouter } from "next/navigation";
 
 export default function PlaceOrder() {
     const [loaded, setLoaded] = useState<boolean>(false);
+    const [error, setError] = useState("");
     const address = useAddressStore((state) => state.address);
+    const clearCart = useCart((state) => state.clearCart);
+    const router = useRouter();
 
     const { total, subTotal, taxes, cantProds } = useCart(useShallow((state) => state.getOrderInformation()));
 
@@ -19,7 +23,7 @@ export default function PlaceOrder() {
 
     const onPlaceOrder = async () => {
         setIsPlacingOrder(true);
-       
+
         const productsToOrder = cart.map((product)=>({
             productId: product.id,
             quantity: product.quantity,
@@ -27,12 +31,20 @@ export default function PlaceOrder() {
             aroma: product.fragrance,
 
         }))
-        console.log(productsToOrder)
-
 
         const res = await placeOrder(productsToOrder,address);
-        console.log(res) 
-        setIsPlacingOrder(false);
+        if(!res.ok){
+            setIsPlacingOrder(false);
+            setError(res.message);
+            console.log("hola")
+            return;
+        }
+
+        clearCart();
+        router.replace("/pedidos/"+ res.dataOrder.id);
+
+
+     
     };
 
     useEffect(() => {
@@ -73,6 +85,9 @@ export default function PlaceOrder() {
                     Al hacer click en &quot;Generar Pedido&quot;, aceptas nuestros <span className="underline">términos y condiciones</span> y{" "}
                     <span className="underline">politica de privacidad.</span>{" "}
                 </p>
+
+                <p className="text-red-500 ">{error}</p>
+
                 <button
                     onClick={onPlaceOrder}
                     disabled={isPlacingOrder}

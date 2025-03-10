@@ -93,9 +93,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         body: JSON.stringify(dataForOrder),
     });
 
-    const dataOrder = await orderRes;
-
-    console.log(dataForOrder);
-    console.log(dataOrder);
-    console.log(address);
+    const dataOrder = await orderRes.json();
+    return {dataOrder, ok:true, message:"Succeed"};
+    
 };
