@@ -2,17 +2,7 @@
 
 import { auth } from "@/auth.config";
 
-interface Product {
-    id: string;
-    name: string;
-    description: string;
-    category: string;
-    images: string[];
-    price: number;
-    slug: string;
-    created_at: string;
-    updated_at: string;
-  }
+
 export const getOrderById = async (id: string) => {
     const session = await auth();
     if (!session?.user) {
@@ -25,12 +15,17 @@ export const getOrderById = async (id: string) => {
     try {
         const res = await fetch(`http://localhost:3000/api/orders/id/${id}`);
         const data = await res.json();
-        const prod= data
-        console.log("product",prod )
-   
-        return data;
+        if(data.error){
+            throw "Orden no existe"
+        }
+        console.log(session.user.role)
+        if(session.user.role === "USER"){
+            if(session.user.id !== data.user.id){
+                throw `${id} no es de usuario.`
+            }
+        }
 
-
+        return {...data,ok:true};
     } catch {
         return {
             ok: false,

@@ -24,27 +24,23 @@ export default function PlaceOrder() {
     const onPlaceOrder = async () => {
         setIsPlacingOrder(true);
 
-        const productsToOrder = cart.map((product)=>({
+        const productsToOrder = cart.map((product) => ({
             productId: product.id,
             quantity: product.quantity,
             color: product.color,
             aroma: product.fragrance,
+        }));
 
-        }))
-
-        const res = await placeOrder(productsToOrder,address);
-        if(!res.ok){
+        const res = await placeOrder(productsToOrder, address);
+        if (!res.ok) {
             setIsPlacingOrder(false);
             setError(res.message);
-            console.log("hola")
+            console.log("hola");
             return;
         }
 
-        /* clearCart(); */
-      /*   router.replace("/pedidos/"+ res.dataOrder.id); */
-
-
-
+        clearCart();
+        router.replace("/pedidos/" + res.dataOrder.id);
     };
 
     useEffect(() => {

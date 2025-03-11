@@ -6,6 +6,7 @@ import { IoCardOutline } from "react-icons/io5";
 
 import type { Metadata } from "next";
 import { getOrderById } from "@/actions/order/getOrderById";
+import { redirect, } from "next/navigation";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { id }: { id: string } = await params;
@@ -20,10 +21,14 @@ interface Order {
     itemsInOrder: number;
     created_at: string; // ISO date string
     updated_at: string; // ISO date string
-    user: any;
+    user: User;
     orderItems: OrderItem[];
     orderAddress: OrderAddress;
     paid: boolean;
+    ok?:boolean
+}
+interface User{
+    id:string
 }
 
 interface OrderItem {
@@ -67,13 +72,17 @@ interface Props {
 
 export default async function Page({ params }: Props) {
     const { id }: { id: string } = await params;
-
+    
     const order:Order = await getOrderById(id);
+    if(!order.ok){
+        redirect("/")
+    }
+    
 
     return (
         <div className="flex justify-center items-center  px-10 sm:px-0">
             <div className="flex flex-col  ">
-                <h1 className={`font-bold text-2xl  2xl:text-4xl `}>Pedido #{id.split("-", 1)}</h1>
+                <h1 className={`font-bold text-2xl  2xl:text-4xl mt-2`}>Pedido #{id.split("-", 1)}</h1>
                 <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px] ">
                     {/* Carrito */}
                     <section className="flex flex-col mt-5 ">
@@ -84,18 +93,18 @@ export default async function Page({ params }: Props) {
                             })}
                         >
                             <IoCardOutline size={30}></IoCardOutline>
-                            <span className="mx-2">Pendiente De Pago</span>
-                            <span className="mx-2">Pagada</span>
+                            <span className="mx-2">{order.paid?"Pagada":"Pendiente De Pago"}</span>
                         </div>
 
                         {/* Items */}
-                        {order.orderItems.map((item) => (
-                                <div key={item.id} className="flex mb-5 ">
-                                 <Image src={""} width={100} height={100} alt={item.product.name} className="mr-5 rounded w-[100px] h-[100px] object-contain"></Image>
+                        {order.orderItems.map((orderItem) => (
+                                <div key={orderItem.id} className="flex mb-5 ">
+                                <Image src={orderItem.product.images[0]} width={100} height={100} alt={orderItem.product.name} className="mr-5 rounded w-[100px] h-[100px] object-contain"></Image>
                                 <div className="  w-full">
-                                    <p>{item.product.name}</p>
-                                    <p>$ {item.price} * 3</p>
-                                </div> *
+                                    <p>{orderItem.product.name}</p>
+                                    <p>$ {orderItem.price} x {orderItem.quantity}</p>
+                                    <p className="font-bold">Subtotal: $ {orderItem.price * orderItem.quantity}</p>
+                                </div>
                             </div>
                         ))}
                     </section>
@@ -137,8 +146,7 @@ export default async function Page({ params }: Props) {
                                 })}
                             >
                                 <IoCardOutline size={30}></IoCardOutline>
-                                <span className="mx-2">Pendiente De Pago</span>
-                                <span className="mx-2">Pagada</span>
+                                <span className="mx-2">{order.paid?"Pagada":"Pendiente De Pago"}</span>
                             </div>
                         </div>
                     </section>
