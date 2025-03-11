@@ -40,11 +40,11 @@ export default function PlaceOrder() {
             return;
         }
 
-        clearCart();
-        router.replace("/pedidos/"+ res.dataOrder.id);
+        /* clearCart(); */
+      /*   router.replace("/pedidos/"+ res.dataOrder.id); */
 
 
-     
+
     };
 
     useEffect(() => {

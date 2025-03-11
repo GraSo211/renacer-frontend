@@ -39,6 +39,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         };
     }
 
+    // Obtenemos los ids de los productos y los buscamos
     const ids: string[] = products.map((p) => {
         return p.productId;
     });
@@ -47,11 +48,14 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         requestParam += "ids=" + id + "&";
     });
     const resProducts = await fetch(`http://localhost:3000/api/products/ids?${requestParam}`);
-
     const dataProducts: Product[] = await resProducts.json();
 
+
+    // Contamos la cantidad de productos.
     const itemsInOrder = products.reduce((count, p) => count + p.quantity, 0);
 
+
+    // Creamos el subtotal, tax y total
     const { subTotal, tax, total } = products.reduce(
         (totals, item) => {
             const productQuantity = item.quantity;
@@ -68,6 +72,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         { subTotal: 0, tax: 0, total: 0 }
     );
 
+
     const dataForOrder = {
         user: userId,
         itemsInOrder: itemsInOrder,
@@ -75,16 +80,15 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         tax: tax,
         total: total,
         orderItems: products.map((p) => ({
-            product: p.productId,
             quantity: p.quantity,
             color: p.color,
             aroma: p.aroma,
             price: dataProducts.find((product) => product.id === p.productId)?.price ?? 0,
+            product: p.productId
         })),
 
         orderAddress: address,
     };
-
     const orderRes = await fetch("http://localhost:3000/api/orders/", {
         method: "POST",
         headers: {
@@ -94,6 +98,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
     });
 
     const dataOrder = await orderRes.json();
+
     return {dataOrder, ok:true, message:"Succeed"};
     
 };

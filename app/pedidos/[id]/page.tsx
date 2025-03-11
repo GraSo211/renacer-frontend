@@ -32,7 +32,23 @@ interface OrderItem {
     price: number;
     color: string;
     aroma: string;
+    product:Product
 }
+
+
+interface Product {
+    id: string;
+    name: string;
+    description: string;
+    category: string;
+    images: string[];
+    price: number;
+    slug: string;
+    created_at: string;
+    updated_at: string;
+  }
+
+
 interface OrderAddress {
     id: string;
     nombre: string;
@@ -73,15 +89,13 @@ export default async function Page({ params }: Props) {
                         </div>
 
                         {/* Items */}
-                        {order.orderItems.map((product) => (
-                            <div key={product.id} className="flex mb-5 ">
-                                {/* <Image src={product.image[0]} width={100} height={100} alt={product.name} className="mr-5 rounded w-[100px] h-[100px] object-contain"></Image>
+                        {order.orderItems.map((item) => (
+                                <div key={item.id} className="flex mb-5 ">
+                                 <Image src={""} width={100} height={100} alt={item.product.name} className="mr-5 rounded w-[100px] h-[100px] object-contain"></Image>
                                 <div className="  w-full">
-                                    <p>{product.name}</p>
-                                    <p>$ {product.price} * 3</p>
-                                    <p className="font-bold">Subtotal: {(product.price * 3).toPrecision(6)}</p>
-                                    <button className="underline mt-3"> Remover </button>
-                                </div> */}
+                                    <p>{item.product.name}</p>
+                                    <p>$ {item.price} * 3</p>
+                                </div> *
                             </div>
                         ))}
                     </section>
