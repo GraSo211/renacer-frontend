@@ -9,6 +9,7 @@ import PlaceOrder from '../../components/checkoutComponents/PlaceOrder';
 
 
 
+
 export default function Page() {
 
 
@@ -30,6 +31,7 @@ export default function Page() {
 
                     {/* Checkout and Address */}
                     <PlaceOrder></PlaceOrder>
+                    
                 </div>
             </div>
         </main>

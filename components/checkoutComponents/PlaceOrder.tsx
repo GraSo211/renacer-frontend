@@ -8,6 +8,7 @@ import { provincias } from "@/data/provincias-data";
 import { placeOrder } from "@/actions/order/placeOrder";
 import { useRouter } from "next/navigation";
 
+
 export default function PlaceOrder() {
     const [loaded, setLoaded] = useState<boolean>(false);
     const [error, setError] = useState("");
@@ -94,6 +95,7 @@ export default function PlaceOrder() {
                 >
                     Generar Pedido
                 </button>
+                
             </div>
         </section>
     );
