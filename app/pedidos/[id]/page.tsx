@@ -49,8 +49,6 @@ interface Product {
     images: string[];
     price: number;
     slug: string;
-    created_at: string;
-    updated_at: string;
 }
 
 interface OrderAddress {
@@ -137,8 +135,7 @@ export default async function Page({ params }: Props) {
                             <span className="mt-5 text-2xl">Total:</span>
                             <span className=" mt-5 text-2xl text-right">{order.total}</span>
                         </div>
-                        <span></span>
-                        <MercadoPago></MercadoPago>
+                        <MercadoPago orderItems={order.orderItems} ></MercadoPago>
                     </section>
                 </div>
             </div>
