@@ -11,14 +11,14 @@ interface OrderItemPref {
     unitPrice: number;
 }
 
-export const getPreference = async (orderItems: OrderItemPref[]) => {
+export const getPreference = async (orderItems: OrderItemPref[], orderId : string) => {
 
-    const res = await fetch("http://localhost:3000/api/payment/mp/preference", {
+    const res = await fetch(`http://localhost:3000/api/payment/mp/preference/${orderId}`, {
         method: "POST",
-        headers:{
+        headers: {
             "Content-Type": "application/json",
         },
-        body:JSON.stringify(orderItems)
+        body: JSON.stringify(orderItems),
     });
 
     const data = await res.json();
