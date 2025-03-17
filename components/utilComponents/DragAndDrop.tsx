@@ -1,19 +1,26 @@
 "use client";
 
-import React from "react";
-import { DropzoneOptions, useDropzone } from "react-dropzone";
+import React, { Dispatch, SetStateAction, useEffect } from "react";
+import { DropzoneOptions, FileWithPath, useDropzone } from "react-dropzone";
 import { MdOutlineFileUpload } from "react-icons/md";
 import { FaRegFilePdf, FaRegImage } from "react-icons/fa6";
 
 interface Props {
     options: DropzoneOptions;
+    setFiles:Dispatch<SetStateAction<null|readonly FileWithPath[]>>
 }
 
-export default function DragAndDrop({ options }: Props) {
+export default function DragAndDrop({ options, setFiles }: Props) {
     const { acceptedFiles, getRootProps, getInputProps } = useDropzone({
         ...options,
     });
 
+    useEffect(
+      ()=>{
+        if(acceptedFiles.length !== 0)setFiles(acceptedFiles) 
+      },[acceptedFiles,setFiles]
+    )
+    
 
     return (
         <section className=" bg-gray-100 rounded-sm">
@@ -31,11 +38,12 @@ export default function DragAndDrop({ options }: Props) {
                         <div key={file.path} className="flex gap-2">
                             {file.type === "application/pdf" && <FaRegFilePdf size={25} className="text-gray-700" />}
                             {file.type.match("images")&& <FaRegImage size={25} className="text-gray-700"  />}
-                            <span>{file.name}</span>
+                            <span className="max-w-[85%] overflow-clip">{file.name}</span>
                         </div>
                     ))}
                 </aside>
             )}
+            
         </section>
     );
 }

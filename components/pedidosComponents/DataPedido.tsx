@@ -1,13 +1,14 @@
 "use client";
 import React, { useState } from "react";
 import Image from "next/image";
-import clsx from "clsx";
+import { RiBankFill } from "react-icons/ri";
 import { IoCardOutline } from "react-icons/io5";
 
 import MercadoPago from "@/components/pagosComponents/mercado-pago/MercadoPago";
 import { getPreference } from "@/actions/payment/mercado-pago/getPreference";
 import OrderStatus from "./OrderStatus";
 import Transferencia from "../pagosComponents/transferencia/Transferencia";
+import MercadoPagoLogo from "../pagosComponents/mercado-pago/MercadoPagoLogo";
 
 interface Order {
     id: string;
@@ -101,10 +102,9 @@ export default function DataPedido({ order, orderToSend }: Props) {
         setMedioDePago("MP");
     };
 
-    const pagarTransferencia =  () => {
+    const pagarTransferencia = () => {
         setMedioDePago("TF");
     };
-
 
     return (
         <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px]">
@@ -129,18 +129,25 @@ export default function DataPedido({ order, orderToSend }: Props) {
                 </section>
             ) : (
                 /*Metodos de Pago */
-                <section className="flex flex-col mt-5 gap-4 ">
-                    <div className="flex items-center rounded-lg py-2 px-3.5 text-xs font-bold bg-blue-400 text-white mb-1 ">
-                        <IoCardOutline size={30}></IoCardOutline>
-                        <span className="mx-2">Metodos de Pago</span>
+                <section className="flex flex-col mt-6 gap-5">
+                    <div className="flex items-center rounded-lg py-2 px-3.5 text-xs font-bold bg-blue-500 text-white shadow-md">
+                        <IoCardOutline size={28} />
+                        <span className="ml-3">Métodos de Pago</span>
                     </div>
-                    <div className="flex flex-col gap-3">
-                        <button onClick={pagarMercadoPago} className="border cursor-pointer p-1.5  rounded-sm bg-blue-400 hover:bg-blue-500 text-white font-bold border-blue-500  hover:border-blue-600">
-                            Mercado Pago
+
+                    <div className="flex flex-col gap-4">
+                        <button
+                            onClick={pagarMercadoPago}
+                            className="flex items-center justify-center gap-2 border cursor-pointer p-2.5 rounded-md bg-blue-500 hover:bg-blue-600 text-white font-semibold border-blue-600 hover:border-blue-700 shadow-md transition duration-200"
+                        >
+                            <MercadoPagoLogo /> <p className="w-[40%] text-left">Mercado Pago</p>
                         </button>
 
-                        <button onClick={pagarTransferencia} className="border cursor-pointer p-1.5 rounded-sm bg-green-400 hover:bg-green-500 text-white font-bold border-green-500 hover:border-green-600  ">
-                            Transferencia Bancaria
+                        <button
+                            onClick={pagarTransferencia}
+                            className="flex items-center justify-center gap-2 border cursor-pointer p-2.5 rounded-md bg-green-500 hover:bg-green-600 text-white font-semibold border-green-600 hover:border-green-700 shadow-md transition duration-200"
+                        >
+                            <RiBankFill size={26} /> <p className="w-[45%]">Transferencia Bancaria</p> 
                         </button>
                     </div>
                 </section>
@@ -182,7 +189,7 @@ export default function DataPedido({ order, orderToSend }: Props) {
                         </button>
                     )) ||
                     (medioDePago == "MP" && <MercadoPago preferenceId={preferenceId}></MercadoPago>) ||
-                    (medioDePago == "TF" && <Transferencia></Transferencia>)
+                    (medioDePago == "TF" && <Transferencia orderId={order.id}></Transferencia>)
                 ) : (
                     <OrderStatus paid={order.paid}></OrderStatus>
                 )}
