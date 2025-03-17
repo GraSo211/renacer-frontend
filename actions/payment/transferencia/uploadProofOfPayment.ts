@@ -14,6 +14,7 @@ export const uploadProofOfPayment =async (formdata:FormData)=>{
 
     }catch{
         console.log("An error has ocurred.")
+        return {"ok":false}
     }
 
 

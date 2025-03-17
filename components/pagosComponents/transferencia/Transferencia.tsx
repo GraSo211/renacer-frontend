@@ -1,32 +1,33 @@
 "use client";
 import { uploadProofOfPayment } from "@/actions/payment/transferencia/uploadProofOfPayment";
 import DragAndDrop from "@/components/utilComponents/DragAndDrop";
+import { useRouter } from "next/navigation";
 import React, { useState } from "react";
 import { FileWithPath } from "react-dropzone";
 
-interface Props{
-    orderId:string;
+interface Props {
+    orderId: string;
 }
 
-export default function Transferencia({orderId}:Props) {
-    const [comprobante, setComprobante] = useState<null|readonly FileWithPath[]>(null);
-    const [subido, setSubido] = useState<boolean|"nada subido">("nada subido");
-    
-    const subirComprobante = async ()=>{
-        if(!comprobante)return;
+export default function Transferencia({ orderId }: Props) {
+    const [comprobante, setComprobante] = useState<null | readonly FileWithPath[]>(null);
+    const [subido, setSubido] = useState<boolean | "nada subido">("nada subido");
+    const router = useRouter();
+    const subirComprobante = async () => {
+        if (!comprobante) return;
 
         const formData = new FormData();
-        formData.append("comprobante", comprobante[0])
-        formData.append("orderId", orderId)
+        formData.append("comprobante", comprobante[0]);
+        formData.append("orderId", orderId);
 
-
-        const res = await uploadProofOfPayment(formData)
-        if(res.ok){
+        const res = await uploadProofOfPayment(formData);
+        if (res.ok === false) {
+            setSubido(false);
+        } else {
             setSubido(true);
-
+            router.replace("/pedidos");
         }
-
-    }
+    };
     return (
         <div className="p-4 bg-white rounded-lg shadow-md border border-gray-200 mb-3">
             <h2 className="text-lg font-semibold text-gray-800 mb-3">Instrucciones de Pago</h2>
@@ -63,12 +64,15 @@ export default function Transferencia({orderId}:Props) {
                 </p>
                 <div className="mt-2">
                     <DragAndDrop options={{ accept: { "application/pdf": [] }, maxFiles: 1, maxSize: 5242880 }} setFiles={setComprobante} />
-                    <button onClick={subirComprobante} className="w-full mt-2 justify-center p-2 bg-green-400 text-white font-bold rounded-md cursor-pointer hover:bg-green-500 border border-b-green-500 hover:border-green-600 ">Subir Comprobante</button>
+                    <button
+                        onClick={subirComprobante}
+                        className="w-full mt-2 justify-center p-2 bg-green-400 text-white font-bold rounded-md cursor-pointer hover:bg-green-500 border border-b-green-500 hover:border-green-600 "
+                    >
+                        Subir Comprobante
+                    </button>
                 </div>
-                <div>{
-                switch(subido){ "Comprobante subido correctamente."}
-                (subido===false){"Fallo al subir el comprobante."}
-                }</div>
+                <div>{subido === true ? "Comprobante subido correctamente" : ""}</div>
+                <div className="text-red-500">{subido === false ? "Error al subir el comprobante." : ""}</div>
             </div>
         </div>
     );
