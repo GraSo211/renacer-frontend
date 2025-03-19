@@ -6,6 +6,8 @@ export const getAddress = async (userId:string)=>{
         const response = await fetch(`http://localhost:3000/api/address/user/${userId}`);
 
         const existentAddress = await response.json();
+        if(existentAddress.status==404)return{ok:false}
+
         return {
             ok:true,
             data: existentAddress};
