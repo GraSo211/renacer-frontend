@@ -18,7 +18,7 @@ export const SideBar = () => {
     const isAdmin = session?.user?.role === "ADMIN";
 
     const handleExit = () => {
-       signOut();
+        signOut();
     };
 
     return (
@@ -48,7 +48,7 @@ export const SideBar = () => {
                     <>
                         <h2 className="font-semibold text-2xl my-5 text-center">Espacio Administrador</h2>
 
-                        <Link href={"/productos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
+                        <Link href={"/admin/productos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
                             <GiCandleHolder size={30} className="top-2 left-2 " />
                             <span className="ml-3 text-xl ">Productos</span>
                         </Link>
@@ -57,7 +57,7 @@ export const SideBar = () => {
                             <span className="ml-3 text-xl ">Aromas</span>
                         </Link>
 
-                        <Link href={"/cart"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
+                        <Link href={"/admin/pedidos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
                             <IoTicketOutline size={30} className="top-2 left-2 " />
                             <span className="ml-3 text-xl ">Pedidos</span>
                         </Link>

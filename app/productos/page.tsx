@@ -45,7 +45,7 @@ export default async function Page({searchParams}:Props) {
     const page= (await searchParams).page ?? 0;
 
 
-    const productos:ProductPageable = await fetch(`http://localhost:3000/api/products/?size=${size}&page=${page}`)
+    const productos:ProductPageable = await fetch(`http://localhost:3000/api/products/paginated?size=${size}&page=${page}`)
     .then((response)=> response.json())
     .then((data)=>{return data})
 
