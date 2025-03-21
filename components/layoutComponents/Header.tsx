@@ -68,7 +68,7 @@ export default function Header() {
                         <IoCartOutline size={40} className="text-white  cursor-pointer " />
                     </Link>
 
-                    <IoMenuOutline onClick={() => openSideMenu()} className="z-50 text-white cursor-pointer" size={50} />
+                    <IoMenuOutline onClick={() => openSideMenu()} className="z-50 text-white cursor-pointer " size={50} />
                 </div>
             </div>
         </header>

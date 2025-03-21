@@ -5,7 +5,7 @@ export const getPaginatedOrders = async (size: number, page: number) => {
         const response = await fetch(`http://localhost:3000/api/orders/paginated?size=${size}&page=${page}`);
 
         const orders = await response.json();
-        console.log(orders)
+
         return {
             ok: true,
             orders

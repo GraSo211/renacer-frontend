@@ -1,0 +1,67 @@
+
+import { auth } from "@/auth.config";
+import Pagination from "@/components/utilComponents/Pagination";
+
+import { redirect } from "next/navigation";
+
+import { UsersTable } from "../../../components/usersComponents/UsersTable";
+import { getPaginatedUsers } from "@/actions/user/getPaginatedUsers";
+
+export const metadata = {
+    title: "Pedidos",
+};
+
+interface UserPageable {
+    content: User[];
+    pageable: undefined;
+    last: boolean;
+    totalPages: number;
+    totalElements: number;
+    size: number;
+    number: number;
+    sort: undefined;
+    numberOfElements: number;
+    first: boolean;
+    empty: boolean;
+}
+
+interface User {
+    id: string;
+    username: string;
+    email: string;
+    role: string;
+
+}
+
+interface Res {
+    users?: UserPageable;
+    ok: boolean;
+}
+
+interface Props {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
+}
+
+export default async function page({ searchParams }: Props) {
+
+
+    const size = 10;
+    const page = (await searchParams).page ?? 0;
+    const res: Res = await getPaginatedUsers(size, Number(page));
+
+    const session = await auth();
+    if (session?.user.role !== "ADMIN") {
+        redirect("/auth/login");
+    }
+    const users: UserPageable = res.users!;
+    return (
+        <main className="flex  flex-col p-4 gap-5">
+            <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Usuarios</h1>
+
+            <div className=" flex flex-col items-center gap-3">
+                <UsersTable users={users.content}></UsersTable>
+                <Pagination totalPages={users.totalPages} firstPage={users.first} lastPage={users.last}></Pagination>
+            </div>
+        </main>
+    );
+}

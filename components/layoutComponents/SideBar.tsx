@@ -8,6 +8,7 @@ import { useSideMenu } from "../../services/stores/sideMenu";
 import { signOut, useSession } from "next-auth/react";
 
 import clsx from "clsx";
+import { FaUsers } from "react-icons/fa6";
 
 export const SideBar = () => {
     const isSideMenuOpen = useSideMenu((state) => state.isSideMenuOpen);
@@ -60,6 +61,10 @@ export const SideBar = () => {
                         <Link href={"/admin/pedidos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
                             <IoTicketOutline size={30} className="top-2 left-2 " />
                             <span className="ml-3 text-xl ">Pedidos</span>
+                        </Link>
+                        <Link href={"/admin/usuarios"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
+                            <FaUsers size={30} className="top-2 left-2 " />
+                            <span className="ml-3 text-xl ">Usuarios</span>
                         </Link>
                     </>
                 )}

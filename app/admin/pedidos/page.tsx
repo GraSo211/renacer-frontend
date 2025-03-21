@@ -1,4 +1,3 @@
-
 import { getPaginatedOrders } from "@/actions/order/getPaginatedOrders";
 import { auth } from "@/auth.config";
 import Pagination from "@/components/utilComponents/Pagination";
@@ -10,6 +9,21 @@ import { IoCardOutline } from "react-icons/io5";
 export const metadata = {
     title: "Pedidos",
 };
+
+interface OrderPageable {
+    content: Order[];
+    pageable:undefined;
+    last: boolean;
+    totalPages: number;
+    totalElements: number;
+    size: number;
+    number: number;
+    sort: undefined;
+    numberOfElements: number;
+    first: boolean;
+    empty: boolean;
+
+}
 
 interface Order {
     id: string;
@@ -28,9 +42,9 @@ interface User {
     id: string;
 }
 
-interface Res{
-    orders?:Order[],
-    ok:boolean
+interface Res {
+    orders?: OrderPageable;
+    ok: boolean;
 }
 
 interface OrderItem {
@@ -66,22 +80,19 @@ interface OrderAddress {
     telefono: string;
 }
 
-interface Props{
-  searchParams:Promise<{[key: string]: string | string[] | undefined}>
+interface Props {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-export default async function page({searchParams}:Props) {
-
-
-  const size = 10;
-  const page = (await searchParams).page ?? 0;
+export default async function page({ searchParams }: Props) {
+    const size = 10;
+    const page = (await searchParams).page ?? 0;
     const res: Res = await getPaginatedOrders(size, Number(page));
-    console.log(res)
     const session = await auth();
-    if(session?.user.role !== "ADMIN"){
-        redirect("/auth/login")
+    if (session?.user.role !== "ADMIN") {
+        redirect("/auth/login");
     }
-    const orders:Order[] = res.orders!;
+    const orders: OrderPageable = res.orders!;
     return (
         <main className="flex  flex-col p-4 gap-5">
             <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Pedidos</h1>
@@ -127,10 +138,9 @@ export default async function page({searchParams}:Props) {
                                 </td>
                             </tr>
                         ))}
-
                     </tbody>
                 </table>
-                <Pagination totalPages={orders.totalPages } firstPage={orders.first} lastPage={orders.last}></Pagination>
+                <Pagination totalPages={orders.totalPages} firstPage={orders.first} lastPage={orders.last}></Pagination>
             </div>
         </main>
     );
