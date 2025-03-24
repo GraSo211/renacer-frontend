@@ -1,4 +1,4 @@
-import NextAuth, { CustomJWT, CustomUser, NextAuthConfig } from "next-auth";
+import NextAuth, {  CustomUser, NextAuthConfig } from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { jwtDecode } from "jwt-decode";
 
