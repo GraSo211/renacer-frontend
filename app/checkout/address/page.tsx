@@ -3,13 +3,14 @@
 import { auth } from "@/auth.config";
 import AddressForm from "../../../components/addressComponents/AdressForm";
 import { getAddress } from "@/actions/address/getAddress";
+import { redirect } from "next/navigation";
 
 export default async function page() {
 
     const session =  await auth();
 
     if(!session?.user){
-        return(<h3 className="text-red-500 text-5xl">Error 500 - No hay sesion de usuario.</h3>)
+        redirect("/auth/login")
     }
 
     const userAddress = await getAddress(session.user.id);

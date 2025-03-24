@@ -4,17 +4,23 @@ import React, { useEffect, useState } from "react";
 
 
 import { useCart } from "@/services/stores/cart";
+import { useRouter } from "next/navigation";
+
 
 
 export default function ProductsInCart() {
+    const router = useRouter();
     const productsInCart = useCart((state) => state.cart);
-
+    
 
     const [loading, setLoading] = useState(true);
 
     useEffect(() => {
         setLoading(false);
-    }, []);
+        if(productsInCart.length === 0){
+            router.replace("/")
+        }
+    }, [productsInCart,router]);
 
     return (
         <>

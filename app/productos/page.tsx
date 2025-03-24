@@ -12,7 +12,7 @@ interface Product {
 
 interface ProductPageable {
     content: Product[];
-    pageable:undefined;
+    pageable: undefined;
     last: boolean;
     totalPages: number;
     totalElements: number;
@@ -22,42 +22,44 @@ interface ProductPageable {
     numberOfElements: number;
     first: boolean;
     empty: boolean;
-
 }
 
+interface Res {
+    ok: boolean;
+    products?: ProductPageable;
+}
 
 export const metadata = {
- title: 'Productos',
+    title: "Productos",
 };
 
-
-interface Props{
-    searchParams:Promise<{[key: string]: string | string[] | undefined}>
+interface Props {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
 }
 
-import FilterProducts from "../../components/productComponents/FilterProducts";
 import { ProductGrid } from "../../components/productComponents/ProductGrid";
 import Pagination from "../../components/utilComponents/Pagination";
+import { getPaginatedProducts } from "../../actions/products/getPaginatedProducts";
 
-export default async function Page({searchParams}:Props) {
-
+export default async function Page({ searchParams }: Props) {
     const size = 9;
-    const page= (await searchParams).page ?? 0;
+    const page = (await searchParams).page ?? 0;
 
-
-    const productos:ProductPageable = await fetch(`http://localhost:3000/api/products/paginated?size=${size}&page=${page}`)
-    .then((response)=> response.json())
-    .then((data)=>{return data})
+    const res: Res = await getPaginatedProducts(size, page as number);
 
     return (
-        <main className="flex  flex-col items-center mb-5  gap-5 ">
-            <div className="relative flex flex-col justify-center items-center   xl:w-[60%] ">
-                <FilterProducts></FilterProducts>
-            </div>
+        <main className="flex  flex-col items-center mb-5 ">
+            <h1 className={`font-bold text-2xl 2xl:text-4xl text-left w-[60%] mb-1 `}>Productos</h1>
+            <div className="bg-gray-200 w-[60%] h-[1.5px] mb-5"></div>
+            {!res.ok ? (
+                <span className="w-full grid h-full place-content-center">No hay productos para mostrar.</span>
+            ) : (
+                <>
+                    <ProductGrid products={res.products!.content}></ProductGrid>
 
-            <ProductGrid products={productos.content}></ProductGrid>
-
-            <Pagination totalPages={productos.totalPages } firstPage={productos.first} lastPage={productos.last}></Pagination>
+                    <Pagination totalPages={res.products!.totalPages} firstPage={res.products!.first} lastPage={res.products!.last}></Pagination>
+                </>
+            )}
         </main>
     );
 }

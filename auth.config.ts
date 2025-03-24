@@ -13,7 +13,7 @@ export const authConfig: NextAuthConfig = {
     callbacks: {
         async authorized({ auth, request: { nextUrl } }) {
             const isLoggedIn = !!auth?.user;
-            const isOnProductPage = nextUrl.pathname.startsWith("/productos");
+            const isOnProductPage = nextUrl.pathname.startsWith("/admin");
             if (isOnProductPage) {
                 if (isLoggedIn) return true;
                 return false; // Redirect unauthenticated users to login page

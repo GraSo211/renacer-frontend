@@ -2,15 +2,20 @@ import Link from 'next/link'
 import React from 'react'
 import { IoCartOutline } from 'react-icons/io5'
 
-export default function page() {
+export default function Page() {
   return (
-    <main className='flex justify-center items-center '>
-        <IoCartOutline size={80} className='mx-5'></IoCartOutline>
-        <div className='flex flex-col items-center' >
-            <h1 className='text-xl font-semibold'>Tu Carrito Esta Vacio</h1>
+    <main className='flex flex-col items-center justify-center  p-6'>
+      <IoCartOutline size={80} className='text-gray-600 mb-4' />
+      
+      <div className='text-center'>
+        <h1 className='text-2xl lg:text-3xl font-semibold text-gray-700'>
+          Tu carrito está vacío
+        </h1>
 
-            <Link href={"/"} className='text-blue-500 mt-2 text-4xl'>Regresar</Link>
-        </div>
+        <Link href="/" className='mt-4 inline-block text-blue-500 text-lg lg:text-xl font-medium hover:text-blue-700 transition'>
+          Regresar a la tienda
+        </Link>
+      </div>
     </main>
   )
 }

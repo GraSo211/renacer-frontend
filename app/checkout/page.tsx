@@ -11,7 +11,7 @@ import PlaceOrder from '../../components/checkoutComponents/PlaceOrder';
 
 
 export default function Page() {
-
+    
 
     return (
         <main className="flex justify-center items-center  px-10 sm:px-0">
