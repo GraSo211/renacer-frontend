@@ -1,11 +1,24 @@
 
 "use server";
 
+import { auth } from "@/auth.config";
+
 
 export const getPaginatedUsers = async (size:number, page:number) => {
+
     try {
-        const response = await fetch(`http://localhost:3000/api/users/paginated?size=${size}&page=${page}`);
-        console.log(response)
+
+        const session = await auth();
+        if (session?.user.role !== "ADMIN") return{
+            ok: false,
+            message:"Debe ser usuario administrador."
+        }
+
+        const response = await fetch(`http://localhost:3000/api/users/paginated?size=${size}&page=${page}`,{
+            headers:{
+                Authorization: "Bearer " + session.user.jwt
+            }
+        });
         const users = await response.json();
 
         return {

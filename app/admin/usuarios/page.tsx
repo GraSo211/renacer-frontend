@@ -4,7 +4,7 @@ import Pagination from "@/components/utilComponents/Pagination";
 
 import { redirect } from "next/navigation";
 
-import { UsersTable } from "../../../components/usersComponents/UsersTable";
+import { UsersTable } from "../../../components/adminComponents/usersComponents/UsersTable";
 import { getPaginatedUsers } from "@/actions/user/getPaginatedUsers";
 
 export const metadata = {
@@ -45,14 +45,18 @@ interface Props {
 export default async function page({ searchParams }: Props) {
 
 
+
+    const session = await auth();
+
+    if (session?.user.role !== "ADMIN") {
+        redirect("/auth/login");
+    }
+
+    
     const size = 10;
     const page = (await searchParams).page ?? 0;
     const res: Res = await getPaginatedUsers(size, Number(page));
 
-    const session = await auth();
-    if (session?.user.role !== "ADMIN") {
-        redirect("/auth/login");
-    }
     const users: UserPageable = res.users!;
     return (
         <main className="flex  flex-col p-4 gap-5">

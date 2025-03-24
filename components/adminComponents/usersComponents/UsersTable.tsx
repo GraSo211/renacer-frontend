@@ -1,4 +1,5 @@
 "use client";
+import { changeUserRole } from "@/actions/user/changeUserRole";
 import React from "react";
 
 interface Props {
@@ -22,14 +23,12 @@ export const UsersTable = ({users}:Props) => {
                         Email
                     </th>
                     <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                        Nombre completo
+                        Username
                     </th>
                     <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
                         Rol
                     </th>
-                    <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                        Actualizar Rol
-                    </th>
+        
                 </tr>
             </thead>
             <tbody>
@@ -38,7 +37,7 @@ export const UsersTable = ({users}:Props) => {
                         <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{user.email}</td>
                         <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{user.username}</td>
                         <td className="text-sm text-gray-900 font-light px-6 ">
-                            <select className="text-sm text-gray-900" value={user.role} onChange={e=> console.log(e.target.value)}>
+                            <select className="text-sm text-gray-900 w-full p-2" value={user.role} onChange={e=> changeUserRole(user.id, e.target.value as "ADMIN" | "USER")}>
                                 <option value="USER">Usuario</option>
                                 <option value="ADMIN">Administrador</option>
                             </select>

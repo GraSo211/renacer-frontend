@@ -38,7 +38,7 @@ export default function ImgCarousel({ images, title, className }: Props) {
             >
                 {images.map((image) => (
                     <SwiperSlide key={image}>
-                        <Image width={1024} height={800} src={image} alt={title} className="rounded-lg object-fill " />
+                        <Image width={2000} height={2000} src={image} alt={title} className="rounded-lg object-fill " />
                     </SwiperSlide>
                 ))}
             </Swiper>

@@ -179,7 +179,7 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     <span className="text-right">$ {order.tax}</span>
 
                     <span className="mt-5 text-2xl">Total:</span>
-                    <span className=" mt-5 text-2xl text-right">{order.total}</span>
+                    <span className=" mt-5 text-2xl text-right">$ {order.total}</span>
                 </div>
                 <div className="w-full h-0.5 rounded bg-gray-200 my-3"></div>
                 {!order.paid ? (

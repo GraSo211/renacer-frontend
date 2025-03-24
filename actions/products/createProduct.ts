@@ -1,0 +1,39 @@
+"use server";
+
+import { auth } from "@/auth.config";
+import { revalidatePath } from "next/cache";
+
+export const createProduct = async (product: FormData) => {
+    const session = await auth();
+    if (session?.user.role !== "ADMIN") {
+        return {
+            ok: false,
+            message: "Debe ser usuario administrador",
+        };
+    }
+    const token = session?.user.jwt;
+    try {
+        const response = await fetch(`http://localhost:3000/api/products/`, {
+            method: "POST",
+            body: product,
+            headers: {
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        const data = await response.json();
+
+        revalidatePath("/products");
+        revalidatePath("/admin/products");
+
+        return {
+            ok: true,
+            data,
+        };
+    } catch (e) {
+        console.log(e);
+        return {
+            ok: false,
+        };
+    }
+};
