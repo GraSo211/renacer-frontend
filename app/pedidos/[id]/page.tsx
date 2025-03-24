@@ -23,6 +23,7 @@ interface Order {
     orderAddress: OrderAddress;
     paid: boolean;
     ok?: boolean;
+    controlled:boolean
 }
 interface User {
     id: string;

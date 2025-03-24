@@ -5,6 +5,7 @@ import clsx from "clsx";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { IoCardOutline } from "react-icons/io5";
+import HabilitarPedido from "../../../components/adminComponents/orderComponents/HabilitarPedido";
 
 export const metadata = {
     title: "Pedidos",
@@ -12,7 +13,7 @@ export const metadata = {
 
 interface OrderPageable {
     content: Order[];
-    pageable:undefined;
+    pageable: undefined;
     last: boolean;
     totalPages: number;
     totalElements: number;
@@ -22,7 +23,6 @@ interface OrderPageable {
     numberOfElements: number;
     first: boolean;
     empty: boolean;
-
 }
 
 interface Order {
@@ -37,6 +37,7 @@ interface Order {
     orderItems: OrderItem[];
     orderAddress: OrderAddress;
     paid: boolean;
+    controlled: boolean;
 }
 interface User {
     id: string;
@@ -111,6 +112,9 @@ export default async function page({ searchParams }: Props) {
                                 Estado
                             </th>
                             <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
+                                Aprobar
+                            </th>
+                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
                                 Opciones
                             </th>
                         </tr>
@@ -131,6 +135,9 @@ export default async function page({ searchParams }: Props) {
                                         {order.paid ? "Pagada" : "No Pagada"}
                                     </span>
                                 </td>
+                                <td>
+                                    <HabilitarPedido idPedido={order.id} estado={order.controlled}></HabilitarPedido>
+                                </td>
                                 <td className="text-sm text-gray-900 font-light px-6 ">
                                     <Link href={`/pedidos/${order.id}`} className="hover:underline">
                                         Ver orden
@@ -140,6 +147,7 @@ export default async function page({ searchParams }: Props) {
                         ))}
                     </tbody>
                 </table>
+
                 <Pagination totalPages={orders.totalPages} firstPage={orders.first} lastPage={orders.last}></Pagination>
             </div>
         </main>

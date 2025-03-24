@@ -20,6 +20,7 @@ interface Order {
     orderItems: OrderItem[];
     orderAddress: OrderAddress;
     paid: boolean;
+    controlled:boolean
 }
 interface User {
     id: string;
@@ -86,9 +87,11 @@ export default async function page() {
                             <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
                                 Estado
                             </th>
+                            
                             <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
                                 Opciones
                             </th>
+                            
                         </tr>
                     </thead>
                     <tbody>
@@ -107,11 +110,13 @@ export default async function page() {
                                         {order.paid ? "Pagada" : "No Pagada"}
                                     </span>
                                 </td>
+                                
                                 <td className="text-sm text-gray-900 font-light px-6 ">
                                     <Link href={`/pedidos/${order.id}`} className="hover:underline">
                                         Ver orden
                                     </Link>
                                 </td>
+                                
                             </tr>
                         ))}
 

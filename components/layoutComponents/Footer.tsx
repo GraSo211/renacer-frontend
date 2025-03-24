@@ -6,10 +6,10 @@ export default function Footer() {
             <footer className="w-full bg-black text-white p-10  flex flex-col items-center justify-center  gap-2 xl:h-[125px] 2xl:h-[180px]">
                 <div className="flex flex-row gap-5 w-full justify-center">
                     <a href={"https://instagram.com/renacer.velasyaromas"} className="xl:hover:brightness-150" target="_blank">
-                        <Image src="/images/instagram.svg" alt="Logo Instagram" className="w-8 2xl:w-12" width={40} height={40}></Image>
+                        <Image src="/images/instagram.svg" alt="Logo Instagram" className="w-6 " width={40} height={40}></Image>
                     </a>
                     <a href={"https://wa.me/??changeinfuture"} target="_blank" className="xl:hover:brightness-150">
-                        <Image src="/images/whatsapp.svg" alt="Logo whatsapp" className="w-8  2xl:w-12" width={40} height={40}></Image>
+                        <Image src="/images/whatsapp.svg" alt="Logo whatsapp" className="w-6  " width={40} height={40}></Image>
                     </a>
                 </div>
 

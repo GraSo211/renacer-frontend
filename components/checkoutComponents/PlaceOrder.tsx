@@ -36,12 +36,12 @@ export default function PlaceOrder() {
         if (!res.ok) {
             setIsPlacingOrder(false);
             setError(res.message);
-            console.log("hola");
+            
             return;
         }
 
         clearCart();
-        router.replace("/pedidos/" + res.dataOrder.id);
+        router.replace(`/pedidos/${res.dataOrder.id}`);
     };
 
     useEffect(() => {

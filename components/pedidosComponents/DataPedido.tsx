@@ -23,6 +23,7 @@ interface Order {
     orderAddress: OrderAddress;
     paid: boolean;
     ok?: boolean;
+    controlled: boolean;
 }
 interface User {
     id: string;
@@ -147,7 +148,7 @@ export default function DataPedido({ order, orderToSend }: Props) {
                             onClick={pagarTransferencia}
                             className="flex items-center justify-center gap-2 border cursor-pointer p-2.5 rounded-md bg-green-500 hover:bg-green-600 text-white font-semibold border-green-600 hover:border-green-700 shadow-md transition duration-200"
                         >
-                            <RiBankFill size={26} /> <p className="w-[45%]">Transferencia Bancaria</p> 
+                            <RiBankFill size={26} /> <p className="w-[45%]">Transferencia Bancaria</p>
                         </button>
                     </div>
                 </section>
@@ -182,7 +183,11 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     <span className=" mt-5 text-2xl text-right">$ {order.total}</span>
                 </div>
                 <div className="w-full h-0.5 rounded bg-gray-200 my-3"></div>
-                {!order.paid ? (
+                {!order.controlled ? (
+                    <div className="font-semibold mb-2 py-3 text-red-500 bg-yellow-100 border-l-4 border-yellow-500 px-4">
+                    Su Pedido se encuentra pendiente de habilitación, una vez se realice la misma se le permitirá pagar.
+                </div>
+                ) : !order.paid ? (
                     (medioDePago == "" && (
                         <button onClick={habilitarSeccionPagar} className="border mb-3 p-2 bg-blue-400 hover:bg-blue-500 text-white font-bold border-blue-500 hover:border-blue-600 w-full rounded-lg ">
                             Pagar
