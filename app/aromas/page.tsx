@@ -6,6 +6,7 @@ interface Aroma {
 }
 
 import type { Metadata } from "next";
+import { redirect } from "next/navigation";
 
 export const metadata: Metadata = {
     title: "Aromas",
@@ -17,6 +18,7 @@ export default async function Page() {
         .then((data) => {
             return data;
         });
+    if(!aromas){ redirect("/"); }
 
     return (
         <main className="flex flex-col items-center">
