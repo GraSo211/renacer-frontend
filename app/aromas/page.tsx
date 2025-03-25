@@ -31,14 +31,14 @@ export default async function Page() {
 
                 <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border border-gray-300 rounded-2xl mb-[2rem] grid-cols-1 xl:grid-cols-3">
                     {aromas.fragrances!.map((aroma) => (
-                        <li key={aroma.id} className="border border-gray-300 p-2 flex flex-col rounded-lg items-center">
+                        <li key={aroma.id} className="border border-gray-300 p-2 w-70 flex flex-col rounded-lg items-center">
                             <div style={{ backgroundImage: `url(${aroma.image})` }} className="bg-cover mb-2 rounded bg-center text-white w-full h-full aspect-square">
-                                <article className="items-center text-center w-full h-full  bg-black/50 backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:flex xl:text-lg 2xl:text-xl ">
+                                <article className="items-center text-center w-full h-full  bg-black/50 backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:grid  xl:text-lg 2xl:text-xl ">
                                     {aroma.description}
                                 </article>
                             </div>
                             <h1 className="border-t-[1px]  border-gray-300 text-center xl:text-xl 2xl:text-2xl ">{aroma.name}</h1>
-                            <article className="text-pretty text-sm text-left w-full h-full px-5 flex xl:hidden">{aroma.description}</article>
+                            <span className="text-pretty text-sm text-left  w-full h-full px-5 flex xl:hidden">{aroma.description}</span>
                         </li>
                     ))}
                 </ul>

@@ -53,7 +53,7 @@ export const SideBar = () => {
                             <GiCandleHolder size={30} className="top-2 left-2 " />
                             <span className="ml-3 text-xl ">Productos</span>
                         </Link>
-                        <Link href={"admin/aromas"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
+                        <Link href={"/admin/aromas"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
                             <BiSolidSprayCan size={30} className="top-2 left-2 " />
                             <span className="ml-3 text-xl ">Aromas</span>
                         </Link>

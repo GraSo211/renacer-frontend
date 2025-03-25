@@ -31,9 +31,9 @@ export const deleteImageOnProduct = async (productId: string, url:string ,  slug
 
         const data = await response.json();
 
-        revalidatePath("/products");
-        revalidatePath("/admin/products");
-        revalidatePath(`/admin/products/${slug}`);
+        revalidatePath("/productos");
+        revalidatePath("/admin/productos");
+        revalidatePath(`/admin/producto/${slug}`);
         return {
             ok: true,
             data,

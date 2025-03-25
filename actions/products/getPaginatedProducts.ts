@@ -17,7 +17,7 @@ export const getPaginatedProducts = async (size:number, page:number) => {
             }
         }
         const products = await response.json();
-        console.log(products)
+     
         return {
             ok: true,
             products
