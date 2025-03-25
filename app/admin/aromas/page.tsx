@@ -61,7 +61,7 @@ export default async function page({ searchParams }: Props) {
                 </span>
             </div>
 
-            <div className=" flex flex-col items-center gap-3">
+            <div className=" flex flex-col h-full items-center gap-3">
                 <table className="min-w-full  ">
                     <thead className="bg-gray-200 border-b">
                         <tr>

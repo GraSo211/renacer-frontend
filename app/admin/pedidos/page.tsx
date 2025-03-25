@@ -98,7 +98,7 @@ export default async function page({ searchParams }: Props) {
         <main className="flex  flex-col p-4 gap-5">
             <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Pedidos</h1>
 
-            <div className=" flex flex-col items-center gap-3">
+            <div className=" flex flex-col h-full items-center gap-3">
                 <table className="min-w-full  ">
                     <thead className="bg-gray-200 border-b">
                         <tr>
