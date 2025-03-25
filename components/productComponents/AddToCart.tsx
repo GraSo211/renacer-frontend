@@ -1,5 +1,5 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, {  useState } from "react";
 import QuantitySelector from "./QuantitySelector";
 import { MdAddShoppingCart } from "react-icons/md";
 import { useCart } from "@/services/stores/cart";
@@ -16,7 +16,6 @@ type ProductCart = {
     fragrance: string;
 };
 
-
 interface Product {
     id: string;
     name: string;
@@ -24,7 +23,7 @@ interface Product {
     description: string;
     price: number;
     images: string[];
-    slug:string;
+    slug: string;
 }
 
 interface Aroma {
@@ -34,26 +33,23 @@ interface Aroma {
     image: string;
 }
 
-interface Props{
+
+
+interface Props {
     product: Product;
+    aromas: Aroma[]
 }
 
-export default function AddToCart({product}:Props) {
-    const [aromas, setAromas] = useState<Aroma[]>();
+export default function AddToCart({ product, aromas }: Props) {
 
     const [colorSeleccionado, setColorSeleccionado] = useState("white");
     const [aromaSeleccionado, setAromaSeleccionado] = useState("Ninguno");
     const [cantproducts, setCantproducts] = useState(1);
-    console.log(aromaSeleccionado, colorSeleccionado, cantproducts);
 
     const addToCart = useCart((cart) => cart.addToCart);
-    useEffect(() => {
-        fetch(`${process.env.BACKEND_URL}/api/fragrances/`)
-            .then((response) => response.json())
-            .then((data) => {
-                setAromas(data);
-            });
-    }, []);
+
+
+    
 
     const addProductToCart = (producto: Product) => {
         const productCart: ProductCart = { ...producto, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
@@ -108,9 +104,8 @@ export default function AddToCart({product}:Props) {
             {/* Agregar al Carro*/}
             <button
                 onClick={() => {
-                                    addProductToCart(product);
-                                }}
-
+                    addProductToCart(product);
+                }}
                 className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center cursor-pointer text-xs select-none text-white hover:bg-blue-500 xl:text-base"
             >
                 <MdAddShoppingCart size={25} className="mr-2" />

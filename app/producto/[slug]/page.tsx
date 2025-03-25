@@ -14,7 +14,17 @@ interface Props {
     params: Promise<{ slug: string }>;
 }
 
+interface Res {
+    ok: boolean;
+    fragrances?: Aroma[];
+}
 
+interface Aroma {
+    id: number;
+    name: string;
+    description: string;
+    image: string;
+}
 
 export async function generateMetadata({ params }: Props,): Promise<Metadata> {
     // read route params
@@ -42,6 +52,7 @@ import ImgMobileCarousel from "@/components/productComponents/carouselImages/Img
 import AddToCart from "@/components/productComponents/AddToCart";
 import notFound from "@/app/not-found";
 import { Metadata } from "next";
+import { getFragrances } from "@/actions/fragrances/getFragrances";
 
 export default async function Page({ params }: Props) {
     const { slug }: { slug: string } = await params;
@@ -63,7 +74,8 @@ export default async function Page({ params }: Props) {
         return notFound();
     }
 
-    
+    const aromas: Res = await getFragrances();
+
 
     return (
         <main className="md:mt-5 mb-20  grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
@@ -86,7 +98,7 @@ export default async function Page({ params }: Props) {
                 {/* Precio */}
                 <p className="text-red-600 text-base  font-bold ">$ {product.price}</p>
 
-                <AddToCart product={product} ></AddToCart>
+                <AddToCart product={product} aromas={aromas.fragrances!} ></AddToCart>
 
                 {/* Descripcion */}
                 <h3 className="font-bold mt-2">Descripción</h3>
