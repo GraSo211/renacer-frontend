@@ -51,7 +51,7 @@ export const authConfig: NextAuthConfig = {
             async authorize(credentials) {
                 const { username, password } = credentials;
 
-                const resToken = await fetch("http://localhost:3000/api/auth/login", {
+                const resToken = await fetch(`${process.env.BACKEND_URL}/api/auth/login`, {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json",
@@ -69,7 +69,7 @@ export const authConfig: NextAuthConfig = {
                     return null;
                 }
 
-                const resUser = await fetch("http://localhost:3000/api/users/email/" + dataToken.username, {
+                const resUser = await fetch(`${process.env.BACKEND_URL}/api/users/email/` + dataToken.username, {
                     method: "GET",
                     headers: {
                         Authorization: "Bearer " + dataToken.jwt,

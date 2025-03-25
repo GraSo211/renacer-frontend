@@ -4,7 +4,7 @@ export const uploadProofOfPayment =async (formdata:FormData)=>{
 
     try{
 
-        const res = await fetch("http://localhost:3000/api/orders/comprobante",{
+        const res = await fetch(`${process.env.BACKEND_URL}/api/orders/comprobante`,{
             method:"POST",
             body:formdata,
         

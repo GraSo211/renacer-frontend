@@ -47,7 +47,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
     ids.map((id) => {
         requestParam += "ids=" + id + "&";
     });
-    const resProducts = await fetch(`http://localhost:3000/api/products/ids?${requestParam}`);
+    const resProducts = await fetch(`${process.env.BACKEND_URL}/api/products/ids?${requestParam}`);
     const dataProducts: Product[] = await resProducts.json();
 
 
@@ -89,7 +89,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
 
         orderAddress: address,
     };
-    const orderRes = await fetch("http://localhost:3000/api/orders/", {
+    const orderRes = await fetch(`${process.env.BACKEND_URL}/api/orders/`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

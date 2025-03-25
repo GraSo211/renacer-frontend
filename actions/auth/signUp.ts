@@ -7,7 +7,7 @@ interface SignForm {
 }
 
     export const signUp = async ({username, email,password}:SignForm)=>{
-    const resRegister = await fetch("http://localhost:3000/api/auth/signup", {
+    const resRegister = await fetch(`${process.env.BACKEND_URL}/api/auth/signup`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

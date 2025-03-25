@@ -13,7 +13,7 @@ interface OrderItemPref {
 
 export const getPreference = async (orderItems: OrderItemPref[], orderId : string) => {
 
-    const res = await fetch(`http://localhost:3000/api/payment/mp/preference/${orderId}`, {
+    const res = await fetch(`${process.env.BACKEND_URL}/api/payment/mp/preference/${orderId}`, {
         method: "POST",
         headers: {
             "Content-Type": "application/json",

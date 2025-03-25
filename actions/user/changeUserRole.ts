@@ -12,7 +12,7 @@ export const changeUserRole = async (id: string, role: "ADMIN" | "USER") => {
                 message: "Debe ser usuario administrador.",
             };
 
-        const response = await fetch(`http://localhost:3000/api/users/${id}/role/${role}`, {
+        const response = await fetch(`${process.env.BACKEND_URL}/api/users/${id}/role/${role}`, {
             method: "PUT",
             headers:{
                 Authorization: "Bearer " + session.user.jwt

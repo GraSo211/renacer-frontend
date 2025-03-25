@@ -13,7 +13,7 @@ export const createFragrance = async (fragrance: FormData) => {
     }
     const token = session?.user.jwt;
     try {
-        const response = await fetch(`http://localhost:3000/api/fragrances/`, {
+        const response = await fetch(`${process.env.BACKEND_URL}/api/fragrances/`, {
             method: "POST",
             body: fragrance,
             headers: {

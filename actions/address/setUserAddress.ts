@@ -30,7 +30,7 @@ export const setUserAddress = async (address: Address, userId: string) => {
 const createOrReplaceAddress = async (address: Address, userId: string) => {
     try {
 
-        const response = await fetch(`http://localhost:3000/api/address/user/${userId}`);
+        const response = await fetch(`${process.env.BACKEND_URL}/api/address/user/${userId}`);
 
         const existentAddress = await response.json();
 
@@ -47,7 +47,7 @@ const createOrReplaceAddress = async (address: Address, userId: string) => {
         });
 
         if (existentAddress.status===404) {
-            const newAddress = await fetch(`http://localhost:3000/api/address/`, {
+            const newAddress = await fetch(`${process.env.BACKEND_URL}/api/address/`, {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json",
@@ -61,7 +61,7 @@ const createOrReplaceAddress = async (address: Address, userId: string) => {
             return newAddress;
         }
 
-        const updatedAddress = await fetch(`http://localhost:3000/api/address/${userId}`, {
+        const updatedAddress = await fetch(`${process.env.BACKEND_URL}/api/address/${userId}`, {
             method: "PUT",
             headers: {
                 "Content-Type": "application/json",

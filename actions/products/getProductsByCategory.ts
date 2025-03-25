@@ -9,7 +9,7 @@ export const getProductsByCategory = async (category:string,size:number, page:nu
     try {
 
 
-        const response = await fetch(`http://localhost:3000/api/products/category/${category.toUpperCase()}?size=${size}&page=${page}`,{
+        const response = await fetch(`${process.env.BACKEND_URL}/api/products/category/${category.toUpperCase()}?size=${size}&page=${page}`,{
         });
         if(response.status=== 404){
             return {

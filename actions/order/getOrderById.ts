@@ -13,7 +13,7 @@ export const getOrderById = async (id: string) => {
     }
 
     try {
-        const res = await fetch(`http://localhost:3000/api/orders/id/${id}`);
+        const res = await fetch(`${process.env.BACKEND_URL}/api/orders/id/${id}`);
         const data = await res.json();
         if(data.error){
             throw "Orden no existe"

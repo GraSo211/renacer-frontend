@@ -1,6 +1,6 @@
 export const getProductBySlug = async (slug: string) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/products/slug/${slug}`);
+        const response = await fetch(`${process.env.BACKEND_URL}/api/products/slug/${slug}`);
 
         
 

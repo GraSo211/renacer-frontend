@@ -1,6 +1,6 @@
 export const getFragranceById = async (id: number) => {
     try {
-        const response = await fetch(`http://localhost:3000/api/fragrances/id/${id}`);
+        const response = await fetch(`${process.env.BACKEND_URL}/api/fragrances/id/${id}`);
 
         
 

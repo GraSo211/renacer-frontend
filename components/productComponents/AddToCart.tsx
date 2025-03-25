@@ -48,7 +48,7 @@ export default function AddToCart({product}:Props) {
 
     const addToCart = useCart((cart) => cart.addToCart);
     useEffect(() => {
-        fetch("http://localhost:3000/api/fragrances/")
+        fetch(`${process.env.BACKEND_URL}/api/fragrances/`)
             .then((response) => response.json())
             .then((data) => {
                 setAromas(data);

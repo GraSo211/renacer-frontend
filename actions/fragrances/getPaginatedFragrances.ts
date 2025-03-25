@@ -9,7 +9,7 @@ export const getPaginatedFragrances = async (size:number, page:number) => {
     try {
 
 
-        const response = await fetch(`http://localhost:3000/api/fragrances/paginated?size=${size}&page=${page}`,{
+        const response = await fetch(`${process.env.BACKEND_URL}/api/fragrances/paginated?size=${size}&page=${page}`,{
         });
         if(response.status=== 404){
             return {

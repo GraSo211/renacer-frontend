@@ -14,7 +14,7 @@ export const updateOrderControlled = async (id: string, estado:boolean) => {
     }
 
     try {
-        const res = await fetch(`http://localhost:3000/api/orders/id/${id}/controlled/${estado}`,{
+        const res = await fetch(`${process.env.BACKEND_URL}/api/orders/id/${id}/controlled/${estado}`,{
             method:"PUT",
             headers:{
                 Authorization: `Bearer ${session.user.jwt}`

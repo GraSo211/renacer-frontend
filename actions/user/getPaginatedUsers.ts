@@ -14,7 +14,7 @@ export const getPaginatedUsers = async (size:number, page:number) => {
             message:"Debe ser usuario administrador."
         }
 
-        const response = await fetch(`http://localhost:3000/api/users/paginated?size=${size}&page=${page}`,{
+        const response = await fetch(`${process.env.BACKEND_URL}/api/users/paginated?size=${size}&page=${page}`,{
             headers:{
                 Authorization: "Bearer " + session.user.jwt
             }

@@ -9,7 +9,7 @@ export const getOrdersByUser = async () => {
         return { ok: false, message: "Debe estar autenticado." };
     }
 
-    const res = await fetch(`http://localhost:3000/api/orders/user/${session.user.id}`);
+    const res = await fetch(`${process.env.BACKEND_URL}/api/orders/user/${session.user.id}`);
     const orders = await res.json();
 
     return {orders:orders, ok:true};

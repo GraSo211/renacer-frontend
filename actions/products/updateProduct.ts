@@ -13,7 +13,7 @@ export const updateProduct = async (id:string,product:FormData, slug:string)=>{
     }
     const token = session?.user.jwt;
     try {
-        const response = await fetch(`http://localhost:3000/api/products/${id}`,{
+        const response = await fetch(`${process.env.BACKEND_URL}/api/products/${id}`,{
             method: "PUT",
             body: product,
             headers:{

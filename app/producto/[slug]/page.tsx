@@ -21,7 +21,7 @@ export async function generateMetadata({ params }: Props,): Promise<Metadata> {
     const { slug }: { slug: string } = await params;
 
     // fetch data
-    const response = await fetch(`http://localhost:3000/api/products/slug/${slug}`);
+    const response = await fetch(`${process.env.BACKEND_URL}/api/products/slug/${slug}`);
     const product = await response.json();
 
 
@@ -47,7 +47,7 @@ export default async function Page({ params }: Props) {
     const { slug }: { slug: string } = await params;
     let product: Product | null = null;
     try {
-        const response = await fetch(`http://localhost:3000/api/products/slug/${slug}`);
+        const response = await fetch(`${process.env.BACKEND_URL}/api/products/slug/${slug}`);
 
         if (!response.ok) {
             return notFound();

@@ -20,7 +20,7 @@ export const deleteImageOnProduct = async (productId: string, url:string ,  slug
    
 
 
-        const response = await fetch(`http://localhost:3000/api/products/${productId}/delete-img`, {
+        const response = await fetch(`${process.env.BACKEND_URL}/api/products/${productId}/delete-img`, {
             method: "PUT",
             body: JSON.stringify({ "url":url}),
             headers: {
