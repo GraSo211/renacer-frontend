@@ -38,7 +38,7 @@ export default async function Page() {
                                 </article>
                             </div>
                             <h1 className="border-t-[1px]  border-gray-300 text-center xl:text-xl 2xl:text-2xl ">{aroma.name}</h1>
-                            <span className="text-pretty text-sm text-left  w-full h-full px-5 flex xl:hidden">{aroma.description}</span>
+                            <span className="text-pretty text-sm text-center  w-full h-full px-5 flex xl:hidden">{aroma.description}</span>
                         </li>
                     ))}
                 </ul>
