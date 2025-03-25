@@ -63,6 +63,8 @@ export default async function Page({ params }: Props) {
         return notFound();
     }
 
+    
+
     return (
         <main className="md:mt-5 mb-20  grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
             {/* Imagenes */}
