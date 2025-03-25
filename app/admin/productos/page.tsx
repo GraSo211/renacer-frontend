@@ -99,7 +99,7 @@ export default async function page({ searchParams }: Props) {
                                     </Link>
                                 </td>
                                 <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{product.category}</td>
-                                <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{product.description}</td>
+                                <td className="text-sm text-gray-900 font-light px-6 py-4 ">{product.description}</td>
                                 <td className="text-sm text-gray-900 px-6 py-4 whitespace-nowrap font-bold">$ {product.price}</td>
                             </tr>
                         ))}
