@@ -5,7 +5,7 @@ import Header from "../components/layoutComponents/Header";
 import { SideBar } from "../components/layoutComponents/SideBar";
 import Footer from "../components/layoutComponents/Footer";
 import { Provider } from "@/components/providers/Provider";
-
+import { Analytics } from "@vercel/analytics/react"
 const montserrat = Montserrat({
     subsets: ["latin"],
     variable: "--font-montserrat",
@@ -42,6 +42,7 @@ export default async function RootLayout({
                     <Header />
                     <SideBar></SideBar>
                     {children}
+                    <Analytics/>
                     <Footer />
                 </Provider>
             </body>
