@@ -16,10 +16,13 @@ export const metadata: Metadata = {
         template: "%s | Renacer - Tienda de Velas y Aromas",
         default: "Renacer - Tienda de Velas y Aromas",
     },
-
+    openGraph: {
+        images: "https://res.cloudinary.com/dwseaaok1/image/upload/v1742997262/renacer/cip6urthyxzw9owfwom0.png",
+    },
     authors: { name: "GraSo" },
     description:
         "Descubre una experiencia sensorial única en nuestra tienda de velas y aromas! Sumérgete en un mundo de fragancias cautivadoras y velas artesanales diseñadas para deleitar tus sentidos. Desde suaves aromas florales hasta fragancias exóticas y reconfortantes, nuestra colección te transportará a lugares lejanos y momentos especiales. Explora nuestra amplia selección de velas perfumadas, difusores de aroma, aceites esenciales y más, todo cuidadosamente elaborado para elevar tu hogar y tu estado de ánimo. Déjate llevar por el poder de los aromas y encuentra el equilibrio perfecto entre relajación, energía y bienestar en nuestra tienda de velas y aromas. ¡Haz de cada momento una experiencia inolvidable con nuestros productos de alta calidad!",
+    
 };
 
 export const viewport: Viewport = {

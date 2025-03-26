@@ -7,7 +7,8 @@ import Carrousel from "../components/homeComponents/Carrousel";
 import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
-    title: "Home | Renacer - Tienda de Velas y Aromas"
+    title: "Home | Renacer - Tienda de Velas y Aromas",
+    
 };
 
 
