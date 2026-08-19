@@ -5,6 +5,7 @@ interface Aroma {
     image: string;
 }
 
+//chsn
 import type { Metadata } from "next";
 
 import { getFragrances } from "../../actions/fragrances/getFragrances";
