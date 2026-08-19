@@ -12,24 +12,20 @@ export default async function Page() {
     }
 
     return (
-        <main className="flex justify-center    p-6">
-            <div className="w-full max-w-lg bg-gray-50 h-fit p-6 rounded-lg shadow-md">
-                <h1 className="text-3xl font-bold   text-center mb-6">
-                    Perfil
-                </h1>
+        <main className="flex justify-center p-6">
+            <div className="w-full max-w-lg bg-cream-100 h-fit p-6 rounded-card shadow-soft border border-cream-200">
+                <h1 className="text-3xl font-bold text-center mb-6 text-brown-800">Perfil</h1>
 
                 {/* Contenedor de Usuario */}
-                <div className="flex items-center gap-4 bg-white p-4 rounded-lg">
-                    <PiUserCircle size={70} className="text-gray-600 " />
+                <div className="flex items-center gap-4 bg-white p-4 rounded-card shadow-soft">
+                    <PiUserCircle size={70} className="text-amber-500" aria-hidden="true" />
 
                     <div className="flex flex-col gap-2">
-                        <strong className="text-lg text-gray-800 ">
-                            Datos del Usuario:
-                        </strong>
-                        <span className="text-gray-700 ">
+                        <strong className="text-lg text-brown-800">Datos del Usuario:</strong>
+                        <span className="text-ink-soft">
                             <strong>Email:</strong> {session.user.email}
                         </span>
-                        <span className="text-gray-700 ">
+                        <span className="text-ink-soft">
                             <strong>Username:</strong> {session.user.username}
                         </span>
                     </div>

@@ -51,16 +51,18 @@ export default async function Page({ searchParams, params }: Props) {
     const res: Res = await getProductsByCategory(category, size, page as number);
 
     return (
-        <main className="flex  flex-col items-center mb-5 ">
-            <h1 className={`font-bold text-2xl 2xl:text-4xl text-left w-[60%] mb-1 `}>Productos &gt; {category.charAt(0).toUpperCase() + category.slice(1)}</h1>
-            <div className="bg-gray-200 w-[60%] h-[1.5px] mb-5"></div>
+        <main className="flex flex-col items-center mb-5 px-4">
+            <h1 className="font-bold text-2xl 2xl:text-4xl text-left w-full xl:w-[60%] mb-1 text-brown-800">
+                Productos &gt; {category.charAt(0).toUpperCase() + category.slice(1)}
+            </h1>
+            <div className="bg-amber-300 w-full xl:w-[60%] h-[3px] rounded-full mb-8"></div>
             {!res.ok ? (
-                <span className="w-full grid h-full place-content-center">No hay productos para mostrar.</span>
+                <span className="w-full grid h-full place-content-center text-ink-soft">No hay productos para mostrar.</span>
             ) : (
                 <>
-                    <ProductGrid products={res.products!.content}></ProductGrid>
+                    <ProductGrid products={res.products!.content} />
 
-                    <Pagination totalPages={res.products!.totalPages} firstPage={res.products!.first} lastPage={res.products!.last}></Pagination>
+                    <Pagination totalPages={res.products!.totalPages} firstPage={res.products!.first} lastPage={res.products!.last} />
                 </>
             )}
         </main>

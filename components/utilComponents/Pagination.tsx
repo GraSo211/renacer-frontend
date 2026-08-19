@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname, useSearchParams } from "next/navigation";
-import React  from "react";
+import React from "react";
 import { IoChevronBackOutline, IoChevronForwardOutline } from "react-icons/io5";
 import { generatePaginationNumbers } from "../../services/generatePaginationNumbers";
 import clsx from "clsx";
@@ -15,9 +15,8 @@ interface Props {
 export default function Pagination({ totalPages, firstPage, lastPage }: Props) {
     const pathName = usePathname();
     const searchParams = useSearchParams();
-    
-    const pageString = searchParams.get("page") ?? 0;
 
+    const pageString = searchParams.get("page") ?? 0;
     const currentPage = isNaN(+pageString) ? 0 : +pageString;
 
     const paginationNumbers = generatePaginationNumbers(currentPage, totalPages);
@@ -27,56 +26,58 @@ export default function Pagination({ totalPages, firstPage, lastPage }: Props) {
         if (pageNumber === "...") {
             return `${pathName}?${params.toString()}`;
         }
-
         if (+pageNumber < 0) {
             return `${pathName}`;
         }
         if (+pageNumber > totalPages - 1) {
             return `${pathName}?${params.toString()}`;
         }
-
         params.set("page", pageNumber.toString());
         return `${pathName}?${params.toString()}`;
     };
 
+    const navBtn =
+        "grid h-11 w-11 place-content-center rounded-full border transition-colors focus-visible:outline-3 focus-visible:outline-amber-400";
+
     return (
-        <div className="flex  mt-auto   ">
+        <nav aria-label="Paginación de productos" className="flex items-center gap-1 mt-10">
             <Link
                 href={createPageUrl(currentPage - 1)}
-                className={
-                    clsx("flex items-center justify-center px-4 py-2 mx-1 text-gray-700 transition-colors duration-300 transform  rounded-md rtl:-scale-x-100    ",{
-                        "bg-gray-400 hover:text-gray-500   ":firstPage,
-                        "hover:bg-blue-500 hover:text-white ":!firstPage
-                        
-                    })
-                }
+                aria-label="Página anterior"
+                aria-disabled={firstPage}
+                tabIndex={firstPage ? -1 : 0}
+                className={clsx(navBtn, firstPage ? "cursor-not-allowed border-cream-200 text-ink-soft/40" : "border-cream-300 text-ink hover:bg-amber-100")}
             >
-                <IoChevronBackOutline size={20}></IoChevronBackOutline>
+                <IoChevronBackOutline size={20} aria-hidden="true" />
             </Link>
-            {paginationNumbers.map((number) => (
-                <Link
-                    key={number}
-                    href={createPageUrl(number)}
-                    className={clsx("hidden px-4 py-2 mx-1  text-gray-700 transition-colors duration-300 transform  rounded-md sm:inline   ", {
-                        "bg-blue-500 shadow-sm text-white hover:bg-blue-400": number === currentPage,
-                    })}
-                >
-                    {number}
-                </Link>
-            ))}
+
+            {paginationNumbers.map((number) => {
+                const isCurrent = number === currentPage;
+                return (
+                    <Link
+                        key={number}
+                        href={createPageUrl(number)}
+                        aria-current={isCurrent ? "page" : undefined}
+                        aria-label={number === "..." ? "Páginas intermedias" : `Ir a la página ${number}`}
+                        className={clsx(
+                            "hidden sm:inline-grid h-11 min-w-11 place-content-center rounded-full px-3 font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-amber-400",
+                            isCurrent ? "bg-amber-500 text-white shadow-soft" : "text-ink hover:bg-amber-100"
+                        )}
+                    >
+                        {number}
+                    </Link>
+                );
+            })}
 
             <Link
                 href={createPageUrl(currentPage + 1)}
-                className={
-                    clsx("flex items-center justify-center px-4 py-2 mx-1 text-gray-700 transition-colors duration-300 transform  rounded-md rtl:-scale-x-100    ",{
-                        "bg-gray-400 hover:text-gray-500   ":lastPage,
-                        "hover:bg-blue-500 hover:text-white ":!lastPage
-                        
-                    })
-                }
+                aria-label="Página siguiente"
+                aria-disabled={lastPage}
+                tabIndex={lastPage ? -1 : 0}
+                className={clsx(navBtn, lastPage ? "cursor-not-allowed border-cream-200 text-ink-soft/40" : "border-cream-300 text-ink hover:bg-amber-100")}
             >
-                <IoChevronForwardOutline size={20}></IoChevronForwardOutline>
+                <IoChevronForwardOutline size={20} aria-hidden="true" />
             </Link>
-        </div>
+        </nav>
     );
 }

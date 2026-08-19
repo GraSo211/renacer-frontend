@@ -92,11 +92,11 @@ export default async function Page({ params }: Props) {
     orderToSend.push(taxItem);
 
     return (
-        <div className="flex justify-center items-center  px-10 sm:px-0">
-            <div className="flex flex-col  ">
-                <h1 className={`font-bold text-2xl  2xl:text-4xl mt-2`}>Pedido #{id.split("-", 1)}</h1>
+        <div className="flex justify-center items-start px-6 sm:px-10">
+            <div className="flex flex-col w-full max-w-[1000px]">
+                <h1 className="font-bold text-2xl 2xl:text-4xl mt-8 text-brown-800">Pedido #{id.split("-", 1)}</h1>
 
-                <DataPedido order={order} orderToSend={orderToSend}></DataPedido>
+                <DataPedido order={order} orderToSend={orderToSend} />
             </div>
         </div>
     );

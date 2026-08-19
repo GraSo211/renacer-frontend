@@ -22,23 +22,26 @@ export default async function Page() {
     const aromas: Res = await getFragrances();
 
     return (
-        <main className="flex flex-col items-center">
-            <h1 className=" mt-2 font-bold text-2xl 2xl:text-4xl ">Aromas</h1>
+        <main className="flex flex-col items-center px-4">
+            <h1 className="mt-8 font-bold text-2xl 2xl:text-4xl text-brown-800">Aromas</h1>
+            <span className="h-[3px] w-12 rounded-full bg-amber-400 mt-2 mb-8"></span>
 
             {!aromas.ok ? (
-                <div className="grid place-content-center w-full h-full"> No hay aromas para mostrar.</div>
+                <div className="grid place-content-center w-full h-full text-ink-soft">No hay aromas para mostrar.</div>
             ) : (
-
-                <ul className="w-3/4 mt-2 grid place-items-center gap-5 p-5 border border-gray-300 rounded-2xl mb-[2rem] grid-cols-1 xl:grid-cols-3">
+                <ul className="w-full max-w-[1200px] mt-2 grid place-items-center gap-6 p-5 grid-cols-1 sm:grid-cols-2 xl:grid-cols-3">
                     {aromas.fragrances!.map((aroma) => (
-                        <li key={aroma.id} className="border border-gray-300 p-2 w-70 flex flex-col rounded-lg items-center">
-                            <div style={{ backgroundImage: `url(${aroma.image})` }} className="bg-cover mb-2 rounded bg-center text-white w-full h-full aspect-square">
-                                <article className="items-center text-center w-full h-full  bg-black/50 backdrop-blur-lg opacity-0 hidden hover:opacity-100 xl:grid  xl:text-lg 2xl:text-xl ">
-                                    {aroma.description}
-                                </article>
+                        <li key={aroma.id} className="w-full max-w-[320px] overflow-hidden rounded-card bg-white shadow-soft border border-cream-200 flex flex-col">
+                            <div
+                                style={{ backgroundImage: `url(${aroma.image})` }}
+                                className="bg-cover bg-center w-full aspect-square"
+                                role="img"
+                                aria-label={`Imagen del aroma ${aroma.name}`}
+                            ></div>
+                            <div className="p-4 flex flex-col gap-2">
+                                <h2 className="text-xl 2xl:text-2xl font-semibold text-brown-800 text-center">{aroma.name}</h2>
+                                <p className="text-pretty text-sm text-center text-ink-soft">{aroma.description}</p>
                             </div>
-                            <h1 className="border-t-[1px]  border-gray-300 text-center xl:text-xl 2xl:text-2xl ">{aroma.name}</h1>
-                            <span className="text-pretty text-sm text-center  w-full h-full px-5 flex xl:hidden">{aroma.description}</span>
                         </li>
                     ))}
                 </ul>

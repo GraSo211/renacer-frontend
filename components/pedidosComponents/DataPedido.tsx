@@ -111,53 +111,61 @@ export default function DataPedido({ order, orderToSend }: Props) {
         <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px]">
             {!pagar ? (
                 /* Carrito */
-                <section className="flex flex-col mt-5  ">
-                    <OrderStatus paid={order.paid}></OrderStatus>
+                <section className="flex flex-col mt-5">
+                    <OrderStatus paid={order.paid} />
 
                     {/* Items */}
-                    {order.orderItems.map((orderItem) => (
-                        <div key={orderItem.id} className="flex mb-5 ">
-                            <Image src={orderItem.product.images[0]} width={100} height={100} alt={orderItem.product.name} className="mr-5 rounded w-[100px] h-[100px] object-contain"></Image>
-                            <div className="  w-full">
-                                <p>{orderItem.product.name}</p>
-                                <p>
-                                    $ {orderItem.price} x {orderItem.quantity}
-                                </p>
-                                <p className="font-bold">Subtotal: $ {orderItem.price * orderItem.quantity}</p>
-                            </div>
-                        </div>
-                    ))}
+                    <ul className="flex flex-col gap-4">
+                        {order.orderItems.map((orderItem) => (
+                            <li key={orderItem.id} className="flex gap-4 rounded-card border border-cream-200 bg-white p-3 shadow-soft">
+                                <Image
+                                    src={orderItem.product.images[0]}
+                                    width={100}
+                                    height={100}
+                                    alt={orderItem.product.name}
+                                    className="rounded-lg w-[100px] h-[100px] object-cover"
+                                />
+                                <div className="w-full flex flex-col gap-1">
+                                    <p className="font-semibold text-ink">{orderItem.product.name}</p>
+                                    <p className="text-ink-soft">
+                                        $ {orderItem.price} x {orderItem.quantity}
+                                    </p>
+                                    <p className="font-bold text-terracotta-600">Subtotal: $ {orderItem.price * orderItem.quantity}</p>
+                                </div>
+                            </li>
+                        ))}
+                    </ul>
                 </section>
             ) : (
                 /*Metodos de Pago */
                 <section className="flex flex-col mt-6 gap-5">
-                    <div className="flex items-center rounded-lg py-2 px-3.5 text-xs font-bold bg-blue-500 text-white shadow-md">
-                        <IoCardOutline size={28} />
-                        <span className="ml-3">Métodos de Pago</span>
+                    <div className="flex items-center rounded-full py-2 px-4 text-xs font-bold bg-amber-500 text-white shadow-soft w-fit">
+                        <IoCardOutline size={24} aria-hidden="true" />
+                        <span className="ml-2">Métodos de Pago</span>
                     </div>
 
                     <div className="flex flex-col gap-4">
                         <button
                             onClick={pagarMercadoPago}
-                            className="flex items-center justify-center gap-2 border cursor-pointer p-2.5 rounded-md bg-blue-500 hover:bg-blue-600 text-white font-semibold border-blue-600 hover:border-blue-700 shadow-md transition duration-200"
+                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-semibold border-amber-600 hover:border-amber-700 shadow-soft transition duration-200"
                         >
                             <MercadoPagoLogo /> <p className="w-[40%] text-left">Mercado Pago</p>
                         </button>
 
                         <button
                             onClick={pagarTransferencia}
-                            className="flex items-center justify-center gap-2 border cursor-pointer p-2.5 rounded-md bg-green-500 hover:bg-green-600 text-white font-semibold border-green-600 hover:border-green-700 shadow-md transition duration-200"
+                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-semibold border-sage-700 hover:border-sage-800 shadow-soft transition duration-200"
                         >
-                            <RiBankFill size={26} /> <p className="w-[45%]">Transferencia Bancaria</p>
+                            <RiBankFill size={26} aria-hidden="true" /> <p className="w-[45%]">Transferencia Bancaria</p>
                         </button>
                     </div>
                 </section>
             )}
 
             {/* Checkout and Address */}
-            <section className="bg-white rounded-xl shadow-xl px-7 h-fit mb-5 ">
-                <h2 className="text-2xl mb-2 font-bold ">Direccion de Entrega</h2>
-                <div>
+            <section className="bg-white rounded-card shadow-lift px-7 h-fit mb-5 border border-cream-200 py-7">
+                <h2 className="text-2xl mb-2 font-bold text-brown-800">Dirección de Entrega</h2>
+                <div className="text-ink-soft space-y-0.5">
                     <p>{order.orderAddress.nombre + order.orderAddress.apellido}</p>
                     <p>{order.orderAddress.direccion}</p>
                     <p>{order.orderAddress.ciudad}</p>
@@ -166,37 +174,37 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     <p>{order.orderAddress.codigoPostal}</p>
                     <p>{order.orderAddress.telefono}</p>
                 </div>
-                <div className="w-full h-0.5 rounded bg-gray-200 my-5"></div>
+                <div className="w-full h-0.5 rounded bg-cream-200 my-5"></div>
 
-                <h2 className="text-2xl mb-2 font-bold">Resumen de Pedido</h2>
-                <div className="grid grid-cols-2 mb-3  ">
-                    <span>Nro. Productos</span>
-                    <span className="text-right">{order.itemsInOrder}</span>
+                <h2 className="text-2xl mb-2 font-bold text-brown-800">Resumen de Pedido</h2>
+                <dl className="grid grid-cols-2 mb-3 text-ink">
+                    <dt className="text-ink-soft">Nro. Productos</dt>
+                    <dd className="text-right font-medium">{order.itemsInOrder}</dd>
 
-                    <span>Subtotal</span>
-                    <span className="text-right">$ {order.subTotal}</span>
+                    <dt className="text-ink-soft">Subtotal</dt>
+                    <dd className="text-right font-medium">$ {order.subTotal}</dd>
 
-                    <span>Impuestos</span>
-                    <span className="text-right">$ {order.tax}</span>
+                    <dt className="text-ink-soft">Impuestos</dt>
+                    <dd className="text-right font-medium">$ {order.tax}</dd>
 
-                    <span className="mt-5 text-2xl">Total:</span>
-                    <span className=" mt-5 text-2xl text-right">$ {order.total}</span>
-                </div>
-                <div className="w-full h-0.5 rounded bg-gray-200 my-3"></div>
+                    <dt className="mt-5 text-xl font-bold text-brown-800">Total</dt>
+                    <dd className="mt-5 text-xl font-bold text-right text-terracotta-600">$ {order.total}</dd>
+                </dl>
+                <div className="w-full h-0.5 rounded bg-cream-200 my-3"></div>
                 {!order.controlled ? (
-                    <div className="font-semibold mb-2 py-3 text-red-500 bg-yellow-100 border-l-4 border-yellow-500 px-4">
-                    Su Pedido se encuentra pendiente de habilitación, una vez se realice la misma se le permitirá pagar.
-                </div>
+                    <div className="font-semibold mb-2 py-3 text-terracotta-700 bg-amber-100 border-l-4 border-amber-500 px-4 rounded-r-lg">
+                        Su Pedido se encuentra pendiente de habilitación, una vez se realice la misma se le permitirá pagar.
+                    </div>
                 ) : !order.paid ? (
                     (medioDePago == "" && (
-                        <button onClick={habilitarSeccionPagar} className="border mb-3 p-2 bg-blue-400 hover:bg-blue-500 text-white font-bold border-blue-500 hover:border-blue-600 w-full rounded-lg ">
+                        <button onClick={habilitarSeccionPagar} className="border mb-3 p-3 bg-amber-500 hover:bg-amber-600 text-white font-bold border-amber-600 hover:border-amber-700 w-full rounded-full shadow-soft transition-colors">
                             Pagar
                         </button>
                     )) ||
-                    (medioDePago == "MP" && <MercadoPago preferenceId={preferenceId}></MercadoPago>) ||
-                    (medioDePago == "TF" && <Transferencia orderId={order.id}></Transferencia>)
+                    (medioDePago == "MP" && <MercadoPago preferenceId={preferenceId} />) ||
+                    (medioDePago == "TF" && <Transferencia orderId={order.id} />)
                 ) : (
-                    <OrderStatus paid={order.paid}></OrderStatus>
+                    <OrderStatus paid={order.paid} />
                 )}
             </section>
         </div>

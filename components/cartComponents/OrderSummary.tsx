@@ -5,6 +5,8 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/shallow";
+import { Spinner } from "../ui/Spinner";
+import { Button } from "../ui/Button";
 
 export default function OrderSummary() {
     const { total, subTotal, taxes, cantProds } = useCart(useShallow((state) => state.getOrderInformation()));
@@ -13,34 +15,39 @@ export default function OrderSummary() {
         setLoaded(true);
     }, []);
 
-    if(loaded&& cantProds === 0){
+    if (loaded && cantProds === 0) {
         redirect("/empty");
     }
 
     return (
-        <section className="bg-white rounded-xl shadow-xl p-7 h-fit">
-            <h2 className="text-2xl mb-2">Resumen de Pedido</h2>
+        <section className="rounded-card bg-white p-7 shadow-lift h-fit border border-cream-200">
+            <h2 className="text-2xl mb-4 font-bold text-brown-800">Resumen de Pedido</h2>
             {loaded ? (
-                <div className="grid grid-cols-2  ">
-                    <span>Nro. Productos</span>
-                    <span className="text-right">{cantProds}</span>
+                <dl className="grid grid-cols-2 gap-y-3 text-ink">
+                    <dt className="text-ink-soft">Nro. Productos</dt>
+                    <dd className="text-right font-medium">{cantProds}</dd>
 
-                    <span>Subtotal</span>
-                    <span className="text-right">$ {subTotal}</span>
+                    <dt className="text-ink-soft">Subtotal</dt>
+                    <dd className="text-right font-medium">$ {subTotal.toFixed(2)}</dd>
 
-                    <span>Impuestos</span>
-                    <span className="text-right">$ {taxes}</span>
+                    <dt className="text-ink-soft">Impuestos</dt>
+                    <dd className="text-right font-medium">$ {taxes.toFixed(2)}</dd>
 
-                    <span className="mt-5 text-2xl">Total:</span>
-                    <span className=" mt-5 text-2xl text-right">$ {total}</span>
-                </div>
+                    <dt className="mt-3 text-xl font-bold text-brown-800">Total</dt>
+                    <dd className="mt-3 text-xl font-bold text-right text-terracotta-600">$ {total.toFixed(2)}</dd>
+                </dl>
             ) : (
-                <span className="text-center ">Loading...</span>
+                <div className="grid place-content-center py-6" role="status">
+                    <Spinner className="text-amber-500" />
+                    <span className="sr-only">Cargando resumen</span>
+                </div>
             )}
 
-            <div className="mt-5 mb-2 w-full">
-                <Link href={"/checkout/address"} className="flex rounded border justify-center bg-blue-600 text-white hover:bg-blue-700 p-2 ">
-                    Finalizar Compra
+            <div className="mt-6 w-full">
+                <Link href={"/checkout/address"} className="block">
+                    <Button className="w-full" size="lg">
+                        Finalizar Compra
+                    </Button>
                 </Link>
             </div>
         </section>

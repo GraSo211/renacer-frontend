@@ -90,38 +90,40 @@ export default async function Page({ params }: Props) {
 
             <div className=" col-span-1 px-5">
                 {/* Titulo */}
-                <h1 className="font-bold antialiased text-xl   ">{product.name}</h1>
+                <h1 className="font-bold antialiased text-2xl text-brown-800">{product.name}</h1>
 
                 {/* Categoria  */}
-                <h2 className="font-bold  text-base ">{product.category}</h2>
+                <h2 className="font-semibold text-base text-amber-600 uppercase tracking-wide">{product.category === "MOLDE" ? "Molde" : "Envase"}</h2>
 
                 {/* Precio */}
-                <p className="text-red-600 text-base  font-bold ">$ {product.price}</p>
+                <p className="text-terracotta-600 text-2xl font-bold mt-2">$ {product.price}</p>
 
-                <AddToCart product={product} aromas={aromas.fragrances!} ></AddToCart>
+                <div className="my-4 h-px bg-cream-300"></div>
+
+                <AddToCart product={product} aromas={aromas.fragrances!} />
 
                 {/* Descripcion */}
-                <h3 className="font-bold mt-2">Descripción</h3>
-                <p className=" text-base">{product.description}</p>
+                <h3 className="font-bold mt-6 text-lg text-brown-800">Descripción</h3>
+                <p className="text-base text-ink-soft leading-relaxed">{product.description}</p>
             </div>
 
-            <div className="col-span-full  bg-gray-200 h-[1px] "></div>
+            <div className="col-span-full bg-cream-300 h-[1px]"></div>
 
-            <section className="w-4/5 xl:w-full flex flex-col col-span-full items-center justify-center text-center space-y-6 p-6 bg-white shadow-lg rounded-2xl">
-                <h3 className="text-3xl xl:text-5xl font-semibold text-gray-800">Instrucciones de Uso</h3>
-                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+            <section className="w-4/5 xl:w-full flex flex-col col-span-full items-center justify-center text-center space-y-6 p-8 bg-white shadow-soft rounded-card border border-cream-200">
+                <h3 className="text-3xl xl:text-4xl font-semibold text-brown-800">Instrucciones de Uso</h3>
+                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
                     Para el primer uso, enciende la vela durante al menos <strong>tres horas</strong> o hasta que toda la superficie de cera se derrita por completo. Esto evita el efecto túnel y
                     prolonga la vida útil de la vela.
                 </p>
-                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
                     Si notas residuos de cera en los bordes, puedes removerlos suavemente con un utensilio o derretirlos cubriendo la vela con papel aluminio, dejando solo un pequeño orificio en la
                     parte superior. Esto ayuda a que la cera se distribuya de manera uniforme.
                 </p>
-                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
                     Antes de cada encendido, recorta el <strong>excedente del pabilo</strong> a no más de 5 mm para mantener una llama estable. Si la llama es demasiado débil, apaga la vela, deja que
                     la cera se solidifique y limpia el pabilo.
                 </p>
-                <p className="w-11/12 md:w-3/4 text-lg text-gray-700 leading-relaxed">
+                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
                     Si el pabilo queda sumergido en la cera al apagar la vela, usa un palillo o cuchara para levantarlo y centrarlo nuevamente.
                 </p>
             </section>

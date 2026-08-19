@@ -1,9 +1,10 @@
 "use client";
-import React, {  useState } from "react";
-import QuantitySelector from "./QuantitySelector";
+import React, { useState } from "react";
 import { MdAddShoppingCart } from "react-icons/md";
 import { useCart } from "@/services/stores/cart";
-
+import { QuantityStepper } from "@/components/ui/QuantityStepper";
+import { Label } from "@/components/ui/Label";
+import { Button } from "@/components/ui/Button";
 
 type ProductCart = {
     id: string;
@@ -33,84 +34,103 @@ interface Aroma {
     image: string;
 }
 
-
-
 interface Props {
     product: Product;
-    aromas: Aroma[]
+    aromas: Aroma[];
 }
 
-export default function AddToCart({ product, aromas }: Props) {
+const colores = [
+    { value: "white", label: "Blanco" },
+    { value: "red", label: "Rojo" },
+    { value: "blue", label: "Azul" },
+    { value: "black", label: "Negro" },
+    { value: "green", label: "Verde" },
+    { value: "yellow", label: "Amarillo" },
+    { value: "purple", label: "Violeta" },
+    { value: "pink", label: "Rosa" },
+    { value: "orange", label: "Naranja" },
+];
 
+export default function AddToCart({ product, aromas }: Props) {
     const [colorSeleccionado, setColorSeleccionado] = useState("white");
     const [aromaSeleccionado, setAromaSeleccionado] = useState("Ninguno");
     const [cantproducts, setCantproducts] = useState(1);
+    const [added, setAdded] = useState(false);
 
     const addToCart = useCart((cart) => cart.addToCart);
-
-
-    
 
     const addProductToCart = (producto: Product) => {
         const productCart: ProductCart = { ...producto, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
         addToCart(productCart);
+        setAdded(true);
+        setTimeout(() => setAdded(false), 2000);
     };
 
     return (
-        <>
+        <div className="flex flex-col gap-4">
             {/* Selector Color */}
-            <p className="font-bold text-base ">Color</p>
-            <div className="flex flex-row   w-4/5 gap-1 xl:w-full">
-                <select
-                    onChange={(e) => {
-                        setColorSeleccionado(e.currentTarget.value);
-                    }}
-                    className="w-4/5 cursor-pointer border border-gray-200"
-                >
-                    <option value={"white"}>Blanco</option>
-                    <option value={"red"}>Rojo</option>
-                    <option value={"blue"}>Azul</option>
-                    <option value={"black"}>Negro</option>
-                    <option value={"green"}>Verde</option>
-                    <option value={"yellow"}>Amarillo</option>
-                    <option value={"purple"}>Violeta</option>
-                    <option value={"pink"}>Rosa</option>
-                    <option value={"orange"}>Naranja</option>
-                </select>
-                <p className={` h-8 w-8 border border-black`} style={{ backgroundColor: `${colorSeleccionado}` }}></p>
+            <div>
+                <Label htmlFor="color-select" required>
+                    Color
+                </Label>
+                <div className="flex items-center gap-3">
+                    <select
+                        id="color-select"
+                        value={colorSeleccionado}
+                        onChange={(e) => setColorSeleccionado(e.currentTarget.value)}
+                        className="w-full cursor-pointer rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
+                    >
+                        {colores.map((c) => (
+                            <option key={c.value} value={c.value}>
+                                {c.label}
+                            </option>
+                        ))}
+                    </select>
+                    <span
+                        aria-hidden="true"
+                        className="h-9 w-9 shrink-0 rounded-full border-2 border-cream-300 shadow-inner"
+                        style={{ backgroundColor: colorSeleccionado }}
+                    ></span>
+                </div>
             </div>
 
             {/* Selector Aroma */}
-            <p className="font-bold text-base ">Aroma</p>
-
-            <select
-                onChange={(e) => {
-                    setAromaSeleccionado(e.currentTarget.value);
-                }}
-                className="w-4/5 h-8 cursor-pointer border border-gray-200"
-            >
-                <option value={"Ninguno"}>Sin Aroma</option>
-                {aromas?.map((aroma: Aroma) => (
-                    <option key={aroma.id} value={aroma.name}>
-                        {aroma.name}
-                    </option>
-                ))}
-            </select>
+            <div>
+                <Label htmlFor="aroma-select" required>
+                    Aroma
+                </Label>
+                <select
+                    id="aroma-select"
+                    value={aromaSeleccionado}
+                    onChange={(e) => setAromaSeleccionado(e.currentTarget.value)}
+                    className="w-full cursor-pointer rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
+                >
+                    <option value={"Ninguno"}>Sin Aroma</option>
+                    {aromas?.map((aroma: Aroma) => (
+                        <option key={aroma.id} value={aroma.name}>
+                            {aroma.name}
+                        </option>
+                    ))}
+                </select>
+            </div>
 
             {/* Selector Cantidad */}
-            <p className="font-bold text-base  ">Cantidad:</p>
-            <QuantitySelector onQuantityChange={setCantproducts} quantity={cantproducts}></QuantitySelector>
+            <div>
+                <Label>Cantidad</Label>
+                <QuantityStepper quantity={cantproducts} onChange={setCantproducts} />
+            </div>
 
-            {/* Agregar al Carro*/}
-            <button
-                onClick={() => {
-                    addProductToCart(product);
-                }}
-                className="flex flex-row justify-center items-center font-bold border mt-3   h-10 w-11/12 bg-blue-400 rounded-md self-center cursor-pointer text-xs select-none text-white hover:bg-blue-500 xl:text-base"
+            {/* Agregar al Carrito */}
+            <Button
+                type="button"
+                onClick={() => addProductToCart(product)}
+                size="lg"
+                className="w-full"
+                aria-live="polite"
             >
-                <MdAddShoppingCart size={25} className="mr-2" />
-                Agregar al Carrito
-            </button>
-        </>
+                <MdAddShoppingCart size={24} aria-hidden="true" />
+                {added ? "¡Agregado al carrito!" : "Agregar al Carrito"}
+            </Button>
+        </div>
     );
 }

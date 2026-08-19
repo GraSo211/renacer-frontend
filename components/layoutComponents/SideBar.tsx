@@ -1,14 +1,16 @@
 "use client";
 import Link from "next/link";
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { IoCartOutline, IoCloseOutline, IoHomeOutline, IoLogInOutline, IoLogOutOutline, IoPersonOutline, IoSearchOutline, IoTicketOutline } from "react-icons/io5";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
 import { useSideMenu } from "../../services/stores/sideMenu";
 import { signOut, useSession } from "next-auth/react";
-
-import clsx from "clsx";
+import { clsx } from "clsx";
 import { FaUsers } from "react-icons/fa6";
+
+const linkBase =
+    "flex items-center gap-3 rounded-xl px-4 py-3 text-lg text-ink transition-colors hover:bg-cream-200 focus-visible:outline-3 focus-visible:outline-amber-400";
 
 export const SideBar = () => {
     const isSideMenuOpen = useSideMenu((state) => state.isSideMenuOpen);
@@ -18,103 +20,172 @@ export const SideBar = () => {
     const isAuthenticated = !!session?.user;
     const isAdmin = session?.user?.role === "ADMIN";
 
+    const navRef = useRef<HTMLElement>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
+
     const handleExit = () => {
         signOut();
+        closeMenu();
     };
+
+    // Cerrar con tecla Escape + trampa de foco (WCAG 2.1.2)
+    useEffect(() => {
+        if (!isSideMenuOpen) return;
+
+        const onKeyDown = (e: KeyboardEvent) => {
+            if (e.key === "Escape") {
+                closeMenu();
+                return;
+            }
+            if (e.key !== "Tab") return;
+
+            const focusables = navRef.current?.querySelectorAll<HTMLElement>(
+                'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+            );
+            if (!focusables || focusables.length === 0) return;
+
+            const first = focusables[0];
+            const last = focusables[focusables.length - 1];
+
+            if (e.shiftKey && document.activeElement === first) {
+                e.preventDefault();
+                last.focus();
+            } else if (!e.shiftKey && document.activeElement === last) {
+                e.preventDefault();
+                first.focus();
+            }
+        };
+        document.addEventListener("keydown", onKeyDown);
+        return () => document.removeEventListener("keydown", onKeyDown);
+    }, [isSideMenuOpen, closeMenu]);
+
+    // Enfocar el botón de cierre al abrir
+    useEffect(() => {
+        if (isSideMenuOpen) {
+            closeRef.current?.focus();
+        }
+    }, [isSideMenuOpen]);
+
+    // Bloquear el scroll del fondo mientras está abierto
+    useEffect(() => {
+        if (isSideMenuOpen) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [isSideMenuOpen]);
 
     return (
         <>
             {isSideMenuOpen && (
-                <>
-                    <div
-                        className="fixed top-0 left-0 w-screen h-screen z-50 bg-black opacity-30
-            "
-                    ></div>
-                    <div className=" fixed top-0 left-0 w-screen h-screen z-50 backdrop-filter backdrop-blur-sm " onClick={() => closeMenu()}></div>
-                </>
+                <div
+                    className="fixed top-0 left-0 w-screen h-screen z-[55] bg-brown-900/50"
+                    onClick={() => closeMenu()}
+                    aria-hidden="true"
+                ></div>
             )}
 
             <nav
-                className={clsx("fixed p-5 right-0 top-0 w-full lg:w-[500px] h-screen bg-white z-[60] shadow-2xl transform transition-all duration-300  overflow-y-scroll ", {
-                    "translate-x-full": !isSideMenuOpen,
-                })}
+                ref={navRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Menú de navegación"
+                className={clsx(
+                    "fixed p-5 right-0 top-0 w-full lg:w-[500px] h-screen bg-cream-50 z-[60] shadow-2xl transform transition-transform duration-300 overflow-y-auto",
+                    isSideMenuOpen ? "translate-x-0" : "translate-x-full"
+                )}
             >
-                <IoCloseOutline size={50} className="absolute top-5 right-5 cursor-pointer" onClick={() => closeMenu()} />
+                <button
+                    ref={closeRef}
+                    type="button"
+                    onClick={() => closeMenu()}
+                    aria-label="Cerrar menú"
+                    className="absolute top-5 right-5 grid h-12 w-12 place-content-center rounded-full text-ink hover:bg-cream-200 transition-colors"
+                >
+                    <IoCloseOutline size={34} aria-hidden="true" />
+                </button>
+
                 <div className="relative mt-14">
-                    <IoSearchOutline size={20} className={"absolute top-2 left-2"} />
-                    <input type="text" placeholder="Buscar" className="w-full bg-gray-50 rounded pl-10 py-1 pr-10 border-b-2 border-gray-200  text-xl" />
+                    <label htmlFor="sidebar-search" className="sr-only">
+                        Buscar productos
+                    </label>
+                    <IoSearchOutline size={20} className="absolute top-1/2 left-4 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
+                    <input
+                        id="sidebar-search"
+                        type="search"
+                        placeholder="Buscar productos..."
+                        className="w-full rounded-full bg-cream-100 py-3 pl-11 pr-4 border border-cream-300 text-ink placeholder:text-ink-soft/60 focus-visible:outline-3 focus-visible:outline-amber-400"
+                    />
                 </div>
 
                 {isAdmin && (
                     <>
-                        <h2 className="font-semibold text-2xl my-5 text-center">Espacio Administrador</h2>
-
-                        <Link href={"/admin/productos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                            <GiCandleHolder size={30} className="top-2 left-2 " />
-                            <span className="ml-3 text-xl ">Productos</span>
+                        <h2 className="font-semibold text-2xl my-5 text-center text-amber-700">Espacio Administrador</h2>
+                        <Link href={"/admin/productos"} className={linkBase} onClick={() => closeMenu()}>
+                            <GiCandleHolder size={28} aria-hidden="true" />
+                            <span>Productos</span>
                         </Link>
-                        <Link href={"/admin/aromas"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                            <BiSolidSprayCan size={30} className="top-2 left-2 " />
-                            <span className="ml-3 text-xl ">Aromas</span>
+                        <Link href={"/admin/aromas"} className={linkBase} onClick={() => closeMenu()}>
+                            <BiSolidSprayCan size={28} aria-hidden="true" />
+                            <span>Aromas</span>
                         </Link>
-
-                        <Link href={"/admin/pedidos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                            <IoTicketOutline size={30} className="top-2 left-2 " />
-                            <span className="ml-3 text-xl ">Pedidos</span>
+                        <Link href={"/admin/pedidos"} className={linkBase} onClick={() => closeMenu()}>
+                            <IoTicketOutline size={28} aria-hidden="true" />
+                            <span>Pedidos</span>
                         </Link>
-                        <Link href={"/admin/usuarios"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                            <FaUsers size={30} className="top-2 left-2 " />
-                            <span className="ml-3 text-xl ">Usuarios</span>
+                        <Link href={"/admin/usuarios"} className={linkBase} onClick={() => closeMenu()}>
+                            <FaUsers size={28} aria-hidden="true" />
+                            <span>Usuarios</span>
                         </Link>
                     </>
                 )}
 
                 {!isAuthenticated ? (
-                    <Link href={"/auth/login"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                        <IoLogInOutline size={30} className="top-2 left-2 " />
-                        <span className="ml-3 text-xl ">Ingresar</span>
+                    <Link href={"/auth/login"} className={linkBase} onClick={() => closeMenu()}>
+                        <IoLogInOutline size={28} aria-hidden="true" />
+                        <span>Ingresar</span>
                     </Link>
                 ) : (
                     <>
                         {!isAdmin && (
                             <>
-                                <Link href={"/perfil"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                                    <IoPersonOutline size={30} className="top-2 left-2 " />
-                                    <span className="ml-3 text-xl ">Perfil</span>
+                                <Link href={"/perfil"} className={linkBase} onClick={() => closeMenu()}>
+                                    <IoPersonOutline size={28} aria-hidden="true" />
+                                    <span>Perfil</span>
                                 </Link>
-                                <Link href={"/pedidos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                                    <IoTicketOutline size={30} className="top-2 left-2 " />
-                                    <span className="ml-3 text-xl ">Pedidos</span>
+                                <Link href={"/pedidos"} className={linkBase} onClick={() => closeMenu()}>
+                                    <IoTicketOutline size={28} aria-hidden="true" />
+                                    <span>Pedidos</span>
                                 </Link>
                             </>
                         )}
-
-                        <Link href={"/"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={handleExit}>
-                            <IoLogOutOutline size={30} className="top-2 left-2 " />
-                            <span className="ml-3 text-xl ">Salir</span>
+                        <Link href={"/"} className={linkBase} onClick={handleExit}>
+                            <IoLogOutOutline size={28} aria-hidden="true" />
+                            <span>Salir</span>
                         </Link>
                     </>
                 )}
 
-                <div className="w-full h-px bg-gray-200 my-10 rounded-sm"></div>
+                <div className="w-full h-px bg-cream-300 my-6"></div>
 
-                <Link href={"/"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                    <IoHomeOutline size={30} className="top-2 left-2 " />
-                    <span className="ml-3 text-xl ">Inicio</span>
+                <Link href={"/"} className={linkBase} onClick={() => closeMenu()}>
+                    <IoHomeOutline size={28} aria-hidden="true" />
+                    <span>Inicio</span>
                 </Link>
-
-                <Link href={"/productos"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                    <GiCandleHolder size={30} className="top-2 left-2 " />
-                    <span className="ml-3 text-xl ">Productos</span>
+                <Link href={"/productos"} className={linkBase} onClick={() => closeMenu()}>
+                    <GiCandleHolder size={28} aria-hidden="true" />
+                    <span>Productos</span>
                 </Link>
-                <Link href={"/aromas"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                    <BiSolidSprayCan size={30} className="top-2 left-2 " />
-                    <span className="ml-3 text-xl ">Aromas</span>
+                <Link href={"/aromas"} className={linkBase} onClick={() => closeMenu()}>
+                    <BiSolidSprayCan size={28} aria-hidden="true" />
+                    <span>Aromas</span>
                 </Link>
-
-                <Link href={"/cart"} className="flex items-center mt-10 hover:bg-gray-100 rounded transition-all" onClick={() => closeMenu()}>
-                    <IoCartOutline size={30} className="top-2 left-2 " />
-                    <span className="ml-3 text-xl ">Carrito</span>
+                <Link href={"/cart"} className={linkBase} onClick={() => closeMenu()}>
+                    <IoCartOutline size={28} aria-hidden="true" />
+                    <span>Carrito</span>
                 </Link>
             </nav>
         </>

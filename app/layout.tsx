@@ -37,12 +37,12 @@ export default async function RootLayout({
 }>) {
     return (
         <html lang="es" className={montserrat.className}>
-            <body className={` z-50  antialiased grid  min-h-dvh grid-rows-[auto_1fr_auto]  `}>
+            <body className="z-50 antialiased flex min-h-dvh flex-col">
                 <Provider>
                     <Header />
-                    <SideBar></SideBar>
-                    {children}
-                    <Analytics/>
+                    <SideBar />
+                    <div className="flex flex-1 flex-col [&>main]:flex-1">{children}</div>
+                    <Analytics />
                     <Footer />
                 </Provider>
             </body>

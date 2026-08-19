@@ -1,6 +1,5 @@
 import { ReactNode } from "react";
 
-
 interface Props {
     titulo: string;
     texto: string;
@@ -9,17 +8,14 @@ interface Props {
 
 export default function Cartel({ titulo, texto, children }: Props) {
     return (
-        <article className={" w-full   text-black     "}>
-            <div className="w-full flex    flex-row gap-1 items-center">
-               {children}
-                <div className="w-3/4  flex  gap-2 flex-col items-start flex-1">
-                    <div className="gap-1 w-full flex flex-col items-start justify-start">
-                        <h2 className="w-1/4 font-bold  xl:w-full xl:text-md 2xl:text-xl ">{titulo}</h2>
-                        <div className="h-px  bg-gray-200 hidden xl:block w-1/4"></div>
-                    </div>
-
-                    <p className=" w-3/4   text-balance xl:w-full xl:text-md 2xl:text-xl  leading-relaxed ">{texto}</p>
-                </div>
+        <article className="flex flex-col items-center gap-5 text-center">
+            <div className="grid h-20 w-20 shrink-0 place-content-center rounded-full bg-amber-100 text-amber-700 shadow-soft transition-transform duration-300 hover:scale-105">
+                {children}
+            </div>
+            <div className="flex flex-col items-center gap-2">
+                <h2 className="font-bold text-lg xl:text-xl 2xl:text-2xl text-brown-800">{titulo}</h2>
+                <span className="h-px w-10 bg-amber-300"></span>
+                <p className="text-balance text-ink-soft leading-relaxed xl:text-md 2xl:text-lg">{texto}</p>
             </div>
         </article>
     );

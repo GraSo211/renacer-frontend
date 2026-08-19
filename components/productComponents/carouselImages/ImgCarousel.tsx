@@ -7,8 +7,6 @@ interface Props {
     className?: string;
 }
 
-// Import Swiper React components
-
 import { Swiper as SwiperObject } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { FreeMode, Navigation, Thumbs, Autoplay } from "swiper/modules";
@@ -25,10 +23,12 @@ export default function ImgCarousel({ images, title, className }: Props) {
     return (
         <div className={className}>
             <Swiper
-                style={{
-                    "--swiper-navigation-color": "#fff",
-                    "--swiper-pagination-color": "#fff",
-                } as React.CSSProperties }
+                style={
+                    {
+                        "--swiper-navigation-color": "#c97f24",
+                        "--swiper-pagination-color": "#c97f24",
+                    } as React.CSSProperties
+                }
                 spaceBetween={10}
                 navigation={true}
                 thumbs={{ swiper: thumbsSwiper }}
@@ -36,9 +36,15 @@ export default function ImgCarousel({ images, title, className }: Props) {
                 modules={[FreeMode, Navigation, Thumbs, Autoplay]}
                 className="mySwiper2"
             >
-                {images.map((image) => (
+                {images.map((image, index) => (
                     <SwiperSlide key={image}>
-                        <Image width={2000} height={2000} src={image} alt={title} className="rounded-lg object-fill " />
+                        <Image
+                            width={2000}
+                            height={2000}
+                            src={image}
+                            alt={`${title} — imagen ${index + 1} de ${images.length}`}
+                            className="rounded-lg object-cover"
+                        />
                     </SwiperSlide>
                 ))}
             </Swiper>
@@ -51,9 +57,15 @@ export default function ImgCarousel({ images, title, className }: Props) {
                 modules={[FreeMode, Navigation, Thumbs]}
                 className="mySwiper flex justify-center w-full"
             >
-                {images.map((image) => (
+                {images.map((image, index) => (
                     <SwiperSlide key={image}>
-                        <Image width={300} height={300} src={image} alt={title} className="rounded-lg object-fill" />
+                        <Image
+                            width={300}
+                            height={300}
+                            src={image}
+                            alt={`Miniatura ${index + 1} de ${title}`}
+                            className="rounded-lg object-cover"
+                        />
                     </SwiperSlide>
                 ))}
             </Swiper>

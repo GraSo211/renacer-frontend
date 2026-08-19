@@ -3,11 +3,11 @@ import { useCart } from "@/services/stores/cart";
 import React, { useEffect, useState } from "react";
 import { useAddressStore } from "../../services/stores/address";
 import { useShallow } from "zustand/shallow";
-import clsx from "clsx";
 import { provincias } from "@/data/provincias-data";
 import { placeOrder } from "@/actions/order/placeOrder";
 import { useRouter } from "next/navigation";
-
+import { Button } from "@/components/ui/Button";
+import { Spinner } from "@/components/ui/Spinner";
 
 export default function PlaceOrder() {
     const [loaded, setLoaded] = useState<boolean>(false);
@@ -24,6 +24,7 @@ export default function PlaceOrder() {
 
     const onPlaceOrder = async () => {
         setIsPlacingOrder(true);
+        setError("");
 
         const productsToOrder = cart.map((product) => ({
             productId: product.id,
@@ -36,7 +37,6 @@ export default function PlaceOrder() {
         if (!res.ok) {
             setIsPlacingOrder(false);
             setError(res.message);
-            
             return;
         }
 
@@ -47,11 +47,19 @@ export default function PlaceOrder() {
     useEffect(() => {
         setLoaded(true);
     }, []);
-    if (!loaded) return <p>Loading...</p>;
+
+    if (!loaded)
+        return (
+            <section className="grid place-content-center rounded-card bg-white p-10 shadow-lift h-fit" role="status">
+                <Spinner className="text-amber-500" />
+                <span className="sr-only">Cargando pedido</span>
+            </section>
+        );
+
     return (
-        <section className="bg-white rounded-xl shadow-xl p-7 h-fit">
-            <h2 className="text-2xl mb-2 font-bold ">Direccion de Entrega</h2>
-            <div>
+        <section className="rounded-card bg-white p-7 shadow-lift h-fit border border-cream-200">
+            <h2 className="text-2xl mb-2 font-bold text-brown-800">Dirección de Entrega</h2>
+            <div className="text-ink-soft space-y-0.5">
                 <p>{address.nombre + " " + address.apellido}</p>
                 <p>{address.direccion}</p>
                 <p>{address.codigoPostal}</p>
@@ -60,42 +68,35 @@ export default function PlaceOrder() {
                 <p>{address.pais}</p>
                 <p>{address.telefono}</p>
             </div>
-            <div className="w-full h-0.5 rounded bg-gray-200 my-5"></div>
+            <div className="w-full h-0.5 rounded bg-cream-200 my-5"></div>
 
-            <h2 className="text-2xl mb-2 font-bold">Resumen de Pedido</h2>
-            <div className="grid grid-cols-2  ">
-                <span>Nro. Productos</span>
-                <span className="text-right">{cantProds}</span>
+            <h2 className="text-2xl mb-2 font-bold text-brown-800">Resumen de Pedido</h2>
+            <dl className="grid grid-cols-2 gap-y-3 text-ink">
+                <dt className="text-ink-soft">Nro. Productos</dt>
+                <dd className="text-right font-medium">{cantProds}</dd>
+                <dt className="text-ink-soft">Subtotal</dt>
+                <dd className="text-right font-medium">$ {subTotal.toFixed(2)}</dd>
+                <dt className="text-ink-soft">Impuestos</dt>
+                <dd className="text-right font-medium">$ {taxes.toFixed(2)}</dd>
+                <dt className="mt-3 text-xl font-bold text-brown-800">Total</dt>
+                <dd className="mt-3 text-xl font-bold text-right text-terracotta-600">$ {total.toFixed(2)}</dd>
+            </dl>
 
-                <span>Subtotal</span>
-                <span className="text-right">$ {subTotal}</span>
-
-                <span>Impuestos</span>
-                <span className="text-right">$ {taxes}</span>
-
-                <span className="mt-5 text-2xl">Total:</span>
-                <span className=" mt-5 text-2xl text-right">$ {total}</span>
-            </div>
-            <span></span>
             <div className="mt-5 mb-2 w-full">
-                <p className="text-xs my-2">
+                <p className="text-xs my-2 text-ink-soft">
                     Al hacer click en &quot;Generar Pedido&quot;, aceptas nuestros <span className="underline">términos y condiciones</span> y{" "}
-                    <span className="underline">politica de privacidad.</span>{" "}
+                    <span className="underline">política de privacidad.</span>
                 </p>
 
-                <p className="text-red-500 ">{error}</p>
+                {error && (
+                    <p role="alert" className="text-terracotta-600 font-medium mb-2">
+                        {error}
+                    </p>
+                )}
 
-                <button
-                    onClick={onPlaceOrder}
-                    disabled={isPlacingOrder}
-                    className={clsx("flex rounded border justify-center  text-white  p-2 ", {
-                        "bg-gray-500 cursor-not-allowed": isPlacingOrder,
-                        "bg-blue-600 hover:bg-blue-700 cursor-pointer": !isPlacingOrder,
-                    })}
-                >
-                    Generar Pedido
-                </button>
-                
+                <Button type="button" onClick={onPlaceOrder} disabled={isPlacingOrder} loading={isPlacingOrder} size="lg" className="w-full">
+                    {isPlacingOrder ? "Generando pedido..." : "Generar Pedido"}
+                </Button>
             </div>
         </section>
     );

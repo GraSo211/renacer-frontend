@@ -1,12 +1,83 @@
 @import "tailwindcss";
 
+@theme {
+  /* ===== Paleta cálida Renacer ===== */
+  --color-cream-50: #fdfaf5;
+  --color-cream-100: #faf3e7;
+  --color-cream-200: #f3e6d0;
+  --color-cream-300: #ead3ae;
 
+  --color-amber-50: #fdf6ec;
+  --color-amber-100: #f9e8cd;
+  --color-amber-200: #f2d19c;
+  --color-amber-300: #eab765;
+  --color-amber-400: #e09c3f;
+  --color-amber-500: #c97f24;
+  --color-amber-600: #a8621b;
+  --color-amber-700: #864c19;
+  --color-amber-800: #6b3d1a;
+  --color-amber-900: #57331a;
 
+  --color-terracotta-100: #f7e2d8;
+  --color-terracotta-200: #eec4b0;
+  --color-terracotta-300: #e09d7f;
+  --color-terracotta-400: #d17a55;
+  --color-terracotta-500: #c05f38;
+  --color-terracotta-600: #a64a2b;
+  --color-terracotta-700: #8a3b24;
 
+  --color-brown-500: #8b5e3c;
+  --color-brown-600: #71492e;
+  --color-brown-700: #5c3a25;
+  --color-brown-800: #472c1d;
+  --color-brown-900: #382217;
 
-body {
-  background-color: white; 
+  --color-sage-100: #e8efe4;
+  --color-sage-200: #cddfc4;
+  --color-sage-300: #a9c69c;
+  --color-sage-400: #84a873;
+  --color-sage-500: #648c55;
+  --color-sage-600: #4c6f41;
+  --color-sage-700: #3d5836;
 
+  --color-ink: #2b2018;
+  --color-ink-soft: #5c4b3c;
+
+  /* ===== Radii ===== */
+  --radius-card: 1.25rem;
+  --radius-btn: 9999px;
+
+  /* ===== Shadows ===== */
+  --shadow-soft: 0 10px 30px -12px rgb(88 51 26 / 0.25);
+  --shadow-lift: 0 20px 45px -15px rgb(88 51 26 / 0.35);
+
+  /* ===== Tipografía ===== */
+  --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-cream-50);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Estado de foco visible consistente en toda la app */
+  :focus-visible {
+    outline: 3px solid var(--color-amber-400);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-amber-200);
+    color: var(--color-brown-900);
+  }
 }
 
 @layer utilities {
