@@ -15,6 +15,8 @@ Este proyecto es full-stack: **backend** (Spring Boot, `renacer-backend/`) y **f
 - `BACKEND_URL` — **apunta al backend**. En producción es la URL de Koyeb; en local apunta al backend local.
 - `NEXTAUTH_SECRET`
 - `NEXT_PUBLIC_MERCADOPAGO_PUBLIC_KEY`
+- `MAILCHIMP_API_KEY` — API key de Mailchimp (solo servidor, nunca `NEXT_PUBLIC_*`). Formato `clave-datacenter` (p. ej. `abc123-us13`).
+- `MAILCHIMP_LIST_ID` — ID de la audiencia de Mailchimp.
 
 ## Correr en local
 

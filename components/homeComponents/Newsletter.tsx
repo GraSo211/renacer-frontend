@@ -1,18 +1,23 @@
 "use client";
-import { useState } from "react";
+import { useState, useTransition } from "react";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { Field } from "@/components/ui/Field";
 import { IoMailOutline } from "react-icons/io5";
+import { subscribeToNewsletter } from "@/actions/newsletter/subscribeToNewsletter";
 
 export function Newsletter() {
     const [email, setEmail] = useState("");
-    const [submitted, setSubmitted] = useState(false);
+    const [result, setResult] = useState<{ ok: boolean; message: string } | null>(null);
+    const [isPending, startTransition] = useTransition();
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
         if (!email.trim()) return;
-        setSubmitted(true);
+        startTransition(async () => {
+            const res = await subscribeToNewsletter(email.trim());
+            setResult(res);
+        });
     };
 
     return (
@@ -26,9 +31,9 @@ export function Newsletter() {
                     Suscribite a nuestro newsletter y enterate primero de lanzamientos, aromas nuevos y ofertas exclusivas.
                 </p>
 
-                {submitted ? (
+                {result?.ok ? (
                     <div className="mx-auto mt-8 max-w-md rounded-card border border-amber-400/40 bg-white/5 p-6" role="status" aria-live="polite">
-                        <p className="text-lg font-semibold text-amber-300">¡Gracias por suscribirte!</p>
+                        <p className="text-lg font-semibold text-amber-300">{result.message}</p>
                         <p className="mt-1 text-sm text-cream-200/80">Pronto vas a recibir nuestras novedades en {email}.</p>
                     </div>
                 ) : (
@@ -47,10 +52,16 @@ export function Newsletter() {
                                 className="border-white/20 bg-white/10 text-cream-100 placeholder:text-cream-200/50"
                             />
                         </Field>
-                        <Button type="submit" className="shrink-0">
-                            Suscribirme
+                        <Button type="submit" className="shrink-0" loading={isPending} disabled={isPending}>
+                            {isPending ? "Suscribiendo..." : "Suscribirme"}
                         </Button>
                     </form>
+                )}
+
+                {result && !result.ok && (
+                    <p className="mx-auto mt-4 max-w-md text-sm text-terracotta-300" role="alert">
+                        {result.message}
+                    </p>
                 )}
             </div>
         </section>
