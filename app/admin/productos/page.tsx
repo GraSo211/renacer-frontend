@@ -1,25 +1,23 @@
 import { getPaginatedProducts } from "@/actions/products/getPaginatedProducts";
 import { auth } from "@/auth.config";
 import Pagination from "@/components/utilComponents/Pagination";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 
 import Image from "next/image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 
 export const metadata = {
-    title: "Pedidos",
+    title: "Productos",
 };
 
 interface ProductPageable {
     content: Product[];
-    pageable: undefined;
     last: boolean;
     totalPages: number;
     totalElements: number;
-    size: number;
     number: number;
-    sort: undefined;
-    numberOfElements: number;
     first: boolean;
     empty: boolean;
 }
@@ -36,6 +34,10 @@ interface Product {
     category: string;
     images: string[];
     price: number;
+    salePrice?: number | null;
+    stock?: number | null;
+    featured?: boolean;
+    badge?: "NUEVO" | "OFERTA" | null;
     slug: string;
     created_at: string;
     updated_at: string;
@@ -55,57 +57,75 @@ export default async function page({ searchParams }: Props) {
     }
     const products: ProductPageable = res.products!;
     return (
-        <main className="flex  flex-col p-4 gap-5">
-            <div className=" flex justify-between items-center ">
-                <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Productos</h1>
-                <span>
-                    <Link href={"/admin/producto/new"} className=" bg-blue-500 hover:bg-blue-600 p-3 rounded-sm text-white font-semibold">Nuevo Producto</Link>
-                </span>
+        <main className="flex flex-col p-4 gap-5">
+            <div className="flex justify-between items-center">
+                <h1 className="font-bold text-2xl 2xl:text-4xl text-brown-800">Productos</h1>
+                <Link href={"/admin/producto/new"}>
+                    <Button>Nuevo Producto</Button>
+                </Link>
             </div>
 
-            <div className=" flex flex-col h-full items-center gap-3">
-                <table className="min-w-full  ">
-                    <thead className="bg-gray-200 border-b">
+            <div className="flex flex-col h-full items-center gap-3 overflow-x-auto rounded-card bg-white p-4 shadow-soft border border-cream-200">
+                <table className="min-w-full">
+                    <thead className="bg-cream-100 border-b border-cream-200">
                         <tr>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Imagen
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Nombre
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Categoria
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Descripcion
-                            </th>
-
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Precio
-                            </th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Imagen</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Nombre</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Categoría</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Precio</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Stock</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Etiqueta</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Destacado</th>
                         </tr>
                     </thead>
                     <tbody>
                         {products.content.map((product) => (
-                            <tr key={product.id} className="bg-white border-b transition duration-300 ease-in-out hover:bg-gray-100">
-                                <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            <tr key={product.id} className="bg-white border-b border-cream-100 transition duration-300 ease-in-out hover:bg-cream-50">
+                                <td className="px-6 py-4 whitespace-nowrap">
                                     <Link href={`/admin/producto/${product.slug}`}>
-                                        <Image width={1000} height={1000} src={product.images[0]} alt={product.name} className="object-cover h-20 w-20"></Image>
+                                        <Image width={1000} height={1000} src={product.images[0]} alt={product.name} className="object-cover h-20 w-20 rounded-lg" />
                                     </Link>
                                 </td>
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-gray-900 ">
-                                    <Link className="hover:underline" href={`/admin/producto/${product.slug}`}>
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-bold text-ink">
+                                    <Link className="hover:underline hover:text-amber-600" href={`/admin/producto/${product.slug}`}>
                                         {product.name}
                                     </Link>
                                 </td>
-                                <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{product.category}</td>
-                                <td className="text-sm text-gray-900 font-light px-6 py-4 ">{product.description}</td>
-                                <td className="text-sm text-gray-900 px-6 py-4 whitespace-nowrap font-bold">$ {product.price}</td>
+                                <td className="text-sm text-ink-soft px-6 py-4 whitespace-nowrap">{product.category === "MOLDE" ? "Molde" : "Envase"}</td>
+                                <td className="text-sm text-ink px-6 py-4 whitespace-nowrap font-bold">
+                                    {product.salePrice && product.salePrice < product.price ? (
+                                        <span className="flex flex-col">
+                                            <span className="text-terracotta-600">$ {product.salePrice}</span>
+                                            <span className="text-xs text-ink-soft/60 line-through">$ {product.price}</span>
+                                        </span>
+                                    ) : (
+                                        `$ ${product.price}`
+                                    )}
+                                </td>
+                                <td className="px-6 py-4 whitespace-nowrap">
+                                    {product.stock === 0 ? (
+                                        <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>
+                                    ) : (
+                                        <span className="text-sm font-medium text-ink">{product.stock ?? 0}</span>
+                                    )}
+                                </td>
+                                <td className="px-6 py-4 whitespace-nowrap">
+                                    {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
+                                    {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
+                                    {!product.badge && <span className="text-sm text-ink-soft/50">—</span>}
+                                </td>
+                                <td className="px-6 py-4 whitespace-nowrap">
+                                    {product.featured ? (
+                                        <Badge tone="sage">Sí</Badge>
+                                    ) : (
+                                        <span className="text-sm text-ink-soft/50">—</span>
+                                    )}
+                                </td>
                             </tr>
                         ))}
                     </tbody>
                 </table>
-                <Pagination totalPages={products.totalPages} firstPage={products.first} lastPage={products.last}></Pagination>
+                <Pagination totalPages={products.totalPages} firstPage={products.first} lastPage={products.last} />
             </div>
         </main>
     );

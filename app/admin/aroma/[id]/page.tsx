@@ -32,8 +32,8 @@ export default async function page({ params }: Props) {
     return (
         <main>
             <div className="py-2 px-5">
-                <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>{title}</h1>
-                <FragranceForm fragrance={fragrance} ></FragranceForm>
+                <h1 className="font-bold text-2xl 2xl:text-4xl text-brown-800">{title}</h1>
+                <FragranceForm fragrance={fragrance} />
             </div>
         </main>
     );

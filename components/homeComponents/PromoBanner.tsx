@@ -1,0 +1,30 @@
+import Link from "next/link";
+import { Button } from "@/components/ui/Button";
+
+export function PromoBanner() {
+    return (
+        <section className="w-full px-4 py-16">
+            <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-8 overflow-hidden rounded-[2rem] bg-gradient-to-br from-terracotta-500 to-terracotta-700 px-8 py-12 text-center shadow-lift md:flex-row md:text-left">
+                <div className="max-w-xl">
+                    <span className="text-xs font-semibold uppercase tracking-[0.3em] text-white/80">Ofertas especiales</span>
+                    <h2 className="mt-2 text-3xl 2xl:text-4xl font-bold text-white">Aromas que enamoran, precios que sorprenden</h2>
+                    <p className="mt-3 text-white/90">
+                        Descubrí nuestras velas en oferta y llevá calidez a tu hogar con descuentos imperdibles.
+                    </p>
+                    <div className="mt-6">
+                        <Link href="/productos?sort=price_asc">
+                            <Button variant="outline" className="border-white bg-white/10 text-white hover:bg-white/20">
+                                Ver ofertas
+                            </Button>
+                        </Link>
+                    </div>
+                </div>
+
+                <div className="grid shrink-0 place-content-center rounded-full bg-white/15 p-8 text-center backdrop-blur-sm">
+                    <span className="text-6xl font-black text-white">-15%</span>
+                    <span className="mt-1 text-sm font-semibold text-white/90">en seleccionados</span>
+                </div>
+            </div>
+        </section>
+    );
+}

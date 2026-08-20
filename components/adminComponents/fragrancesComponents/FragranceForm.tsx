@@ -4,12 +4,14 @@ import DragAndDrop from "@/components/utilComponents/DragAndDrop";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import Image from "next/image";
-import clsx from "clsx";
 import { FileWithPath } from "react-dropzone";
 import { useRouter } from "next/navigation";
 
 import { updateFragrance } from "@/actions/fragrances/updateFragrance";
 import { createFragrance } from "@/actions/fragrances/createFragrance";
+import { Field } from "@/components/ui/Field";
+import { Input } from "@/components/ui/Input";
+import { Button } from "@/components/ui/Button";
 
 interface Props {
     fragrance?: Aroma;
@@ -74,55 +76,46 @@ export const FragranceForm = ({ fragrance }: Props) => {
         }
     };
 
-
-
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="grid px-5 mb-16 grid-cols-1 sm:px-0 sm:grid-cols-2 gap-3">
+        <form onSubmit={handleSubmit(onSubmit)} className="grid px-5 mb-16 grid-cols-1 sm:px-0 sm:grid-cols-2 gap-6">
             {/* Textos */}
-            <div className="w-full">
-                <div className="flex flex-col mb-2">
-                    <span>Título</span>
-                    <input type="text" className="p-2 border rounded-md bg-gray-200" {...register("name", { required: true })} />
-                </div>
+            <div className="w-full flex flex-col gap-4">
+                <Field label="Nombre" htmlFor="name" required>
+                    <Input id="name" {...register("name", { required: true })} />
+                </Field>
 
-                <div className="flex flex-col mb-2">
-                    <span>Descripción</span>
-                    <textarea rows={5} className="p-2 border rounded-md bg-gray-200" {...register("description", { required: true })}></textarea>
-                </div>
+                <Field label="Descripción" htmlFor="description" required>
+                    <textarea
+                        id="description"
+                        rows={5}
+                        className="w-full rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
+                        {...register("description", { required: true })}
+                    ></textarea>
+                </Field>
 
-                <button
-                    disabled={!isValid || ((files === null || files?.length < 1) && !fragrance?.image)}
+                <Button
                     type="submit"
-                    className={clsx(" rounded-sm p-3 text-white font-semibold    w-full", {
-                        "bg-gray-500": !isValid || ((files === null || files?.length < 1) && !fragrance?.image),
-                        "bg-blue-500 hover:bg-blue-600 cursor-pointer": isValid && ((files !== null && files.length === 1) || fragrance?.image),
-                    })}
+                    disabled={!isValid || ((files === null || files?.length < 1) && !fragrance?.image)}
+                    className="w-full"
                 >
                     Guardar
-                </button>
-                <span className="font-semibold ">{message}</span>
+                </Button>
+                <span className="font-semibold text-ink">{message}</span>
             </div>
 
-            {/* Selector de tallas y fotos */}
-            <div className="w-full">
-                {/* As checkboxes */}
-                <div className="flex flex-col">
-                    <div className="flex  flex-col mb-2">
-                        <span>Imagen</span>
-                        <span className="text-sm font-medium ">*1 sola imagen</span>
-                        <span className="text-sm font-medium ">Subir una imagen reemplazara a la actual.</span>
-                        <DragAndDrop options={{ accept: { "image/png": [], "image/jpeg": [] }, maxFiles: 1, maxSize: 5242880 }} setFiles={setFiles}></DragAndDrop>
-                        {fragrance && (
-                            <div className="flex flex-wrap gap-3 mt-2">
-                            
-
-                                <div className="flex flex-col ">
-                                    <Image src={fragrance.image} height={1000} width={1000} alt={fragrance.name} className="w-48 rounded-sm "></Image>
-                                </div>
-                            </div>
-                        )}
+            {/* Imagen */}
+            <div className="w-full flex flex-col gap-2">
+                <span className="text-sm font-semibold text-ink">Imagen</span>
+                <span className="text-sm font-medium text-ink-soft/70">*1 sola imagen</span>
+                <span className="text-sm font-medium text-ink-soft/70">Subir una imagen reemplazará a la actual.</span>
+                <DragAndDrop options={{ accept: { "image/png": [], "image/jpeg": [] }, maxFiles: 1, maxSize: 5242880 }} setFiles={setFiles} />
+                {fragrance && (
+                    <div className="flex flex-wrap gap-3 mt-2">
+                        <div className="flex flex-col">
+                            <Image src={fragrance.image} height={1000} width={1000} alt={fragrance.name} className="w-48 rounded-lg object-cover" />
+                        </div>
                     </div>
-                </div>
+                )}
             </div>
         </form>
     );

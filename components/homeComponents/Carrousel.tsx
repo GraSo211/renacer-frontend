@@ -1,6 +1,7 @@
 "use client";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 const slides = [
     { src: "/images/banner.jpg", alt: "Velas artesanales de Renacer en un ambiente cálido" },
@@ -61,6 +62,34 @@ export default function Carrousel() {
                     />
                 </div>
             ))}
+
+            {/* Overlay degradado */}
+            <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-t from-brown-900/70 via-brown-900/20 to-black/30"></div>
+
+            {/* Contenido del hero */}
+            <div className="absolute inset-0 z-[2] flex flex-col items-center justify-center px-6 text-center text-white">
+                <span className="mb-4 text-xs font-semibold uppercase tracking-[0.35em] text-amber-200">Velas y aromas artesanales</span>
+                <h1 className="max-w-3xl text-4xl font-bold leading-tight drop-shadow-[2px_2px_0_rgba(0,0,0,0.5)] sm:text-5xl 2xl:text-6xl">
+                    Ilumina tus momentos con calidez
+                </h1>
+                <p className="mt-4 max-w-xl text-base text-white/90 drop-shadow-[1px_1px_0_rgba(0,0,0,0.5)] sm:text-lg">
+                    Velas hechas a mano con aromas que inspiran y reconfortan cada rincón de tu hogar.
+                </p>
+                <div className="mt-8 flex flex-wrap justify-center gap-3">
+                    <Link
+                        href="/productos"
+                        className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-amber-500 px-8 py-3 font-semibold text-white shadow-soft transition-colors hover:bg-amber-600 focus-visible:outline-3 focus-visible:outline-amber-300"
+                    >
+                        Explorar productos
+                    </Link>
+                    <Link
+                        href="/aromas"
+                        className="inline-flex min-h-[48px] items-center justify-center rounded-full border-2 border-white/70 bg-white/10 px-8 py-3 font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/20 focus-visible:outline-3 focus-visible:outline-amber-300"
+                    >
+                        Descubrir aromas
+                    </Link>
+                </div>
+            </div>
 
             {/* Indicadores accesibles */}
             <div

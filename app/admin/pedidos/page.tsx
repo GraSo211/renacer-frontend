@@ -95,51 +95,41 @@ export default async function page({ searchParams }: Props) {
     }
     const orders: OrderPageable = res.orders!;
     return (
-        <main className="flex  flex-col p-4 gap-5">
-            <h1 className={`font-bold text-2xl 2xl:text-4xl   `}>Pedidos</h1>
+        <main className="flex flex-col gap-5">
+            <h1 className="font-bold text-2xl 2xl:text-4xl text-brown-800">Pedidos</h1>
 
-            <div className=" flex flex-col h-full items-center gap-3">
-                <table className="min-w-full  ">
-                    <thead className="bg-gray-200 border-b">
+            <div className="flex flex-col h-full items-center gap-3 overflow-x-auto rounded-card bg-white p-4 shadow-soft border border-cream-200">
+                <table className="min-w-full">
+                    <thead className="bg-cream-100 border-b border-cream-200">
                         <tr>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                #ID
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Nombre completo
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Estado
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Aprobar
-                            </th>
-                            <th scope="col" className="text-sm font-medium text-gray-900 px-6 py-4 text-left">
-                                Opciones
-                            </th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">#ID</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Nombre completo</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Estado</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Aprobar</th>
+                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         {orders.content.map((order) => (
-                            <tr key={order.id} className="bg-white border-b transition duration-300 ease-in-out hover:bg-gray-100">
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{order.id.split("-", 1)}</td>
-                                <td className="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">{order.orderAddress.nombre}</td>
-                                <td className="flex items-center text-sm  text-gray-900 font-light px-6 py-4 whitespace-nowrap">
-                                    <IoCardOutline className={clsx({ "text-green-800": order.paid, "text-red-800": !order.paid })} />
+                            <tr key={order.id} className="bg-white border-b border-cream-100 transition duration-300 ease-in-out hover:bg-cream-50">
+                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-ink">{order.id.split("-", 1)}</td>
+                                <td className="text-sm text-ink-soft px-6 py-4 whitespace-nowrap">{order.orderAddress.nombre}</td>
+                                <td className="px-6 py-4 whitespace-nowrap">
                                     <span
-                                        className={clsx("mx-2", {
-                                            "text-green-800": order.paid,
-                                            "text-red-800": !order.paid,
-                                        })}
+                                        className={clsx(
+                                            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
+                                            order.paid ? "bg-sage-100 text-sage-700" : "bg-terracotta-100 text-terracotta-700"
+                                        )}
                                     >
+                                        <IoCardOutline aria-hidden="true" />
                                         {order.paid ? "Pagada" : "No Pagada"}
                                     </span>
                                 </td>
                                 <td>
-                                    <HabilitarPedido idPedido={order.id} estado={order.controlled}></HabilitarPedido>
+                                    <HabilitarPedido idPedido={order.id} estado={order.controlled} />
                                 </td>
-                                <td className="text-sm text-gray-900 font-light px-6 ">
-                                    <Link href={`/pedidos/${order.id}`} className="hover:underline">
+                                <td className="text-sm text-ink-soft px-6">
+                                    <Link href={`/pedidos/${order.id}`} className="font-semibold text-amber-700 hover:text-amber-800 hover:underline">
                                         Ver orden
                                     </Link>
                                 </td>
@@ -148,7 +138,7 @@ export default async function page({ searchParams }: Props) {
                     </tbody>
                 </table>
 
-                <Pagination totalPages={orders.totalPages} firstPage={orders.first} lastPage={orders.last}></Pagination>
+                <Pagination totalPages={orders.totalPages} firstPage={orders.first} lastPage={orders.last} />
             </div>
         </main>
     );

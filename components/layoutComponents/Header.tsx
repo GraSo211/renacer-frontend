@@ -5,8 +5,9 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSideMenu } from "../../services/stores/sideMenu";
-import { IoCartOutline } from "react-icons/io5";
+import { IoCartOutline, IoHeartOutline } from "react-icons/io5";
 import { useCart } from "../../services/stores/cart";
+import { useWishlist } from "../../services/stores/wishlist";
 import { clsx } from "clsx";
 
 const roboto = Dancing_Script({
@@ -25,6 +26,7 @@ export default function Header() {
     const openSideMenu = useSideMenu((state) => state.openSideMenu);
 
     const totalItems = useCart((state) => state.getTotalProducts());
+    const wishlistCount = useWishlist((state) => state.count());
     const [loaded, setLoaded] = useState(false);
 
     useEffect(() => {
@@ -78,6 +80,22 @@ export default function Header() {
                 </div>
 
                 <div className="w-1/3 flex justify-end gap-3 pr-6 items-center">
+                    <Link
+                        href={"/favoritos"}
+                        aria-label={loaded && wishlistCount > 0 ? `Favoritos, ${wishlistCount} productos` : "Mis favoritos"}
+                        className="relative grid h-12 w-12 place-content-center rounded-full text-white hover:bg-white/10 transition-colors"
+                    >
+                        <IoHeartOutline size={30} aria-hidden="true" />
+                        {loaded && wishlistCount > 0 && (
+                            <span
+                                aria-hidden="true"
+                                className="absolute -top-0.5 -right-0.5 grid h-6 min-w-6 place-content-center rounded-full bg-terracotta-500 px-1 text-xs font-bold text-white"
+                            >
+                                {wishlistCount}
+                            </span>
+                        )}
+                    </Link>
+
                     <Link
                         href={"/cart"}
                         aria-label={loaded && totalItems > 0 ? `Carrito, ${totalItems} productos` : "Carrito de compras"}

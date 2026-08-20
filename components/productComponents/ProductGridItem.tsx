@@ -2,29 +2,25 @@
 
 import Image from "next/image";
 import Link from "next/link";
-
-interface Producto {
-    id: string;
-    name: string;
-    category: string;
-    description: string;
-    images: string[];
-    price: number;
-    slug: string;
-}
-
 import { useState } from "react";
+import { Badge } from "@/components/ui/Badge";
+import type { Product } from "@/types/product";
+import { WishlistButton } from "./WishlistButton";
 
 interface Props {
-    product: Producto;
+    product: Product;
 }
 
 export const ProductGridItem = ({ product }: Props) => {
     const [displayImage, setDisplayImage] = useState(product.images[0]);
     const hasSecondImage = !!product.images[1];
+    const isOutOfStock = product.stock === 0;
+    const hasSale = !!product.salePrice && product.salePrice < product.price;
+
+    const displayPrice = hasSale ? product.salePrice! : product.price;
 
     return (
-        <article className="group overflow-hidden rounded-card bg-white shadow-soft transition-shadow hover:shadow-lift">
+        <article className="group relative flex flex-col overflow-hidden rounded-card bg-white shadow-soft transition-shadow hover:shadow-lift">
             <Link
                 href={`/producto/${product.slug}`}
                 className="block relative aspect-square overflow-hidden"
@@ -39,19 +35,57 @@ export const ProductGridItem = ({ product }: Props) => {
                     onMouseEnter={() => hasSecondImage && setDisplayImage(product.images[1])}
                     onMouseLeave={() => setDisplayImage(product.images[0])}
                 />
-                <span className="absolute top-3 left-3 rounded-full bg-amber-500 px-3 py-1 text-xs font-semibold text-white shadow-soft">
-                    {product.category === "MOLDE" ? "Molde" : "Envase"}
-                </span>
+
+                {/* Badges */}
+                <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
+                    {isOutOfStock ? (
+                        <Badge tone="neutral" className="bg-brown-800 text-white">
+                            AGOTADO
+                        </Badge>
+                    ) : (
+                        <>
+                            {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
+                            {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
+                            {product.category === "MOLDE" ? (
+                                <Badge tone="neutral">Molde</Badge>
+                            ) : (
+                                <Badge tone="neutral">Envase</Badge>
+                            )}
+                        </>
+                    )}
+                </div>
+
+                {/* Overlay cuando está agotado */}
+                {isOutOfStock && (
+                    <div className="absolute inset-0 grid place-content-center bg-white/60 backdrop-blur-[1px]">
+                        <span className="rounded-full bg-brown-800 px-4 py-1.5 text-sm font-semibold text-white">Sin stock</span>
+                    </div>
+                )}
             </Link>
 
-            <div className="p-4 flex flex-col gap-1">
+            {/* Botón de favoritos */}
+            <div className="absolute top-3 right-3">
+                <WishlistButton productId={product.id} productName={product.name} />
+            </div>
+
+            <div className="flex flex-1 flex-col gap-1 p-4">
                 <Link
                     href={`/producto/${product.slug}`}
                     className="font-semibold text-ink transition-colors hover:text-amber-600"
                 >
                     {product.name}
                 </Link>
-                <span className="text-lg font-bold text-terracotta-600">${product.price.toFixed(2)}</span>
+
+                <div className="mt-auto flex items-baseline gap-2 pt-1">
+                    {hasSale ? (
+                        <>
+                            <span className="text-lg font-bold text-terracotta-600">${displayPrice.toFixed(2)}</span>
+                            <span className="text-sm text-ink-soft/60 line-through">${product.price.toFixed(2)}</span>
+                        </>
+                    ) : (
+                        <span className="text-lg font-bold text-terracotta-600">${product.price.toFixed(2)}</span>
+                    )}
+                </div>
             </div>
         </article>
     );

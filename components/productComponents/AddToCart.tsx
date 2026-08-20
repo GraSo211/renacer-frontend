@@ -5,6 +5,8 @@ import { useCart } from "@/services/stores/cart";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Label } from "@/components/ui/Label";
 import { Button } from "@/components/ui/Button";
+import { Select } from "@/components/ui/Select";
+import type { Fragrance, Product } from "@/types/product";
 
 type ProductCart = {
     id: string;
@@ -17,26 +19,9 @@ type ProductCart = {
     fragrance: string;
 };
 
-interface Product {
-    id: string;
-    name: string;
-    category: string;
-    description: string;
-    price: number;
-    images: string[];
-    slug: string;
-}
-
-interface Aroma {
-    id: number;
-    name: string;
-    description: string;
-    image: string;
-}
-
 interface Props {
     product: Product;
-    aromas: Aroma[];
+    aromas: Fragrance[];
 }
 
 const colores = [
@@ -59,6 +44,10 @@ export default function AddToCart({ product, aromas }: Props) {
 
     const addToCart = useCart((cart) => cart.addToCart);
 
+    // Prefer the product's own fragrances; fall back to the passed aromas when the product has none.
+    const productAromas: Fragrance[] =
+        product.fragrances && product.fragrances.length > 0 ? product.fragrances : aromas;
+
     const addProductToCart = (producto: Product) => {
         const productCart: ProductCart = { ...producto, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
         addToCart(productCart);
@@ -74,18 +63,17 @@ export default function AddToCart({ product, aromas }: Props) {
                     Color
                 </Label>
                 <div className="flex items-center gap-3">
-                    <select
+                    <Select
                         id="color-select"
                         value={colorSeleccionado}
                         onChange={(e) => setColorSeleccionado(e.currentTarget.value)}
-                        className="w-full cursor-pointer rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
                     >
                         {colores.map((c) => (
                             <option key={c.value} value={c.value}>
                                 {c.label}
                             </option>
                         ))}
-                    </select>
+                    </Select>
                     <span
                         aria-hidden="true"
                         className="h-9 w-9 shrink-0 rounded-full border-2 border-cream-300 shadow-inner"
@@ -99,19 +87,18 @@ export default function AddToCart({ product, aromas }: Props) {
                 <Label htmlFor="aroma-select" required>
                     Aroma
                 </Label>
-                <select
+                <Select
                     id="aroma-select"
                     value={aromaSeleccionado}
                     onChange={(e) => setAromaSeleccionado(e.currentTarget.value)}
-                    className="w-full cursor-pointer rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
                 >
                     <option value={"Ninguno"}>Sin Aroma</option>
-                    {aromas?.map((aroma: Aroma) => (
+                    {productAromas?.map((aroma: Fragrance) => (
                         <option key={aroma.id} value={aroma.name}>
                             {aroma.name}
                         </option>
                     ))}
-                </select>
+                </Select>
             </div>
 
             {/* Selector Cantidad */}

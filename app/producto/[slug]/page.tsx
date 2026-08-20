@@ -1,49 +1,12 @@
 export const revalidate = 10;
-export const dynamic = "force-static";
-interface Product {
-    id: string;
-    name: string;
-    category: string;
-    description: string;
-    price: number;
-    images: string[];
-    slug: string;
-}
+
+import type { Product } from "@/types/product";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Badge } from "@/components/ui/Badge";
+import { WishlistButton } from "@/components/productComponents/WishlistButton";
 
 interface Props {
     params: Promise<{ slug: string }>;
-}
-
-interface Res {
-    ok: boolean;
-    fragrances?: Aroma[];
-}
-
-interface Aroma {
-    id: number;
-    name: string;
-    description: string;
-    image: string;
-}
-
-export async function generateMetadata({ params }: Props,): Promise<Metadata> {
-    // read route params
-    const { slug }: { slug: string } = await params;
-
-    // fetch data
-    const response = await fetch(`${process.env.BACKEND_URL}/api/products/slug/${slug}`);
-    const product = await response.json();
-
-
-    return {
-        title: product.name ,
-        description: product.description,
-        openGraph: {
-            title: product.name,
-            description: product.description,
-            images: [product.images[0]],
-        },
-    };
 }
 
 import ImgCarousel from "@/components/productComponents/carouselImages/ImgCarousel";
@@ -53,32 +16,59 @@ import AddToCart from "@/components/productComponents/AddToCart";
 import notFound from "@/app/not-found";
 import { Metadata } from "next";
 import { getFragrances } from "@/actions/fragrances/getFragrances";
+import { getProductBySlug } from "@/actions/products/getProductBySlug";
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+    // read route params
+    const { slug }: { slug: string } = await params;
+
+    // fetch data through the server action
+    const res = await getProductBySlug(slug);
+
+    if (!res.ok || !res.product) {
+        return {
+            title: "Producto no encontrado",
+        };
+    }
+
+    const product: Product = res.product;
+
+    return {
+        title: product.name,
+        description: product.description,
+        openGraph: {
+            title: product.name,
+            description: product.description,
+            images: [product.images[0]],
+        },
+    };
+}
 
 export default async function Page({ params }: Props) {
     const { slug }: { slug: string } = await params;
-    let product: Product | null = null;
-    try {
-        const response = await fetch(`${process.env.BACKEND_URL}/api/products/slug/${slug}`);
 
-        if (!response.ok) {
-            return notFound();
-        }
+    const res = await getProductBySlug(slug);
 
-        product = await response.json();
-
-        if (!product) {
-            return notFound();
-        }
-    } catch (e) {
-        console.log(e);
+    if (!res.ok || !res.product) {
         return notFound();
     }
 
-    const aromas: Res = await getFragrances();
+    const product: Product = res.product;
 
+    const aromas = await getFragrances();
 
     return (
-        <main className="md:mt-5 mb-20  grid grid-cols-1  md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 ">
+        <main className="md:mt-5 mb-20 grid grid-cols-1 md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 px-4">
+            <div className="col-span-full">
+                <Breadcrumbs
+                    items={[
+                        { label: "Inicio", href: "/" },
+                        { label: "Productos", href: "/productos" },
+                        { label: product.name },
+                    ]}
+                />
+            </div>
+
             {/* Imagenes */}
             <div className=" col-span-1 md:col-span-2  ">
                 <ImgMobileCarousel images={product.images} title={product?.name} className="md:hidden block" />
@@ -90,17 +80,40 @@ export default async function Page({ params }: Props) {
 
             <div className=" col-span-1 px-5">
                 {/* Titulo */}
-                <h1 className="font-bold antialiased text-2xl text-brown-800">{product.name}</h1>
+                <div className="flex items-start justify-between gap-3">
+                    <h1 className="font-bold antialiased text-2xl text-brown-800">{product.name}</h1>
+                    <WishlistButton productId={product.id} productName={product.name} />
+                </div>
 
-                {/* Categoria  */}
-                <h2 className="font-semibold text-base text-amber-600 uppercase tracking-wide">{product.category === "MOLDE" ? "Molde" : "Envase"}</h2>
+                {/* Badges + Categoria */}
+                <div className="mt-2 flex flex-wrap items-center gap-2">
+                    {product.stock === 0 && <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>}
+                    {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
+                    {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
+                    <span className="font-semibold text-base text-amber-600 uppercase tracking-wide">{product.category === "MOLDE" ? "Molde" : "Envase"}</span>
+                </div>
 
                 {/* Precio */}
-                <p className="text-terracotta-600 text-2xl font-bold mt-2">$ {product.price}</p>
+                <div className="mt-3 flex items-baseline gap-2">
+                    {product.salePrice && product.salePrice < product.price ? (
+                        <>
+                            <p className="text-terracotta-600 text-2xl font-bold">$ {product.salePrice}</p>
+                            <p className="text-lg text-ink-soft/60 line-through">$ {product.price}</p>
+                        </>
+                    ) : (
+                        <p className="text-terracotta-600 text-2xl font-bold">$ {product.price}</p>
+                    )}
+                </div>
 
                 <div className="my-4 h-px bg-cream-300"></div>
 
-                <AddToCart product={product} aromas={aromas.fragrances!} />
+                {product.stock === 0 ? (
+                    <div className="rounded-card border border-cream-300 bg-cream-100 p-4 text-center font-semibold text-ink-soft">
+                        Producto sin stock por el momento
+                    </div>
+                ) : (
+                    <AddToCart product={product} aromas={aromas.fragrances!} />
+                )}
 
                 {/* Descripcion */}
                 <h3 className="font-bold mt-6 text-lg text-brown-800">Descripción</h3>
