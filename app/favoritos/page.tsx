@@ -1,4 +1,5 @@
 "use client";
+import { PageHeading } from "@/components/ui/PageHeading";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useWishlist } from "@/services/stores/wishlist";
@@ -42,10 +43,7 @@ export default function FavoritosPage() {
         <main className="mx-auto w-full max-w-7xl px-4 py-8">
             <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Favoritos" }]} />
 
-            <div className="mb-8">
-                <h1 className="text-2xl 2xl:text-4xl font-bold text-brown-800">Mis Favoritos</h1>
-                <span className="mt-2 block h-[3px] w-14 rounded-full bg-amber-400"></span>
-            </div>
+            <PageHeading eyebrow="Tu selección" title="Mis favoritos" />
 
             {loading ? (
                 <ProductGridSkeleton count={6} />

@@ -117,7 +117,7 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     {/* Items */}
                     <ul className="flex flex-col gap-4">
                         {order.orderItems.map((orderItem) => (
-                            <li key={orderItem.id} className="flex gap-4 rounded-card border border-cream-200 bg-white p-3 shadow-soft">
+                            <li key={orderItem.id} className="flex gap-4 rounded-card border border-cream-200 bg-night-card p-3 shadow-soft">
                                 <Image
                                     src={orderItem.product.images[0]}
                                     width={100}
@@ -147,14 +147,14 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     <div className="flex flex-col gap-4">
                         <button
                             onClick={pagarMercadoPago}
-                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-amber-500 hover:bg-amber-600 text-white font-semibold border-amber-600 hover:border-amber-700 shadow-soft transition duration-200"
+                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[color:var(--button-on-amber)] font-semibold border-amber-400 hover:border-amber-300 shadow-soft transition duration-200"
                         >
                             <MercadoPagoLogo /> <p className="w-[40%] text-left">Mercado Pago</p>
                         </button>
 
                         <button
                             onClick={pagarTransferencia}
-                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-semibold border-sage-700 hover:border-sage-800 shadow-soft transition duration-200"
+                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-sage-300 hover:bg-sage-400 text-white font-semibold border-sage-300 hover:border-sage-400 shadow-soft transition duration-200"
                         >
                             <RiBankFill size={26} aria-hidden="true" /> <p className="w-[45%]">Transferencia Bancaria</p>
                         </button>
@@ -163,8 +163,8 @@ export default function DataPedido({ order, orderToSend }: Props) {
             )}
 
             {/* Checkout and Address */}
-            <section className="bg-white rounded-card shadow-lift px-7 h-fit mb-5 border border-cream-200 py-7">
-                <h2 className="text-2xl mb-2 font-bold text-brown-800">Dirección de Entrega</h2>
+            <section className="bg-night-card rounded-card shadow-lift px-7 h-fit mb-5 border border-cream-200 py-7">
+                <h2 className="text-2xl mb-2 font-bold text-ink">Dirección de Entrega</h2>
                 <div className="text-ink-soft space-y-0.5">
                     <p>{order.orderAddress.nombre + order.orderAddress.apellido}</p>
                     <p>{order.orderAddress.direccion}</p>
@@ -176,7 +176,7 @@ export default function DataPedido({ order, orderToSend }: Props) {
                 </div>
                 <div className="w-full h-0.5 rounded bg-cream-200 my-5"></div>
 
-                <h2 className="text-2xl mb-2 font-bold text-brown-800">Resumen de Pedido</h2>
+                <h2 className="text-2xl mb-2 font-bold text-ink">Resumen de Pedido</h2>
                 <dl className="grid grid-cols-2 mb-3 text-ink">
                     <dt className="text-ink-soft">Nro. Productos</dt>
                     <dd className="text-right font-medium">{order.itemsInOrder}</dd>
@@ -187,17 +187,17 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     <dt className="text-ink-soft">Impuestos</dt>
                     <dd className="text-right font-medium">$ {order.tax}</dd>
 
-                    <dt className="mt-5 text-xl font-bold text-brown-800">Total</dt>
+                    <dt className="mt-5 text-xl font-bold text-ink">Total</dt>
                     <dd className="mt-5 text-xl font-bold text-right text-terracotta-600">$ {order.total}</dd>
                 </dl>
                 <div className="w-full h-0.5 rounded bg-cream-200 my-3"></div>
                 {!order.controlled ? (
-                    <div className="font-semibold mb-2 py-3 text-terracotta-700 bg-amber-100 border-l-4 border-amber-500 px-4 rounded-r-lg">
+                    <div className="font-semibold mb-2 py-3 text-amber-200 bg-amber-400/10 border-l-4 border-amber-400 px-4 rounded-r-lg">
                         Su Pedido se encuentra pendiente de habilitación, una vez se realice la misma se le permitirá pagar.
                     </div>
                 ) : !order.paid ? (
                     (medioDePago == "" && (
-                        <button onClick={habilitarSeccionPagar} className="border mb-3 p-3 bg-amber-500 hover:bg-amber-600 text-white font-bold border-amber-600 hover:border-amber-700 w-full rounded-full shadow-soft transition-colors">
+                        <button onClick={habilitarSeccionPagar} className="border mb-3 p-3 bg-amber-400 hover:bg-amber-300 text-[color:var(--button-on-amber)] font-bold border-amber-400 hover:border-amber-300 w-full rounded-full shadow-soft transition-colors">
                             Pagar
                         </button>
                     )) ||

@@ -59,7 +59,7 @@ export default async function Page({ params }: Props) {
     const aromas = await getFragrances();
 
     return (
-        <div className="home-theme flex-1 bg-cream-50 text-ink">
+        <div className="flex-1 bg-cream-50 text-ink">
         <main className="mx-auto mb-20 grid max-w-[1400px] grid-cols-1 gap-3 px-4 md:mt-5 md:grid-cols-3 md:p-5">
             <div className="col-span-full">
                 <Breadcrumbs

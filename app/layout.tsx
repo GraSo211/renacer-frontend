@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat, Playfair_Display } from "next/font/google";
+import { Great_Vibes, Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "../components/layoutComponents/Header";
 import { SideBar } from "../components/layoutComponents/SideBar";
@@ -16,6 +16,12 @@ const playfair = Playfair_Display({
     weight: ["400", "500", "600"],
     style: ["normal", "italic"],
     variable: "--font-playfair",
+    display: "swap",
+});
+const greatVibes = Great_Vibes({
+    subsets: ["latin"],
+    weight: "400",
+    variable: "--font-great-vibes",
     display: "swap",
 });
 export const metadata: Metadata = {
@@ -43,8 +49,8 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es" className={`${montserrat.variable} ${playfair.variable}`}>
-            <body className="z-50 antialiased flex min-h-dvh flex-col">
+        <html lang="es" className={`${montserrat.variable} ${playfair.variable} ${greatVibes.variable}`}>
+            <body className="home-theme z-50 antialiased flex min-h-dvh flex-col">
                 <Provider>
                     <Header />
                     <SideBar />

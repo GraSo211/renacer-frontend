@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 import { auth } from "@/auth.config";
 import { redirect } from "next/navigation";
 import { PiUserCircle } from "react-icons/pi";
@@ -14,14 +15,14 @@ export default async function Page() {
     return (
         <main className="flex justify-center p-6">
             <div className="w-full max-w-lg bg-cream-100 h-fit p-6 rounded-card shadow-soft border border-cream-200">
-                <h1 className="text-3xl font-bold text-center mb-6 text-brown-800">Perfil</h1>
+                <PageHeading eyebrow="Mi cuenta" title="Perfil" align="center" />
 
                 {/* Contenedor de Usuario */}
-                <div className="flex items-center gap-4 bg-white p-4 rounded-card shadow-soft">
+                <div className="flex items-center gap-4 bg-night-card p-4 rounded-card shadow-soft">
                     <PiUserCircle size={70} className="text-amber-500" aria-hidden="true" />
 
                     <div className="flex flex-col gap-2">
-                        <strong className="text-lg text-brown-800">Datos del Usuario:</strong>
+                        <strong className="text-lg text-ink">Datos del Usuario:</strong>
                         <span className="text-ink-soft">
                             <strong>Email:</strong> {session.user.email}
                         </span>

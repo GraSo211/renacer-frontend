@@ -1,51 +1,36 @@
-import { IoStar } from "react-icons/io5";
-
+/**
+ * Solo mensajes reales de clientas. Firma: primer nombre y ciudad; si no se
+ * conoce el nombre, el origen ("Desde Córdoba"). No inventar testimonios.
+ */
 const testimonios = [
-    {
-        nombre: "María G.",
-        ciudad: "Buenos Aires",
-        texto: "Las velas de Renacer transforman mi casa. El aroma a lavanda me acompaña cada noche y la calidad se nota desde el primer encendido.",
-    },
-    {
-        nombre: "Julián R.",
-        ciudad: "Córdoba",
-        texto: "Compré una vela de molde como regalo y quedaron fascinados. El packaging y la fragancia son de otro nivel. ¡Totalmente recomendadas!",
-    },
-    {
-        nombre: "Sofía L.",
-        ciudad: "Rosario",
-        texto: "La vela de vainilla duró muchísimo más de lo que esperaba y el aroma se mantiene en todo el ambiente. Ya hice mi segundo pedido.",
-    },
-    {
-        nombre: "Carla M.",
-        ciudad: "Mendoza",
-        texto: "Me encanta que sean artesanales y con aromas tan cuidados. El servicio al cliente fue excelente y el envío llegó rapidísimo.",
-    },
+    { texto: "¡Amé mi vela! Fragancia espectacular que da calidez a mi lugar de relajación.", firma: "Desde Córdoba" },
+    { texto: "Las fragancias de estas velitas son un mimo 🌠", firma: "Desde Córdoba" },
+    { texto: "Lloré, no sé por qué lloré, pero gracias.", firma: "Desde Instagram" },
 ];
 
 export function Testimonials() {
+    if (testimonios.length === 0) return null;
+
     return (
-        <section className="w-full border-y border-white/5 bg-cream-100 py-16">
-            <div className="mx-auto max-w-6xl px-4">
-                <div className="mb-10 flex flex-col items-center gap-3 text-center">
-                    <span className="text-xs font-medium text-amber-300">Testimonios</span>
-                    <h2 className="font-serif text-4xl text-white sm:text-5xl">Lo que dicen nuestros clientes</h2>
-                    <span className="h-px w-12 bg-amber-400"></span>
+        <section className="w-full px-6 py-20">
+            <div className="mx-auto max-w-5xl">
+                <div className="mb-12 flex flex-col items-center gap-3 text-center">
+                    <span className="text-xs font-medium uppercase tracking-[.18em] text-[#9b6b2f]">Ustedes</span>
+                    <h2 className="font-serif text-4xl text-[#2b211a] sm:text-5xl">Lo que nos cuentan</h2>
+                    <span className="h-px w-12 bg-[#9b6b2f]" aria-hidden="true"></span>
                 </div>
 
-                <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
                     {testimonios.map((t) => (
-                        <figure key={t.nombre} className="flex flex-col gap-3 rounded-card border border-white/10 bg-white/[0.035] p-6 shadow-soft">
-                            <div className="flex gap-0.5 text-amber-400" aria-label="5 de 5 estrellas">
-                                {Array.from({ length: 5 }).map((_, i) => (
-                                    <IoStar key={i} aria-hidden="true" />
-                                ))}
-                            </div>
-                            <blockquote className="text-sm leading-relaxed text-ink-soft/85">&quot;{t.texto}&quot;</blockquote>
-                            <figcaption className="mt-auto pt-2">
-                                <p className="font-semibold text-ink">{t.nombre}</p>
-                                <p className="text-xs text-ink-soft/70">{t.ciudad}</p>
-                            </figcaption>
+                        <figure
+                            key={t.texto}
+                            className="flex flex-col gap-4 rounded-card border border-[#2b211a]/10 bg-[#fffaf2] p-7 shadow-[0_12px_30px_-18px_rgb(43_33_26/.35)]"
+                        >
+                            <span aria-hidden="true" className="font-serif text-5xl leading-none text-[#9b6b2f]/40">
+                                “
+                            </span>
+                            <blockquote className="-mt-4 font-serif text-lg leading-relaxed text-[#2b211a]">{t.texto}</blockquote>
+                            <figcaption className="mt-auto text-sm text-[#2b211a]/75">— {t.firma}</figcaption>
                         </figure>
                     ))}
                 </div>

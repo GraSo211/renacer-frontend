@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 import type { Product, ProductFilters } from "@/types/product";
 import { ProductGrid } from "@/components/productComponents/ProductGrid";
 import { ProductFilters as ProductFiltersBar } from "@/components/productComponents/ProductFilters";
@@ -55,7 +56,7 @@ export default async function Page({ searchParams, params }: Props) {
     const categoryLabel = category === "molde" ? "Molde" : "Envase";
 
     return (
-        <div className="home-theme flex-1 bg-cream-50 text-ink">
+        <div className="flex-1 bg-cream-50 text-ink">
         <main className="mx-auto w-full max-w-7xl px-4 py-8">
             <Breadcrumbs
                 items={[
@@ -65,10 +66,7 @@ export default async function Page({ searchParams, params }: Props) {
                 ]}
             />
 
-            <div className="mb-8">
-                <h1 className="text-2xl 2xl:text-4xl font-bold text-ink">{categoryLabel}</h1>
-                <span className="mt-2 block h-[3px] w-14 rounded-full bg-amber-400"></span>
-            </div>
+            <PageHeading eyebrow="Colección" title={`Velas de ${categoryLabel.toLowerCase()}`} />
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
                 <aside className="lg:sticky lg:top-28 lg:self-start">

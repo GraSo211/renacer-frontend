@@ -24,6 +24,7 @@ export const updateProduct = async (id:string,product:FormData, slug:string)=>{
 
         const data = await response.json();
 
+        revalidatePath("/")
         revalidatePath("/productos")
         revalidatePath("/admin/productos")
         revalidatePath(`/admin/producto/${slug}`)

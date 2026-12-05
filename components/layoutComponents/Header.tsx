@@ -42,7 +42,7 @@ export default function Header() {
                     "mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:h-[88px]",
                     !isHome && "lg:px-12",
                     // en la home se alinea con el lienzo del hero (Carrousel)
-                    isHome && "lg:w-[min(100%,220svh)] lg:max-w-none lg:px-[calc(min(100vw,220svh)*0.051)]"
+                    isHome && "wide:w-[min(100%,220svh)] wide:max-w-none wide:px-[calc(min(100vw,220svh)*0.051)]"
                 )}
             >
                 <Link
@@ -55,7 +55,7 @@ export default function Header() {
 
                 <nav aria-label="Navegación principal" className="ml-auto mr-8 hidden items-center gap-8 lg:flex">
                     <Link href="/" className="text-sm text-white/85 transition-colors hover:text-white">Inicio</Link>
-                    <Link href={isHome ? "#categorias" : "/#categorias"} className="text-sm text-white/70 transition-colors hover:text-white">Colecciones</Link>
+                    <Link href="/aromas" className="text-sm text-white/70 transition-colors hover:text-white">Aromas</Link>
                     <Link href="/productos" className="text-sm text-white/70 transition-colors hover:text-white">Tienda</Link>
                     <a href="mailto:renacervelasyaromas@gmail.com" className="text-sm text-white/70 transition-colors hover:text-white">Contacto</a>
                 </nav>

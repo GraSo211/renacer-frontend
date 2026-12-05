@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 import type { Product } from "@/types/product";
 import { ProductGrid } from "@/components/productComponents/ProductGrid";
 import Pagination from "@/components/utilComponents/Pagination";
@@ -40,12 +41,7 @@ export default async function Page({ searchParams }: Props) {
         <main className="mx-auto w-full max-w-7xl px-4 py-8">
             <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Búsqueda" }]} />
 
-            <div className="mb-8">
-                <h1 className="text-2xl 2xl:text-4xl font-bold text-brown-800">
-                    {q ? <>Resultados para &quot;{q}&quot;</> : "Búsqueda"}
-                </h1>
-                <span className="mt-2 block h-[3px] w-14 rounded-full bg-amber-400"></span>
-            </div>
+            <PageHeading eyebrow="Búsqueda" title={q ? <>Resultados para &ldquo;{q}&rdquo;</> : "Buscar productos"} />
 
             {!q ? (
                 <EmptyState title="Escribí algo para buscar" description="Usá el buscador para encontrar velas, aromas y más." />

@@ -23,6 +23,7 @@ export const createProduct = async (product: FormData) => {
 
         const data = await response.json();
 
+        revalidatePath("/");
         revalidatePath("/productos");
         revalidatePath("/admin/productos");
 

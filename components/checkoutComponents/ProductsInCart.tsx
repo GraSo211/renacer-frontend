@@ -44,7 +44,7 @@ export default function ProductsInCart() {
             {productsInCart.map((product, index) => (
                 <li
                     key={`${product.id}-${product.color}-${product.fragrance}-${index}`}
-                    className="flex gap-4 rounded-card border border-cream-200 bg-white p-3 shadow-soft"
+                    className="flex gap-4 rounded-card border border-cream-200 bg-night-card p-3 shadow-soft"
                 >
                     <span className="shrink-0 rounded-lg">
                         <Image src={product.images[0]} width={1000} height={1000} alt={product.name} className="rounded-lg w-[100px] h-[100px] object-cover" />

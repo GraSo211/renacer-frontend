@@ -22,6 +22,7 @@ interface Aroma {
     name: string;
     description: string;
     image: string;
+    intention?: string | null;
 }
 
 export const FragranceForm = ({ fragrance }: Props) => {
@@ -91,6 +92,14 @@ export const FragranceForm = ({ fragrance }: Props) => {
                         className="w-full rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
                         {...register("description", { required: true })}
                     ></textarea>
+                </Field>
+
+                <Field
+                    label="Intención (opcional)"
+                    htmlFor="intention"
+                    hint="Se muestra en la portada, en «¿Qué querés atraer hoy?», solo si el aroma tiene productos. Usá una frase corta (hasta unos 40 caracteres) para que se vea completa en el celular."
+                >
+                    <Input id="intention" maxLength={120} placeholder="Calma · para volver a vos" {...register("intention")} />
                 </Field>
 
                 <Button

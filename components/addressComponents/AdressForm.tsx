@@ -1,5 +1,6 @@
 "use client";
 
+import { PageHeading } from "@/components/ui/PageHeading";
 import React, { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { provincias } from "@/data/provincias-data";
@@ -78,7 +79,7 @@ export default function AdressForm({}: Props) {
 
     return (
         <div className="w-full xl:w-[1000px] flex flex-col justify-center text-left px-4 sm:px-0">
-            <h1 className="text-2xl 2xl:text-4xl font-bold text-brown-800">Dirección</h1>
+            <PageHeading eyebrow="Checkout" title="Dirección" className="mb-2" />
             <h2 className="text-xl font-bold text-ink mt-1">Dirección de entrega</h2>
 
             <form className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 mt-4" onSubmit={handleSubmit(onSubmit)}>

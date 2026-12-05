@@ -44,7 +44,7 @@ export default function ProductsInCart() {
             {productsInCart.map((product, index) => (
                 <li
                     key={`${product.id}-${product.color}-${product.fragrance}-${index}`}
-                    className="flex gap-4 rounded-card border border-cream-200 bg-white p-3 shadow-soft"
+                    className="flex gap-4 rounded-card border border-cream-200 bg-night-card p-3 shadow-soft"
                 >
                     <Link className="shrink-0 rounded-lg" href={"/producto/" + product.slug} aria-label={`Ver ${product.name}`}>
                         <Image
@@ -56,7 +56,7 @@ export default function ProductsInCart() {
                         />
                     </Link>
                     <div className="w-full flex flex-col gap-1">
-                        <Link href={"/producto/" + product.slug} className="font-semibold text-ink hover:text-amber-600">
+                        <Link href={"/producto/" + product.slug} className="font-semibold text-ink hover:text-amber-300">
                             {product.name}
                         </Link>
                         <div className="flex items-center gap-2 text-sm text-ink-soft">

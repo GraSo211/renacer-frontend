@@ -1,18 +1,16 @@
 import SignupForm from "@/components/authComponents/SignupForm";
+import { GlowPanel } from "@/components/ui/GlowPanel";
+import { PageHeading } from "@/components/ui/PageHeading";
 
 export default async function Page() {
     return (
-        <main className="flex flex-col w-full">
-            <section className="bg-cream-100 w-full h-full flex justify-center">
-                <div className="flex flex-col px-6 justify-center my-5">
-                    <div className="w-full bg-white rounded-card shadow-lift border border-cream-200 sm:max-w-[800px]">
-                        <div className="p-6 space-y-2 sm:p-8 min-w-[320px] sm:min-w-[500px]">
-                            <h1 className="text-xl font-bold leading-tight tracking-tight text-brown-800 md:text-3xl">Registrarse</h1>
-                            <SignupForm />
-                        </div>
-                    </div>
+        <main className="flex flex-col">
+            <GlowPanel>
+                <div className="w-full max-w-lg rounded-card border border-white/10 bg-night-card/80 p-6 shadow-lift backdrop-blur-sm sm:p-8">
+                    <PageHeading eyebrow="Creá tu cuenta" title="Registrarse" align="center" className="mb-6" />
+                    <SignupForm />
                 </div>
-            </section>
+            </GlowPanel>
         </main>
     );
 }

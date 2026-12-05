@@ -1,24 +1,23 @@
-import Image from "next/image";
 import Link from "next/link";
+import { GlowPanel } from "@/components/ui/GlowPanel";
 
 export default function notFound() {
     return (
-        <div className="w-full h-full flex items-center justify-center gap-5 flex-col py-10">
-            <section className="flex justify-center items-center gap-4">
-                <div className="">
-                    <Image src={"/images/candle.gif"} height={100} width={50} className="h-auto" alt="Vela encendida" unoptimized />
+        <main className="flex flex-col">
+            <GlowPanel>
+                <div className="flex flex-col items-center text-center">
+                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-amber-300">Página no encontrada</span>
+                    <h1 className="mt-2 font-serif text-8xl leading-none text-ink sm:text-9xl">404</h1>
+                    <span className="mt-4 block h-px w-12 bg-amber-400" aria-hidden="true"></span>
+                    <p className="mt-5 max-w-sm text-ink-soft">Esta llama se apagó. La página que buscás no existe o fue movida.</p>
+                    <Link
+                        href="/"
+                        className="mt-8 inline-flex min-h-[44px] items-center justify-center rounded-full border border-[color:var(--button-outline-border)] px-6 py-3 font-medium text-[color:var(--button-outline-text)] transition-colors hover:border-[color:var(--button-outline-hover)] hover:bg-[color:var(--button-outline-hover)] hover:text-[color:var(--button-outline-hover-text)]"
+                    >
+                        Volver al inicio
+                    </Link>
                 </div>
-                <div className="flex flex-col items-center justify-center">
-                    <h1 className="text-6xl text-terracotta-600 font-bold">404</h1>
-                    <span className="text-ink-soft">Página no encontrada</span>
-                </div>
-                <div className="">
-                    <Image src={"/images/candle.gif"} height={100} width={50} className="h-auto" alt="Vela encendida" unoptimized />
-                </div>
-            </section>
-            <Link href={"/"} className="text-2xl underline text-amber-700 hover:text-amber-800">
-                Regresar
-            </Link>
-        </div>
+            </GlowPanel>
+        </main>
     );
 }

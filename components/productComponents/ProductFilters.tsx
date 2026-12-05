@@ -55,8 +55,8 @@ export function ProductFilters({ fragrances, category, showCategory = true }: Pr
     const hasActiveFilters = minPrice || maxPrice || fragranceId || sort || cat;
 
     return (
-        <div className="flex flex-col gap-4 rounded-card border border-cream-200 bg-cream-100 p-5 shadow-soft">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
+        <div className="flex flex-col gap-4 rounded-card border border-cream-200 bg-cream-100 p-5 shadow-soft md:grid md:grid-cols-2 md:gap-x-5 lg:flex">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-ink md:col-span-2">
                 <IoSearchOutline size={20} aria-hidden="true" />
                 Filtrar productos
             </h2>
@@ -101,12 +101,12 @@ export function ProductFilters({ fragrances, category, showCategory = true }: Pr
                 </Select>
             </Field>
 
-            <div className="mt-1 flex flex-col gap-2">
-                <Button type="button" onClick={applyFilters} className="w-full">
+            <div className="mt-1 flex flex-col gap-2 md:col-span-2 md:flex-row md:justify-end lg:flex-col">
+                <Button type="button" onClick={applyFilters} className="w-full md:w-auto md:px-10 lg:w-full">
                     Aplicar filtros
                 </Button>
                 {hasActiveFilters && (
-                    <Button type="button" variant="ghost" onClick={clearFilters} className="w-full">
+                    <Button type="button" variant="ghost" onClick={clearFilters} className="w-full md:w-auto lg:w-full">
                         <IoClose size={18} aria-hidden="true" />
                         Limpiar
                     </Button>

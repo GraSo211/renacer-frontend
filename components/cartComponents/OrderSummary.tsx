@@ -20,8 +20,8 @@ export default function OrderSummary() {
     }
 
     return (
-        <section className="rounded-card bg-white p-7 shadow-lift h-fit border border-cream-200">
-            <h2 className="text-2xl mb-4 font-bold text-brown-800">Resumen de Pedido</h2>
+        <section className="rounded-card bg-night-card p-7 shadow-lift h-fit border border-cream-200">
+            <h2 className="text-2xl mb-4 font-bold text-ink">Resumen de Pedido</h2>
             {loaded ? (
                 <dl className="grid grid-cols-2 gap-y-3 text-ink">
                     <dt className="text-ink-soft">Nro. Productos</dt>
@@ -33,7 +33,7 @@ export default function OrderSummary() {
                     <dt className="text-ink-soft">Impuestos</dt>
                     <dd className="text-right font-medium">$ {taxes.toFixed(2)}</dd>
 
-                    <dt className="mt-3 text-xl font-bold text-brown-800">Total</dt>
+                    <dt className="mt-3 text-xl font-bold text-ink">Total</dt>
                     <dd className="mt-3 text-xl font-bold text-right text-terracotta-600">$ {total.toFixed(2)}</dd>
                 </dl>
             ) : (

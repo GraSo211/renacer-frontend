@@ -50,15 +50,15 @@ export default function PlaceOrder() {
 
     if (!loaded)
         return (
-            <section className="grid place-content-center rounded-card bg-white p-10 shadow-lift h-fit" role="status">
+            <section className="grid place-content-center rounded-card bg-night-card p-10 shadow-lift h-fit" role="status">
                 <Spinner className="text-amber-500" />
                 <span className="sr-only">Cargando pedido</span>
             </section>
         );
 
     return (
-        <section className="rounded-card bg-white p-7 shadow-lift h-fit border border-cream-200">
-            <h2 className="text-2xl mb-2 font-bold text-brown-800">Dirección de Entrega</h2>
+        <section className="rounded-card bg-night-card p-7 shadow-lift h-fit border border-cream-200">
+            <h2 className="text-2xl mb-2 font-bold text-ink">Dirección de Entrega</h2>
             <div className="text-ink-soft space-y-0.5">
                 <p>{address.nombre + " " + address.apellido}</p>
                 <p>{address.direccion}</p>
@@ -70,7 +70,7 @@ export default function PlaceOrder() {
             </div>
             <div className="w-full h-0.5 rounded bg-cream-200 my-5"></div>
 
-            <h2 className="text-2xl mb-2 font-bold text-brown-800">Resumen de Pedido</h2>
+            <h2 className="text-2xl mb-2 font-bold text-ink">Resumen de Pedido</h2>
             <dl className="grid grid-cols-2 gap-y-3 text-ink">
                 <dt className="text-ink-soft">Nro. Productos</dt>
                 <dd className="text-right font-medium">{cantProds}</dd>
@@ -78,7 +78,7 @@ export default function PlaceOrder() {
                 <dd className="text-right font-medium">$ {subTotal.toFixed(2)}</dd>
                 <dt className="text-ink-soft">Impuestos</dt>
                 <dd className="text-right font-medium">$ {taxes.toFixed(2)}</dd>
-                <dt className="mt-3 text-xl font-bold text-brown-800">Total</dt>
+                <dt className="mt-3 text-xl font-bold text-ink">Total</dt>
                 <dd className="mt-3 text-xl font-bold text-right text-terracotta-600">$ {total.toFixed(2)}</dd>
             </dl>
 

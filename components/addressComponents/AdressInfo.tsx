@@ -35,8 +35,8 @@ export default function AdressInfo({ session }: Props) {
 
     if (typeof address === "boolean") return;
     return (
-        <div className="bg-white p-6 rounded-card shadow-soft border border-cream-200">
-            <strong className="text-xl font-semibold text-brown-800 block mb-4">Datos de la Dirección del Usuario:</strong>
+        <div className="bg-night-card p-6 rounded-card shadow-soft border border-cream-200">
+            <strong className="text-xl font-semibold text-ink block mb-4">Datos de la Dirección del Usuario:</strong>
 
             <div className="flex flex-col gap-2 text-ink-soft">
                 <span className="border-b border-cream-200 pb-1">
