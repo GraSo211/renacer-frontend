@@ -1,6 +1,7 @@
 
 .background{
     background-image: url("../public/images/bosque.webp");
+    background-attachment: fixed;
 }
 
 

@@ -51,12 +51,14 @@ export default async function Page({ searchParams }: Props) {
     const fragrances = fragrancesRes.fragrances ?? [];
 
     return (
+        <div className="home-theme flex-1 bg-cream-50 text-ink">
         <main className="mx-auto w-full max-w-7xl px-4 py-8">
             <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Productos" }]} />
 
             <div className="mb-8">
-                <h1 className="text-2xl 2xl:text-4xl font-bold text-brown-800">Productos</h1>
-                <span className="mt-2 block h-[3px] w-14 rounded-full bg-amber-400"></span>
+                <span className="text-xs font-medium uppercase tracking-[0.18em] text-amber-300">Colección</span>
+                <h1 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Productos</h1>
+                <span className="mt-3 block h-px w-12 bg-amber-400"></span>
             </div>
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
@@ -81,5 +83,6 @@ export default async function Page({ searchParams }: Props) {
                 </div>
             </div>
         </main>
+        </div>
     );
 }

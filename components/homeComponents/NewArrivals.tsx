@@ -11,7 +11,7 @@ export async function NewArrivals() {
     if (!products || products.length === 0) return null;
 
     return (
-        <section className="w-full bg-cream-100 px-4 py-16">
+        <section className="w-full border-y border-white/5 bg-cream-100 px-4 py-16">
             <div className="mx-auto max-w-6xl">
                 <SectionHeading eyebrow="Novedades" title="Recién llegados" description="Los últimos aromas y velas que se sumaron a nuestra colección." />
                 <div className="mt-10">

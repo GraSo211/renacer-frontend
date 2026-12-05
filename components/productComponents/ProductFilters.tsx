@@ -55,8 +55,8 @@ export function ProductFilters({ fragrances, category, showCategory = true }: Pr
     const hasActiveFilters = minPrice || maxPrice || fragranceId || sort || cat;
 
     return (
-        <div className="flex flex-col gap-4 rounded-card border border-cream-200 bg-white p-5 shadow-soft">
-            <h2 className="flex items-center gap-2 text-lg font-bold text-brown-800">
+        <div className="flex flex-col gap-4 rounded-card border border-cream-200 bg-cream-100 p-5 shadow-soft">
+            <h2 className="flex items-center gap-2 text-lg font-bold text-ink">
                 <IoSearchOutline size={20} aria-hidden="true" />
                 Filtrar productos
             </h2>

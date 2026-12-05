@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { IoHeart, IoHeartOutline } from "react-icons/io5";
 import { useWishlist } from "@/services/stores/wishlist";
 import { clsx } from "clsx";
@@ -13,8 +13,13 @@ interface WishlistButtonProps {
 
 export function WishlistButton({ productId, productName, className, size = 22 }: WishlistButtonProps) {
     const toggle = useWishlist((state) => state.toggle);
-    const has = useWishlist((state) => state.has(productId));
+    const isFavorite = useWishlist((state) => state.has(productId));
     const [justToggled, setJustToggled] = useState(false);
+    // Los favoritos viven en localStorage: el servidor no los conoce. Hasta montar se
+    // renderiza como "no favorito" para que el HTML coincida y no falle la hidratación.
+    const [mounted, setMounted] = useState(false);
+    useEffect(() => setMounted(true), []);
+    const has = mounted && isFavorite;
 
     const handleClick = () => {
         toggle(productId);

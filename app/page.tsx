@@ -49,17 +49,17 @@ const categories = [
     },
 ];
 
-export default function Home() {
+export default async function Home() {
     return (
-        <main className="w-full">
+        <main className="home-theme w-full bg-cream-50 text-ink">
             {/* Hero — banner a pantalla completa */}
-            <div className="relative h-[85vh] min-h-[560px] w-full overflow-hidden">
+            <div className="relative w-full overflow-hidden">
                 <Carrousel />
             </div>
 
             {/* Mensajes de valor */}
-            <section className="w-full flex justify-center items-center py-16 px-4 sm:py-20">
-                <div className="grid w-full max-w-6xl grid-cols-1 gap-10 sm:gap-12 xl:grid-cols-3">
+            <section className="flex w-full items-center justify-center px-6 py-20 sm:py-24">
+                <div className="grid w-full max-w-6xl grid-cols-1 gap-12 sm:gap-14 xl:grid-cols-3">
                     <Cartel titulo="Velas Artesanales" texto="Nuestras velas artesanales creadas con cuidado y dedicación para brindarte una experiencia única de aromas y luz.">
                         <svg xmlns="http://www.w3.org/2000/svg" {...iconProps}>
                             <path d="M9 21h6v-9a1 1 0 0 0 -1 -1h-4a1 1 0 0 0 -1 1v9z" />
@@ -90,10 +90,11 @@ export default function Home() {
             <FeaturedProducts />
 
             {/* Cita parallax */}
-            <div className={`${styles.background} flex items-center justify-center bg-no-repeat bg-fixed bg-cover w-full bg-center min-h-[24rem]`}>
-                <div className="mx-auto max-w-4xl px-6 text-center">
+            <div className={`${styles.background} relative flex min-h-[20rem] w-full items-center justify-center bg-no-repeat bg-cover bg-center py-24`}>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#080d09]/85 via-[#080d09]/55 to-[#080d09]/85" aria-hidden="true" />
+                <div className="relative mx-auto max-w-4xl px-6 text-center">
                     <span className="mb-4 inline-block h-px w-12 bg-amber-400"></span>
-                    <h2 className="text-white [text-shadow:_2px_2px_0_rgba(0,0,0,0.6)] text-xl xl:text-2xl 2xl:text-3xl font-medium leading-relaxed">
+                    <h2 className="font-serif text-3xl leading-relaxed text-white [text-shadow:_2px_2px_0_rgba(0,0,0,0.6)] xl:text-4xl">
                         Enciende la esencia espiritual con fragancias que iluminan el corazón
                     </h2>
                     <span className="mt-4 inline-block h-px w-12 bg-amber-400"></span>
@@ -101,12 +102,12 @@ export default function Home() {
             </div>
 
             {/* Categorías */}
-            <section className="w-full flex justify-center px-4 py-20">
+            <section id="categorias" className="flex w-full scroll-mt-24 justify-center px-4 py-20">
                 <div className="w-full max-w-6xl flex flex-col gap-12 items-center">
                     <div className="flex flex-col justify-center items-center gap-3 text-center">
-                        <span className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-600">Explorá nuestra colección</span>
-                        <h1 className="text-3xl 2xl:text-4xl font-bold text-brown-800">Categorías</h1>
-                        <span className="h-[3px] w-14 rounded-full bg-amber-400"></span>
+                        <span className="text-xs font-medium text-amber-300">Explorá nuestra colección</span>
+                        <h2 className="font-serif text-4xl text-white sm:text-5xl">Categorías</h2>
+                        <span className="h-px w-12 bg-amber-400"></span>
                     </div>
 
                     <div className="grid w-full place-items-center grid-cols-1 gap-10 sm:grid-cols-2 xl:grid-cols-3">
@@ -116,21 +117,21 @@ export default function Home() {
                                     <Link
                                         href={cat.href}
                                         aria-label={cat.title}
-                                        className="group relative block w-56 aspect-square overflow-hidden rounded-[1.75rem] shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-3 focus-visible:outline-amber-400 sm:w-64 xl:w-72"
+                                        className="group relative block aspect-square w-56 overflow-hidden rounded-card border border-white/10 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:shadow-lift focus-visible:outline-2 focus-visible:outline-amber-400 sm:w-64 xl:w-72"
                                     >
                                         <Image
                                             src={cat.image}
                                             alt={cat.alt}
                                             fill
                                             sizes="(max-width: 640px) 14rem, (max-width: 1280px) 16rem, 18rem"
-                                            className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                            className="object-cover transition-transform duration-700 group-hover:scale-105"
                                         />
-                                        <span className="absolute inset-0 grid place-content-center bg-brown-900/40 text-center text-2xl font-bold text-white opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
+                                        <span className="absolute inset-0 grid place-content-center bg-black/50 text-center font-serif text-2xl text-white opacity-0 backdrop-blur-[2px] transition-opacity duration-300 group-hover:opacity-100">
                                             {cat.title}
                                         </span>
                                     </Link>
                                 ) : (
-                                    <div className="relative block w-56 aspect-square overflow-hidden rounded-[1.75rem] shadow-soft sm:w-64 xl:w-72">
+                                    <div className="relative block aspect-square w-56 overflow-hidden rounded-card border border-white/10 shadow-soft sm:w-64 xl:w-72">
                                         <Image
                                             src={cat.image}
                                             alt={cat.alt}
@@ -138,13 +139,13 @@ export default function Home() {
                                             sizes="(max-width: 640px) 14rem, (max-width: 1280px) 16rem, 18rem"
                                             className="object-cover"
                                         />
-                                        <span className="absolute inset-0 grid place-content-center bg-brown-900/40 text-center text-white">
-                                            <span className="text-2xl font-bold">{cat.title}</span>
+                                        <span className="absolute inset-0 grid place-content-center bg-black/50 text-center text-white">
+                                            <span className="font-serif text-2xl">{cat.title}</span>
                                             <span className="text-sm">{cat.subtitle}</span>
                                         </span>
                                     </div>
                                 )}
-                                <h3 className="text-center font-semibold text-ink">{cat.title}</h3>
+                                <h3 className="text-center font-medium text-white">{cat.title}</h3>
                             </div>
                         ))}
                     </div>

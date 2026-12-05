@@ -12,14 +12,14 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-    "inline-flex items-center justify-center gap-2 font-semibold rounded-full transition-colors duration-200 select-none disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-3 focus-visible:outline-amber-400 focus-visible:outline-offset-2 min-h-[44px]";
+    "inline-flex items-center justify-center gap-2 font-medium rounded-full transition-all duration-300 select-none disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-amber-400 focus-visible:outline-offset-2 min-h-[44px]";
 
 const variants: Record<Variant, string> = {
-    primary: "bg-amber-500 text-white hover:bg-amber-600 shadow-soft",
-    secondary: "bg-terracotta-500 text-white hover:bg-terracotta-600 shadow-soft",
-    outline: "border-2 border-amber-500 text-amber-700 hover:bg-amber-100",
+    primary: "bg-amber-400 text-[color:var(--button-on-amber)] hover:bg-amber-300 shadow-soft",
+    secondary: "bg-terracotta-600 text-[color:var(--button-on-terracotta)] hover:bg-terracotta-500 shadow-soft",
+    outline: "border border-[color:var(--button-outline-border)] text-[color:var(--button-outline-text)] hover:border-[color:var(--button-outline-hover)] hover:bg-[color:var(--button-outline-hover)] hover:text-[color:var(--button-outline-hover-text)]",
     ghost: "text-ink-soft hover:bg-cream-200",
-    danger: "bg-terracotta-600 text-white hover:bg-terracotta-700",
+    danger: "bg-terracotta-600 text-[color:var(--button-on-terracotta)] hover:bg-terracotta-700",
 };
 
 const sizes: Record<Size, string> = {

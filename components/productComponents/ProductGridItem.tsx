@@ -6,6 +6,7 @@ import { useState } from "react";
 import { Badge } from "@/components/ui/Badge";
 import type { Product } from "@/types/product";
 import { WishlistButton } from "./WishlistButton";
+import { formatPrice } from "@/services/formatPrice";
 
 interface Props {
     product: Product;
@@ -20,7 +21,7 @@ export const ProductGridItem = ({ product }: Props) => {
     const displayPrice = hasSale ? product.salePrice! : product.price;
 
     return (
-        <article className="group relative flex flex-col overflow-hidden rounded-card bg-white shadow-soft transition-shadow hover:shadow-lift">
+        <article className="group relative flex flex-col overflow-hidden rounded-card border border-white/10 bg-[#151b17] shadow-soft transition-all hover:-translate-y-1 hover:border-white/20 hover:shadow-lift">
             <Link
                 href={`/producto/${product.slug}`}
                 className="block relative aspect-square overflow-hidden"
@@ -57,7 +58,7 @@ export const ProductGridItem = ({ product }: Props) => {
 
                 {/* Overlay cuando está agotado */}
                 {isOutOfStock && (
-                    <div className="absolute inset-0 grid place-content-center bg-white/60 backdrop-blur-[1px]">
+                    <div className="absolute inset-0 grid place-content-center bg-black/55 backdrop-blur-[1px]">
                         <span className="rounded-full bg-brown-800 px-4 py-1.5 text-sm font-semibold text-white">Sin stock</span>
                     </div>
                 )}
@@ -71,7 +72,7 @@ export const ProductGridItem = ({ product }: Props) => {
             <div className="flex flex-1 flex-col gap-1 p-4">
                 <Link
                     href={`/producto/${product.slug}`}
-                    className="font-semibold text-ink transition-colors hover:text-amber-600"
+                        className="font-medium text-white transition-colors hover:text-amber-300"
                 >
                     {product.name}
                 </Link>
@@ -79,11 +80,11 @@ export const ProductGridItem = ({ product }: Props) => {
                 <div className="mt-auto flex items-baseline gap-2 pt-1">
                     {hasSale ? (
                         <>
-                            <span className="text-lg font-bold text-terracotta-600">${displayPrice.toFixed(2)}</span>
-                            <span className="text-sm text-ink-soft/60 line-through">${product.price.toFixed(2)}</span>
+                            <span className="text-lg font-semibold text-amber-300">{formatPrice(displayPrice)}</span>
+                            <span className="text-sm text-ink-soft/60 line-through">{formatPrice(product.price)}</span>
                         </>
                     ) : (
-                        <span className="text-lg font-bold text-terracotta-600">${product.price.toFixed(2)}</span>
+                        <span className="text-lg font-semibold text-amber-300">{formatPrice(product.price)}</span>
                     )}
                 </div>
             </div>

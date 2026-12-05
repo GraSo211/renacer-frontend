@@ -17,6 +17,7 @@ import notFound from "@/app/not-found";
 import { Metadata } from "next";
 import { getFragrances } from "@/actions/fragrances/getFragrances";
 import { getProductBySlug } from "@/actions/products/getProductBySlug";
+import { formatPrice } from "@/services/formatPrice";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // read route params
@@ -58,7 +59,8 @@ export default async function Page({ params }: Props) {
     const aromas = await getFragrances();
 
     return (
-        <main className="md:mt-5 mb-20 grid grid-cols-1 md:p-5 max-w-[1400px] mx-auto md:grid-cols-3 gap-3 px-4">
+        <div className="home-theme flex-1 bg-cream-50 text-ink">
+        <main className="mx-auto mb-20 grid max-w-[1400px] grid-cols-1 gap-3 px-4 md:mt-5 md:grid-cols-3 md:p-5">
             <div className="col-span-full">
                 <Breadcrumbs
                     items={[
@@ -78,10 +80,15 @@ export default async function Page({ params }: Props) {
 
             {/* Detalles */}
 
-            <div className=" col-span-1 px-5">
+            <div className="col-span-1 flex flex-col justify-between px-5 md:py-2">
                 {/* Titulo */}
                 <div className="flex items-start justify-between gap-3">
-                    <h1 className="font-bold antialiased text-2xl text-brown-800">{product.name}</h1>
+                    <div>
+                        <span className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-amber-300">
+                            {product.category === "MOLDE" ? "Molde" : "Envase"}
+                        </span>
+                        <h1 className="font-serif text-3xl leading-tight text-ink">{product.name}</h1>
+                    </div>
                     <WishlistButton productId={product.id} productName={product.name} />
                 </div>
 
@@ -90,18 +97,17 @@ export default async function Page({ params }: Props) {
                     {product.stock === 0 && <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>}
                     {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
                     {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
-                    <span className="font-semibold text-base text-amber-600 uppercase tracking-wide">{product.category === "MOLDE" ? "Molde" : "Envase"}</span>
                 </div>
 
                 {/* Precio */}
                 <div className="mt-3 flex items-baseline gap-2">
                     {product.salePrice && product.salePrice < product.price ? (
                         <>
-                            <p className="text-terracotta-600 text-2xl font-bold">$ {product.salePrice}</p>
-                            <p className="text-lg text-ink-soft/60 line-through">$ {product.price}</p>
+                            <p className="text-amber-300 text-2xl font-bold">{formatPrice(product.salePrice)}</p>
+                            <p className="text-lg text-ink-soft/60 line-through">{formatPrice(product.price)}</p>
                         </>
                     ) : (
-                        <p className="text-terracotta-600 text-2xl font-bold">$ {product.price}</p>
+                        <p className="text-amber-300 text-2xl font-bold">{formatPrice(product.price)}</p>
                     )}
                 </div>
 
@@ -116,14 +122,14 @@ export default async function Page({ params }: Props) {
                 )}
 
                 {/* Descripcion */}
-                <h3 className="font-bold mt-6 text-lg text-brown-800">Descripción</h3>
+                <h3 className="mt-6 font-serif text-2xl text-ink">Descripción</h3>
                 <p className="text-base text-ink-soft leading-relaxed">{product.description}</p>
             </div>
 
             <div className="col-span-full bg-cream-300 h-[1px]"></div>
 
-            <section className="w-4/5 xl:w-full flex flex-col col-span-full items-center justify-center text-center space-y-6 p-8 bg-white shadow-soft rounded-card border border-cream-200">
-                <h3 className="text-3xl xl:text-4xl font-semibold text-brown-800">Instrucciones de Uso</h3>
+            <section className="col-span-full flex w-4/5 flex-col items-center justify-center space-y-6 rounded-card border border-cream-200 bg-cream-100 p-8 text-center shadow-soft xl:w-full">
+                <h3 className="font-serif text-3xl text-ink xl:text-4xl">Instrucciones de Uso</h3>
                 <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
                     Para el primer uso, enciende la vela durante al menos <strong>tres horas</strong> o hasta que toda la superficie de cera se derrita por completo. Esto evita el efecto túnel y
                     prolonga la vida útil de la vela.
@@ -141,5 +147,6 @@ export default async function Page({ params }: Props) {
                 </p>
             </section>
         </main>
+        </div>
     );
 }

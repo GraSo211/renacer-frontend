@@ -1,22 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* ===== Paleta cálida Renacer ===== */
   --color-cream-50: #fdfaf5;
   --color-cream-100: #faf3e7;
   --color-cream-200: #f3e6d0;
   --color-cream-300: #ead3ae;
 
-  --color-amber-50: #fdf6ec;
-  --color-amber-100: #f9e8cd;
-  --color-amber-200: #f2d19c;
-  --color-amber-300: #eab765;
-  --color-amber-400: #e09c3f;
-  --color-amber-500: #c97f24;
-  --color-amber-600: #a8621b;
-  --color-amber-700: #864c19;
-  --color-amber-800: #6b3d1a;
-  --color-amber-900: #57331a;
+  --color-amber-50: #fff9eb;
+  --color-amber-100: #f9edcf;
+  --color-amber-200: #f1d99f;
+  --color-amber-300: #e9c777;
+  --color-amber-400: #e9b44c;
+  --color-amber-500: #d99b35;
+  --color-amber-600: #bd7d26;
+  --color-amber-700: #95601f;
+  --color-amber-800: #70491e;
+  --color-amber-900: #50351b;
 
   --color-terracotta-100: #f7e2d8;
   --color-terracotta-200: #eec4b0;
@@ -42,17 +41,61 @@
 
   --color-ink: #2b2018;
   --color-ink-soft: #5c4b3c;
+  --color-night: #0a0d0b;
+  --color-night-soft: #111713;
+  --color-night-card: #151b17;
 
-  /* ===== Radii ===== */
   --radius-card: 1.25rem;
   --radius-btn: 9999px;
 
-  /* ===== Shadows ===== */
-  --shadow-soft: 0 10px 30px -12px rgb(88 51 26 / 0.25);
-  --shadow-lift: 0 20px 45px -15px rgb(88 51 26 / 0.35);
+  --shadow-soft: 0 10px 30px -12px rgb(0 0 0 / 0.35);
+  --shadow-lift: 0 20px 45px -15px rgb(0 0 0 / 0.45);
 
-  /* ===== Tipografía ===== */
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), Georgia, serif;
+}
+
+:root {
+  --button-outline-text: #70491e;
+  --button-outline-border: #d99b35;
+  --button-outline-hover: #f9edcf;
+  --button-outline-hover-text: #120d09;
+  --button-on-amber: #120d09;
+  --button-on-terracotta: #fffaf5;
+  --badge-terracotta-text: #8a3b24;
+}
+
+.home-theme {
+  --color-cream-50: #0a0d0b;
+  --color-cream-100: #111713;
+  --color-cream-200: #1a231d;
+  --color-cream-300: #2b382f;
+  --color-terracotta-100: #3a211c;
+  --color-terracotta-200: #583026;
+  --color-terracotta-300: #8c4c36;
+  --color-terracotta-400: #b96548;
+  --color-terracotta-500: #c06a4b;
+  --color-terracotta-600: #a75439;
+  --color-terracotta-700: #86412e;
+  --color-brown-500: #33251b;
+  --color-brown-600: #261b14;
+  --color-brown-700: #1c140f;
+  --color-brown-800: #120d09;
+  --color-brown-900: #090705;
+  --color-sage-100: #1c2a20;
+  --color-sage-200: #263d2c;
+  --color-sage-300: #38593d;
+  --color-sage-400: #5d815d;
+  --color-sage-500: #7fa47a;
+  --color-sage-600: #a3c39b;
+  --color-sage-700: #c7ddbd;
+  --color-ink: #f3efe6;
+  --color-ink-soft: #c1c4bb;
+  --button-outline-text: #ffffff;
+  --button-outline-border: rgb(255 255 255 / .55);
+  --button-outline-hover: #ffffff;
+  --button-outline-hover-text: #111111;
+  --badge-terracotta-text: #e09d7f;
 }
 
 @layer base {
@@ -67,15 +110,19 @@
     -webkit-font-smoothing: antialiased;
   }
 
-  /* Estado de foco visible consistente en toda la app */
+  .font-serif {
+    font-family: var(--font-serif);
+    font-weight: 400;
+  }
+
   :focus-visible {
-    outline: 3px solid var(--color-amber-400);
-    outline-offset: 2px;
+    outline: 2px solid var(--color-amber-400);
+    outline-offset: 3px;
     border-radius: 4px;
   }
 
   ::selection {
-    background-color: var(--color-amber-200);
+    background-color: var(--color-amber-400);
     color: var(--color-brown-900);
   }
 }
@@ -83,5 +130,205 @@
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@keyframes hero-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
+
+/* ---------- Vela del hero con llama en CSS ---------- */
+/* --f: intensidad de la llama (la anima useFlameFlicker en el escenario). */
+
+.hero-scene-glow {
+  position: absolute;
+  left: 50%;
+  top: 36%; /* se ajusta inline a la altura de la llama de cada vela */
+  width: 95%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 176 84 / .22), rgb(255 150 60 / .08) 45%, transparent);
+  opacity: calc(var(--f, 1) * .9);
+  pointer-events: none;
+}
+
+/* Variables por vela (las define CandleWithFlame): --candle-aspect, --flame-x,
+   --flame-bottom, --flame-w, --flame-h, --wick-bottom, --wick-h */
+.hero-candle {
+  position: relative;
+  aspect-ratio: var(--candle-aspect, 682 / 900);
+}
+
+.hero-candle__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / .45));
+}
+
+/* halo de luz detrás de la vela */
+.hero-candle__halo {
+  position: absolute;
+  left: var(--flame-x, 50%);
+  top: calc(100% - var(--flame-bottom, 80%) - var(--flame-h, 28%) * .5);
+  width: 150%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 185 90 / .32), rgb(255 150 60 / .1) 40%, transparent);
+  opacity: calc(var(--f, 1) * .95);
+  scale: calc(.94 + var(--f, 1) * .06);
+  pointer-events: none;
+}
+
+/* reflejo de la llama en el vidrio */
+.hero-candle__glass {
+  position: absolute;
+  left: 50.15%;
+  top: 11%;
+  width: 96%;
+  height: 16%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 200 130 / .24), transparent);
+  mix-blend-mode: screen;
+  opacity: var(--f, 1);
+  pointer-events: none;
+}
+
+/* luz cálida sobre la superficie de la cera */
+.hero-candle__wax {
+  position: absolute;
+  left: 50.15%;
+  top: 19.5%;
+  width: 78%;
+  height: 13%;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(255 196 120 / .6), rgb(255 170 90 / .2) 60%, transparent);
+  mix-blend-mode: screen;
+  opacity: calc(var(--f, 1) * .9);
+  pointer-events: none;
+}
+
+/* mecha dibujada (para velas cuya foto no la trae) */
+.hero-candle__wick {
+  position: absolute;
+  left: var(--flame-x, 50%);
+  bottom: var(--wick-bottom);
+  width: 1.3%;
+  min-width: 1px;
+  height: var(--wick-h);
+  translate: -50% 0;
+  border-radius: 1px 1px 0 0;
+  background: linear-gradient(#2a1208, #4a2a1c 70%, #6b4636);
+}
+
+/* la llama: la base queda apoyada en la punta de la mecha */
+.hero-candle__flame {
+  position: absolute;
+  left: var(--flame-x, 50%);
+  bottom: var(--flame-bottom, 80%);
+  width: var(--flame-w, 14%);
+  height: var(--flame-h, 28%);
+  translate: -50% 0;
+  transform-origin: 50% 100%;
+  transform: scaleY(calc(.9 + var(--f, 1) * .12)) skewX(calc((var(--f, 1) - 1) * 14deg));
+  pointer-events: none;
+}
+
+.hero-candle__flame > * {
+  position: absolute;
+}
+
+/* resplandor alrededor de la llama */
+.hero-candle__aura {
+  inset: -18% -170% -22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse 45% 50% at 50% 60%, rgb(255 222 150 / .62), rgb(255 170 80 / .2) 55%, transparent 78%);
+  filter: blur(5px);
+  mix-blend-mode: screen;
+  opacity: calc(var(--f, 1) * .9);
+}
+
+/* cuerpo de la llama (SVG) */
+.hero-candle__body {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: blur(.5px) drop-shadow(0 0 8px rgb(255 205 120 / .85));
+  transform-origin: 50% 100%;
+  animation: hero-flame-sway 3.1s ease-in-out infinite;
+}
+
+/* base azulada */
+.hero-candle__blue {
+  left: 34%;
+  right: 34%;
+  bottom: 2%;
+  height: 8%;
+  border-radius: 50%;
+  background: radial-gradient(rgb(140 170 255 / .32), transparent 70%);
+  filter: blur(1px);
+}
+
+@keyframes hero-flame-sway {
+  0%, 100% { transform: skewX(0) scaleX(1); }
+  25% { transform: skewX(2.5deg) scaleX(.96); }
+  55% { transform: skewX(-2deg) scaleX(1.03); }
+  80% { transform: skewX(1deg) scaleX(.98); }
+}
+
+@keyframes hero-marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@keyframes hero-scatter-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--from-x), var(--from-y)) scale(.3) rotate(calc(var(--spin) * -4));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes hero-scatter-drift {
+  from { transform: translate(0, 0) rotate(0deg); }
+  to { transform: translate(var(--dx), var(--dy)) rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="hero-"],
+  [style*="hero-"] {
+    animation: none !important;
   }
 }

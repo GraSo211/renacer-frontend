@@ -8,11 +8,11 @@ export function SectionHeading({ eyebrow, title, description }: SectionHeadingPr
     return (
         <div className="flex flex-col items-center gap-3 text-center">
             {eyebrow && (
-                <span className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-600">{eyebrow}</span>
+                <span className="text-xs font-medium text-amber-300">{eyebrow}</span>
             )}
-            <h2 className="text-3xl 2xl:text-4xl font-bold text-brown-800">{title}</h2>
-            <span className="h-[3px] w-14 rounded-full bg-amber-400"></span>
-            {description && <p className="max-w-xl text-ink-soft">{description}</p>}
+            <h2 className="font-serif text-4xl text-white sm:text-5xl">{title}</h2>
+            <span className="h-px w-12 bg-amber-400"></span>
+            {description && <p className="max-w-xl text-ink-soft/80">{description}</p>}
         </div>
     );
 }

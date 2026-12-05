@@ -38,6 +38,21 @@
     opacity: 1;
 }
 
+.mySwiper2 .swiper-button-next,
+.mySwiper2 .swiper-button-prev {
+    width: 44px;
+    height: 44px;
+    border-radius: 9999px;
+    background: rgb(0 0 0 / 55%);
+    color: #fff;
+}
+
+.mySwiper2 .swiper-button-next::after,
+.mySwiper2 .swiper-button-prev::after {
+    font-size: 18px;
+    font-weight: 700;
+}
+
 .swiper-slide img {
     display: block;
     width: 100%;
