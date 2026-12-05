@@ -2,6 +2,13 @@
 
 import type { ProductFilters } from "@/types/product";
 
+// El backend espera el formato JPA (campo,dirección), no las claves de la UI.
+const backendSort: Record<string, string> = {
+    newest: "created_at,desc",
+    price_asc: "price,asc",
+    price_desc: "price,desc",
+};
+
 export const getProducts = async (filters: ProductFilters = {}) => {
     try {
         const params = new URLSearchParams();
@@ -10,7 +17,7 @@ export const getProducts = async (filters: ProductFilters = {}) => {
         if (filters.minPrice !== undefined) params.set("minPrice", String(filters.minPrice));
         if (filters.maxPrice !== undefined) params.set("maxPrice", String(filters.maxPrice));
         if (filters.fragranceId !== undefined) params.set("fragranceId", String(filters.fragranceId));
-        if (filters.sort) params.set("sort", filters.sort);
+        if (filters.sort) params.set("sort", backendSort[filters.sort] ?? filters.sort);
         if (filters.page !== undefined) params.set("page", String(filters.page));
         if (filters.size !== undefined) params.set("size", String(filters.size));
 

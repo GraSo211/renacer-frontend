@@ -1,6 +1,5 @@
 "use client";
 
-import { Dancing_Script, Montserrat } from "next/font/google";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -10,117 +9,91 @@ import { useCart } from "../../services/stores/cart";
 import { useWishlist } from "../../services/stores/wishlist";
 import { clsx } from "clsx";
 
-const roboto = Dancing_Script({
-    subsets: ["latin"],
-    weight: ["400"],
-});
-
-const monserrat = Montserrat({
-    subsets: ["latin"],
-    weight: ["400"],
-});
-
 export default function Header() {
     const pathName = usePathname();
-    const [scroll, setScroll] = useState<boolean>(false);
+    const [scroll, setScroll] = useState(false);
     const openSideMenu = useSideMenu((state) => state.openSideMenu);
-
     const totalItems = useCart((state) => state.getTotalProducts());
     const wishlistCount = useWishlist((state) => state.count());
     const [loaded, setLoaded] = useState(false);
+    const isHome = pathName === "/";
+
+    useEffect(() => setLoaded(true), []);
 
     useEffect(() => {
-        setLoaded(true);
-    }, []);
-
-    useEffect(() => {
-        const scrolled = () => {
-            setScroll(window.scrollY > 0);
-        };
-        window.addEventListener("scroll", scrolled);
+        const scrolled = () => setScroll(window.scrollY > 24);
+        scrolled();
+        window.addEventListener("scroll", scrolled, { passive: true });
         return () => window.removeEventListener("scroll", scrolled);
     }, []);
-
-    const isHome = pathName === "/";
-    const solid = !isHome || scroll;
 
     return (
         <header
             className={clsx(
-                "w-full z-50 md:h-28 top-0 transition-colors duration-300",
-                isHome ? "fixed" : "sticky",
-                solid ? "bg-brown-800/95 shadow-soft" : "bg-gradient-to-b from-black/40 to-transparent"
+                "z-50 w-full transition-all duration-500",
+                isHome ? "fixed top-0" : "sticky top-0",
+                !isHome || scroll
+                    ? "border-b border-white/5 bg-[#090c0a]/90 shadow-soft backdrop-blur-xl"
+                    : "bg-transparent"
             )}
         >
-            <div className="w-full h-full flex flex-row items-center justify-around xl:justify-evenly">
-                <article className="flex items-center justify-center w-1/3">
-                    <Link
-                        href={"/"}
-                        aria-label="Renacer — ir a la página de inicio"
-                        className="rounded-full bg-amber-500/90 w-14 h-14 2xl:w-20 2xl:h-20 grid place-content-center text-white shadow-soft transition-transform hover:scale-105"
-                    >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" className="w-8 h-8 2xl:w-10 2xl:h-10" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                            <path d="M9 21h6v-9a1 1 0 0 0 -1 -1h-4a1 1 0 0 0 -1 1v9z" />
-                            <path d="M12 3l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z" />
-                            <path d="M12 10v3" />
-                        </svg>
-                    </Link>
-                </article>
+            <div
+                className={clsx(
+                    "mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:h-[88px]",
+                    !isHome && "lg:px-12",
+                    // en la home se alinea con el lienzo del hero (Carrousel)
+                    isHome && "lg:w-[min(100%,220svh)] lg:max-w-none lg:px-[calc(min(100vw,220svh)*0.051)]"
+                )}
+            >
+                <Link
+                    href="/"
+                    aria-label="Renacer — ir al inicio"
+                    className="font-serif text-[30px] leading-none text-white transition-colors hover:text-amber-200 sm:text-[34px]"
+                >
+                    Renacer
+                </Link>
 
-                <div className="w-1/3 text-center">
-                    <Link
-                        href={"/"}
-                        className={clsx(roboto.className, "flex flex-col text-center text-2xl xl:text-5xl 2xl:text-6xl leading-none")}
-                    >
-                        <span className="text-white drop-shadow-[1px_1px_0_rgba(0,0,0,0.5)]">Renacer</span>
-                        <span className={clsx(monserrat.className, "text-xs xl:text-base 2xl:text-lg text-amber-200 tracking-wide")}>
-                            Velas y Aromas
-                        </span>
-                    </Link>
-                </div>
+                <nav aria-label="Navegación principal" className="ml-auto mr-8 hidden items-center gap-8 lg:flex">
+                    <Link href="/" className="text-sm text-white/85 transition-colors hover:text-white">Inicio</Link>
+                    <Link href={isHome ? "#categorias" : "/#categorias"} className="text-sm text-white/70 transition-colors hover:text-white">Colecciones</Link>
+                    <Link href="/productos" className="text-sm text-white/70 transition-colors hover:text-white">Tienda</Link>
+                    <a href="mailto:renacervelasyaromas@gmail.com" className="text-sm text-white/70 transition-colors hover:text-white">Contacto</a>
+                </nav>
 
-                <div className="w-1/3 flex justify-end gap-3 pr-6 items-center">
+                <div className="flex items-center gap-1 sm:gap-2">
                     <Link
-                        href={"/favoritos"}
+                        href="/favoritos"
                         aria-label={loaded && wishlistCount > 0 ? `Favoritos, ${wishlistCount} productos` : "Mis favoritos"}
-                        className="relative grid h-12 w-12 place-content-center rounded-full text-white hover:bg-white/10 transition-colors"
+                        className="relative grid h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     >
-                        <IoHeartOutline size={30} aria-hidden="true" />
+                        <IoHeartOutline size={23} aria-hidden="true" />
                         {loaded && wishlistCount > 0 && (
-                            <span
-                                aria-hidden="true"
-                                className="absolute -top-0.5 -right-0.5 grid h-6 min-w-6 place-content-center rounded-full bg-terracotta-500 px-1 text-xs font-bold text-white"
-                            >
+                            <span aria-hidden="true" className="absolute right-0 top-0 grid h-5 min-w-5 place-content-center rounded-full bg-amber-400 px-1 text-[10px] font-semibold text-[#111]">
                                 {wishlistCount}
                             </span>
                         )}
                     </Link>
-
                     <Link
-                        href={"/cart"}
+                        href="/cart"
                         aria-label={loaded && totalItems > 0 ? `Carrito, ${totalItems} productos` : "Carrito de compras"}
-                        className="relative grid h-12 w-12 place-content-center rounded-full text-white hover:bg-white/10 transition-colors"
+                        className="relative grid h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     >
-                        <IoCartOutline size={32} aria-hidden="true" />
+                        <IoCartOutline size={25} aria-hidden="true" />
                         {loaded && totalItems > 0 && (
-                            <span
-                                aria-hidden="true"
-                                className="absolute -top-0.5 -right-0.5 grid h-6 min-w-6 place-content-center rounded-full bg-amber-500 px-1 text-xs font-bold text-white"
-                            >
+                            <span aria-hidden="true" className="absolute right-0 top-0 grid h-5 min-w-5 place-content-center rounded-full bg-amber-400 px-1 text-[10px] font-semibold text-[#111]">
                                 {totalItems}
                             </span>
                         )}
                     </Link>
-
                     <button
                         type="button"
                         onClick={() => openSideMenu()}
                         aria-label="Abrir menú de navegación"
                         aria-haspopup="dialog"
-                        className="grid h-12 w-12 place-content-center rounded-full text-white hover:bg-white/10 transition-colors"
+                        className="ml-1 grid h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" className="h-8 w-8" aria-hidden="true">
-                            <path d="M4 6h16M4 12h16M4 18h16" />
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="h-6 w-6" aria-hidden="true">
+                            <path d="M4 7h16M4 12h16M4 17h16" />
                         </svg>
                     </button>
                 </div>

@@ -25,23 +25,23 @@ const testimonios = [
 
 export function Testimonials() {
     return (
-        <section className="w-full bg-cream-100 py-16">
+        <section className="w-full border-y border-white/5 bg-cream-100 py-16">
             <div className="mx-auto max-w-6xl px-4">
                 <div className="mb-10 flex flex-col items-center gap-3 text-center">
-                    <span className="text-xs font-semibold uppercase tracking-[0.3em] text-amber-600">Testimonios</span>
-                    <h2 className="text-3xl 2xl:text-4xl font-bold text-brown-800">Lo que dicen nuestros clientes</h2>
-                    <span className="h-[3px] w-14 rounded-full bg-amber-400"></span>
+                    <span className="text-xs font-medium text-amber-300">Testimonios</span>
+                    <h2 className="font-serif text-4xl text-white sm:text-5xl">Lo que dicen nuestros clientes</h2>
+                    <span className="h-px w-12 bg-amber-400"></span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     {testimonios.map((t) => (
-                        <figure key={t.nombre} className="flex flex-col gap-3 rounded-card border border-cream-200 bg-white p-6 shadow-soft">
+                        <figure key={t.nombre} className="flex flex-col gap-3 rounded-card border border-white/10 bg-white/[0.035] p-6 shadow-soft">
                             <div className="flex gap-0.5 text-amber-400" aria-label="5 de 5 estrellas">
                                 {Array.from({ length: 5 }).map((_, i) => (
                                     <IoStar key={i} aria-hidden="true" />
                                 ))}
                             </div>
-                            <blockquote className="text-sm leading-relaxed text-ink-soft">&quot;{t.texto}&quot;</blockquote>
+                            <blockquote className="text-sm leading-relaxed text-ink-soft/85">&quot;{t.texto}&quot;</blockquote>
                             <figcaption className="mt-auto pt-2">
                                 <p className="font-semibold text-ink">{t.nombre}</p>
                                 <p className="text-xs text-ink-soft/70">{t.ciudad}</p>

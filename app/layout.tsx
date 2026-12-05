@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Montserrat } from "next/font/google";
+import { Montserrat, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import Header from "../components/layoutComponents/Header";
 import { SideBar } from "../components/layoutComponents/SideBar";
@@ -9,6 +9,13 @@ import { Analytics } from "@vercel/analytics/react"
 const montserrat = Montserrat({
     subsets: ["latin"],
     variable: "--font-montserrat",
+    display: "swap",
+});
+const playfair = Playfair_Display({
+    subsets: ["latin"],
+    weight: ["400", "500", "600"],
+    style: ["normal", "italic"],
+    variable: "--font-playfair",
     display: "swap",
 });
 export const metadata: Metadata = {
@@ -36,7 +43,7 @@ export default async function RootLayout({
     children: React.ReactNode;
 }>) {
     return (
-        <html lang="es" className={montserrat.className}>
+        <html lang="es" className={`${montserrat.variable} ${playfair.variable}`}>
             <body className="z-50 antialiased flex min-h-dvh flex-col">
                 <Provider>
                     <Header />

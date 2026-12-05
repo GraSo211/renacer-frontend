@@ -9,7 +9,7 @@ export async function FeaturedProducts() {
     if (!products || products.length === 0) return null;
 
     return (
-        <section className="w-full px-4 py-16">
+            <section className="w-full px-4 py-16 sm:py-20">
             <div className="mx-auto max-w-6xl">
                 <SectionHeading
                     eyebrow="Destacados"

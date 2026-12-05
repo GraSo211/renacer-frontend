@@ -3,15 +3,15 @@ import Link from "next/link";
 
 export default function Footer() {
     return (
-        <footer className="relative mt-auto w-full bg-brown-800 text-cream-100">
+        <footer className="relative mt-auto w-full border-t border-white/10 bg-[#090c0a] text-white">
             {/* Línea decorativa superior */}
             <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
 
             <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-12">
                 {/* Marca */}
                 <div className="flex flex-col items-center gap-2 text-center">
-                    <span className="text-3xl text-amber-200">Renacer</span>
-                    <span className="text-xs uppercase tracking-[0.3em] text-cream-200/70">Velas y Aromas</span>
+                    <span className="font-serif text-4xl text-amber-100">Renacer</span>
+                    <span className="text-xs text-white/60">Velas y Aromas</span>
                 </div>
 
                 {/* Redes sociales */}
@@ -38,13 +38,13 @@ export default function Footer() {
 
                 {/* Navegación */}
                 <nav aria-label="Navegación del pie de página" className="flex flex-row flex-wrap justify-center gap-x-10 gap-y-3 text-center">
-                    <Link className="text-sm font-medium text-cream-100 transition-colors hover:text-amber-300" href="/">
+                    <Link className="text-sm font-medium text-white transition-colors hover:text-amber-300" href="/">
                         Inicio
                     </Link>
-                    <Link className="text-sm font-medium text-cream-100 transition-colors hover:text-amber-300" href="/productos">
+                    <Link className="text-sm font-medium text-white transition-colors hover:text-amber-300" href="/productos">
                         Productos
                     </Link>
-                    <Link className="text-sm font-medium text-cream-100 transition-colors hover:text-amber-300" href="/aromas">
+                    <Link className="text-sm font-medium text-white transition-colors hover:text-amber-300" href="/aromas">
                         Aromas
                     </Link>
                 </nav>
@@ -56,11 +56,11 @@ export default function Footer() {
                 <div className="flex flex-col items-center gap-2 text-center">
                     <a
                         href="mailto:renacervelasyaromas@gmail.com"
-                        className="text-sm text-cream-200/80 transition-colors hover:text-amber-300"
+                        className="text-sm text-white/70 transition-colors hover:text-amber-300"
                     >
                         renacervelasyaromas@gmail.com
                     </a>
-                    <p className="text-xs text-cream-200/60">© Copyright RENACER - Velas y Aromas - 2024</p>
+                    <p className="text-xs text-white/50">© Copyright RENACER - Velas y Aromas - 2024</p>
                 </div>
             </div>
         </footer>
