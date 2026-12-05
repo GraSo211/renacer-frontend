@@ -5,7 +5,6 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSideMenu } from "../../services/stores/sideMenu";
 import { IoCartOutline, IoHeartOutline, IoSearchOutline } from "react-icons/io5";
-import { CATEGORIES } from "@/data/categories";
 import { useCart } from "../../services/stores/cart";
 import { useWishlist } from "../../services/stores/wishlist";
 import { clsx } from "clsx";
@@ -13,8 +12,6 @@ import { clsx } from "clsx";
 const navLinks = [
     { href: "/", label: "Inicio" },
     { href: "/productos", label: "Tienda" },
-    ...CATEGORIES.map((c) => ({ href: `/productos/${c.slug}`, label: c.title })),
-    { href: "/aromas", label: "Aromas" },
 ];
 
 export default function Header() {
@@ -45,14 +42,8 @@ export default function Header() {
                     : "bg-transparent"
             )}
         >
-            <div
-                className={clsx(
-                    "mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:h-[88px]",
-                    !isHome && "lg:px-12",
-                    // en la home se alinea con el lienzo del hero (Carrousel)
-                    isHome && "wide:w-[min(100%,220svh)] wide:max-w-none wide:px-[calc(min(100vw,220svh)*0.051)]"
-                )}
-            >
+            {/* mismo contenedor en todas las páginas (alineado con el lienzo del hero) para que el contenido no se reacomode al navegar */}
+            <div className="mx-auto flex h-[76px] max-w-[1600px] items-center justify-between px-5 sm:px-8 lg:h-[88px] wide:w-[min(100%,220svh)] wide:max-w-none wide:px-[calc(min(100vw,220svh)*0.051)]">
                 <Link
                     href="/"
                     aria-label="Renacer — ir al inicio"
@@ -118,7 +109,7 @@ export default function Header() {
                         onClick={() => openSideMenu()}
                         aria-label="Abrir menú de navegación"
                         aria-haspopup="dialog"
-                        className="ml-1 grid h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                        className="ml-1 grid h-11 w-11 place-content-center lg:hidden rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
                     >
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" className="h-6 w-6" aria-hidden="true">
                             <path d="M4 7h16M4 12h16M4 17h16" />
