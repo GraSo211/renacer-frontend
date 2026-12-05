@@ -1,14 +1,15 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useRef } from "react";
-import { useRouter } from "next/navigation";
-import { IoCartOutline, IoCloseOutline, IoHeartOutline, IoHomeOutline, IoLogInOutline, IoLogOutOutline, IoPersonOutline, IoSearchOutline, IoTicketOutline } from "react-icons/io5";
+import { IoCartOutline, IoCloseOutline, IoHeartOutline, IoHomeOutline, IoLogInOutline, IoLogOutOutline, IoPersonOutline, IoTicketOutline } from "react-icons/io5";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
 import { useSideMenu } from "../../services/stores/sideMenu";
 import { signOut, useSession } from "next-auth/react";
 import { clsx } from "clsx";
 import { FaUsers } from "react-icons/fa6";
+import { SearchForm } from "@/components/catalogComponents/SearchForm";
+import { CATEGORIES } from "@/data/categories";
 
 const linkBase =
     "flex items-center gap-3 rounded-xl px-4 py-3 text-lg text-ink transition-colors hover:bg-cream-200 focus-visible:outline-3 focus-visible:outline-amber-400";
@@ -23,16 +24,6 @@ export const SideBar = () => {
 
     const navRef = useRef<HTMLElement>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
-    const router = useRouter();
-
-    const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
-        e.preventDefault();
-        const form = new FormData(e.currentTarget);
-        const q = String(form.get("q") ?? "").trim();
-        if (!q) return;
-        closeMenu();
-        router.push(`/buscar?q=${encodeURIComponent(q)}`);
-    };
 
     const handleExit = () => {
         signOut();
@@ -119,19 +110,7 @@ export const SideBar = () => {
                     <IoCloseOutline size={34} aria-hidden="true" />
                 </button>
 
-                <form onSubmit={handleSearch} className="relative mt-14" role="search">
-                    <label htmlFor="sidebar-search" className="sr-only">
-                        Buscar productos
-                    </label>
-                    <IoSearchOutline size={20} className="absolute top-1/2 left-4 -translate-y-1/2 text-ink-soft" aria-hidden="true" />
-                    <input
-                        id="sidebar-search"
-                        name="q"
-                        type="search"
-                        placeholder="Buscar productos..."
-                        className="w-full rounded-full bg-cream-100 py-3 pl-11 pr-4 border border-cream-300 text-ink placeholder:text-ink-soft/60 focus-visible:outline-3 focus-visible:outline-amber-400"
-                    />
-                </form>
+                <SearchForm id="sidebar-search" className="mt-14" onSearch={() => closeMenu()} />
 
                 {isAdmin && (
                     <>
@@ -189,8 +168,21 @@ export const SideBar = () => {
                 </Link>
                 <Link href={"/productos"} className={linkBase} onClick={() => closeMenu()}>
                     <GiCandleHolder size={28} aria-hidden="true" />
-                    <span>Productos</span>
+                    <span>Tienda</span>
                 </Link>
+                <ul aria-label="Categorías" className="mb-1 ml-[3.25rem] flex flex-col border-l border-cream-300">
+                    {CATEGORIES.map((c) => (
+                        <li key={c.slug}>
+                            <Link
+                                href={`/productos/${c.slug}`}
+                                onClick={() => closeMenu()}
+                                className="block rounded-r-xl px-4 py-2.5 text-base text-ink-soft transition-colors hover:bg-cream-200 hover:text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
+                            >
+                                {c.title}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
                 <Link href={"/aromas"} className={linkBase} onClick={() => closeMenu()}>
                     <BiSolidSprayCan size={28} aria-hidden="true" />
                     <span>Aromas</span>

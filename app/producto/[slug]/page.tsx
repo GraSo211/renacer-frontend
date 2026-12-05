@@ -1,5 +1,6 @@
 export const revalidate = 10;
 
+import Link from "next/link";
 import type { Product } from "@/types/product";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Badge } from "@/components/ui/Badge";
@@ -18,6 +19,7 @@ import { Metadata } from "next";
 import { getFragrances } from "@/actions/fragrances/getFragrances";
 import { getProductBySlug } from "@/actions/products/getProductBySlug";
 import { formatPrice } from "@/services/formatPrice";
+import { getCategoryByValue } from "@/data/categories";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // read route params
@@ -57,6 +59,7 @@ export default async function Page({ params }: Props) {
     const product: Product = res.product;
 
     const aromas = await getFragrances();
+    const category = getCategoryByValue(product.category);
 
     return (
         <div className="flex-1 bg-cream-50 text-ink">
@@ -66,6 +69,7 @@ export default async function Page({ params }: Props) {
                     items={[
                         { label: "Inicio", href: "/" },
                         { label: "Productos", href: "/productos" },
+                        ...(category ? [{ label: category.title, href: `/productos/${category.slug}` }] : []),
                         { label: product.name },
                     ]}
                 />
@@ -84,9 +88,16 @@ export default async function Page({ params }: Props) {
                 {/* Titulo */}
                 <div className="flex items-start justify-between gap-3">
                     <div>
-                        <span className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-amber-300">
-                            {product.category === "MOLDE" ? "Molde" : "Envase"}
-                        </span>
+                        {category ? (
+                            <Link
+                                href={`/productos/${category.slug}`}
+                                className="mb-2 inline-block text-xs font-medium uppercase tracking-[0.18em] text-amber-300 underline-offset-4 hover:underline"
+                            >
+                                {category.title}
+                            </Link>
+                        ) : (
+                            <span className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-amber-300">{product.category}</span>
+                        )}
                         <h1 className="font-serif text-3xl leading-tight text-ink">{product.name}</h1>
                     </div>
                     <WishlistButton productId={product.id} productName={product.name} />

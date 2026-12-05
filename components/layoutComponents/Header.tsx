@@ -4,10 +4,18 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSideMenu } from "../../services/stores/sideMenu";
-import { IoCartOutline, IoHeartOutline } from "react-icons/io5";
+import { IoCartOutline, IoHeartOutline, IoSearchOutline } from "react-icons/io5";
+import { CATEGORIES } from "@/data/categories";
 import { useCart } from "../../services/stores/cart";
 import { useWishlist } from "../../services/stores/wishlist";
 import { clsx } from "clsx";
+
+const navLinks = [
+    { href: "/", label: "Inicio" },
+    { href: "/productos", label: "Tienda" },
+    ...CATEGORIES.map((c) => ({ href: `/productos/${c.slug}`, label: c.title })),
+    { href: "/aromas", label: "Aromas" },
+];
 
 export default function Header() {
     const pathName = usePathname();
@@ -53,14 +61,34 @@ export default function Header() {
                     Renacer
                 </Link>
 
-                <nav aria-label="Navegación principal" className="ml-auto mr-8 hidden items-center gap-8 lg:flex">
-                    <Link href="/" className="text-sm text-white/85 transition-colors hover:text-white">Inicio</Link>
-                    <Link href="/aromas" className="text-sm text-white/70 transition-colors hover:text-white">Aromas</Link>
-                    <Link href="/productos" className="text-sm text-white/70 transition-colors hover:text-white">Tienda</Link>
+                <nav aria-label="Navegación principal" className="ml-auto mr-6 hidden items-center gap-7 lg:flex">
+                    {navLinks.map((link) => {
+                        const active = link.href === "/" ? pathName === "/" : pathName === link.href;
+                        return (
+                            <Link
+                                key={link.href}
+                                href={link.href}
+                                aria-current={active ? "page" : undefined}
+                                className={clsx(
+                                    "text-sm transition-colors hover:text-white",
+                                    active ? "text-white underline decoration-amber-400 underline-offset-8" : "text-white/70"
+                                )}
+                            >
+                                {link.label}
+                            </Link>
+                        );
+                    })}
                     <a href="mailto:renacervelasyaromas@gmail.com" className="text-sm text-white/70 transition-colors hover:text-white">Contacto</a>
                 </nav>
 
                 <div className="flex items-center gap-1 sm:gap-2">
+                    <Link
+                        href="/buscar"
+                        aria-label="Buscar productos"
+                        className="grid h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white"
+                    >
+                        <IoSearchOutline size={23} aria-hidden="true" />
+                    </Link>
                     <Link
                         href="/favoritos"
                         aria-label={loaded && wishlistCount > 0 ? `Favoritos, ${wishlistCount} productos` : "Mis favoritos"}

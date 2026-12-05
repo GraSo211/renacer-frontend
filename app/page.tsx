@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Carrousel from "../components/homeComponents/Carrousel";
 import { BrandPromise } from "../components/homeComponents/BrandPromise";
+import { Categories } from "../components/homeComponents/Categories";
 import { Intentions } from "../components/homeComponents/Intentions";
 import { FeaturedProducts } from "../components/homeComponents/FeaturedProducts";
 import { CustomCandleInvite } from "../components/homeComponents/CustomCandleInvite";
@@ -34,6 +35,7 @@ export default async function Home() {
             <BrandPromise />
 
             <div className="dawn-theme bg-[#f6efe4] text-[#2b211a]">
+                <Categories />
                 <Intentions />
                 <FeaturedProducts />
             </div>
