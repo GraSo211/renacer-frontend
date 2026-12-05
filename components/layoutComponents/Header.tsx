@@ -55,7 +55,7 @@ export default function Header() {
 
                 <nav aria-label="Navegación principal" className="ml-auto mr-8 hidden items-center gap-8 lg:flex">
                     <Link href="/" className="text-sm text-white/85 transition-colors hover:text-white">Inicio</Link>
-                    <Link href={isHome ? "#categorias" : "/#categorias"} className="text-sm text-white/70 transition-colors hover:text-white">Colecciones</Link>
+                    <Link href="/aromas" className="text-sm text-white/70 transition-colors hover:text-white">Aromas</Link>
                     <Link href="/productos" className="text-sm text-white/70 transition-colors hover:text-white">Tienda</Link>
                     <a href="mailto:renacervelasyaromas@gmail.com" className="text-sm text-white/70 transition-colors hover:text-white">Contacto</a>
                 </nav>

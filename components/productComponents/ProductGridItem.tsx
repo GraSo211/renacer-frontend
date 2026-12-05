@@ -86,7 +86,7 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                     {hasSale ? (
                         <>
                             <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(displayPrice)}</span>
-                            <span className={`text-sm line-through ${light ? "text-[#2b211a]/50" : "text-ink-soft/60"}`}>{formatPrice(product.price)}</span>
+                            <span className={`text-sm line-through ${light ? "text-[#2b211a]/70" : "text-ink-soft/60"}`}>{formatPrice(product.price)}</span>
                         </>
                     ) : (
                         <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(product.price)}</span>

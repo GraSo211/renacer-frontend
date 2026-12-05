@@ -23,6 +23,7 @@ export const createFragrance = async (fragrance: FormData) => {
 
         const data = await response.json();
 
+        revalidatePath("/");
         revalidatePath("/aromas");
         revalidatePath("/admin/aromas");
 

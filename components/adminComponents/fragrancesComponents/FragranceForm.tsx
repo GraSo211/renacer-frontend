@@ -97,7 +97,7 @@ export const FragranceForm = ({ fragrance }: Props) => {
                 <Field
                     label="Intención (opcional)"
                     htmlFor="intention"
-                    hint="Se muestra en la portada, en «¿Qué querés atraer hoy?», solo si el aroma tiene productos."
+                    hint="Se muestra en la portada, en «¿Qué querés atraer hoy?», solo si el aroma tiene productos. Usá una frase corta (hasta unos 40 caracteres) para que se vea completa en el celular."
                 >
                     <Input id="intention" maxLength={120} placeholder="Calma · para volver a vos" {...register("intention")} />
                 </Field>

@@ -30,7 +30,7 @@ export function Testimonials() {
                                 “
                             </span>
                             <blockquote className="-mt-4 font-serif text-lg leading-relaxed text-[#2b211a]">{t.texto}</blockquote>
-                            <figcaption className="mt-auto text-sm text-[#2b211a]/60">— {t.firma}</figcaption>
+                            <figcaption className="mt-auto text-sm text-[#2b211a]/75">— {t.firma}</figcaption>
                         </figure>
                     ))}
                 </div>

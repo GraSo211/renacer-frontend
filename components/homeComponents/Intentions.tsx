@@ -16,12 +16,12 @@ export async function Intentions() {
                     <p className="max-w-xl text-[#2b211a]/70">Cada aroma tiene un propósito. Elegí el tuyo y encendé tu intención.</p>
                 </div>
 
-                <ul className="grid grid-cols-2 gap-4 sm:gap-6 md:grid-cols-3">
+                <ul className="flex flex-wrap justify-center gap-4 sm:gap-6">
                     {intentions.map((f) => (
-                        <li key={f.id}>
+                        <li key={f.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc((100%-3rem)/3)]">
                             <Link
                                 href={`/productos?fragranceId=${f.id}`}
-                                className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-[#1a1512] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                                className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-[#1a1512] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f]"
                             >
                                 <Image
                                     src={f.image}

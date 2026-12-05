@@ -37,7 +37,7 @@ export async function FeaturedProducts() {
                 <div className="mt-12 text-center">
                     <Link
                         href="/productos"
-                        className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#2b211a]/60 px-8 font-medium text-[#2b211a] transition-colors hover:bg-[#2b211a] hover:text-[#f6efe4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                        className="inline-flex min-h-12 items-center justify-center rounded-full border border-[#2b211a]/60 px-8 font-medium text-[#2b211a] transition-colors hover:bg-[#2b211a] hover:text-[#f6efe4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f]"
                     >
                         Ver toda la tienda
                     </Link>

@@ -24,6 +24,7 @@ export const updateFragrance = async (id:number,fragrance:FormData)=>{
 
         const data = await response.json();
 
+        revalidatePath("/")
         revalidatePath("/aromas")
         revalidatePath("/admin/aromas")
         return{
