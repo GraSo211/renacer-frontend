@@ -355,15 +355,15 @@ export default function Carrousel() {
               En pantallas bajas (p. ej. 1366×768 con la barra del navegador) el lienzo se
               estira a lo ancho hasta ~20:9 en vez de achicarse, y la vela escala por alto.
             */}
-            <div className="relative flex flex-1 flex-col px-6 pb-12 pt-[96px] sm:px-10 lg:absolute lg:left-1/2 lg:top-1/2 lg:block lg:h-[min(56.25vw,100svh)] lg:w-[min(100%,220svh)] lg:-translate-x-1/2 lg:-translate-y-1/2 lg:p-0 lg:@container">
+            <div className="relative flex flex-1 flex-col px-6 pb-12 pt-[96px] sm:px-10 tablet:grid tablet:grid-cols-2 tablet:content-center tablet:items-start tablet:gap-x-12 tablet:px-12 tablet:pt-[110px] wide:absolute wide:left-1/2 wide:top-1/2 wide:block wide:h-[min(56.25vw,100svh)] wide:w-[min(100%,220svh)] wide:-translate-x-1/2 wide:-translate-y-1/2 wide:p-0 wide:@container">
                 {/* Texto gigante en movimiento (ocupa todo el ancho de la ventana) */}
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-[14svh] -z-[5] overflow-hidden lg:left-[calc(50%-50vw)] lg:right-auto lg:top-[13.2%] lg:w-screen"
+                    className="pointer-events-none absolute inset-x-0 top-[14svh] -z-[5] overflow-hidden wide:left-[calc(50%-50vw)] wide:right-auto wide:top-[13.2%] wide:w-screen"
                 >
                     <div
                         key={`marquee-${slide.id}`}
-                        className="flex w-max animate-[hero-fade_1s_ease-out_both] whitespace-nowrap font-serif text-[clamp(7rem,24vw,11rem)] leading-[1] text-[var(--hero-marquee)] lg:origin-left lg:scale-x-[.86] lg:text-[17cqw]"
+                        className="flex w-max animate-[hero-fade_1s_ease-out_both] whitespace-nowrap font-serif text-[clamp(7rem,24vw,11rem)] leading-[1] text-[var(--hero-marquee)] wide:origin-left wide:scale-x-[.86] wide:text-[17cqw]"
                     >
                         <div className="flex [animation:hero-marquee_40s_linear_infinite]">
                             {Array.from({ length: 4 }, (_, i) => (
@@ -379,7 +379,7 @@ export default function Carrousel() {
                 <div
                     ref={stageRef}
                     aria-hidden="true"
-                    className="relative order-1 mx-auto mt-[6svh] aspect-[560/600] @container w-[min(88vw,420px)] lg:absolute lg:left-1/2 lg:top-[13.9%] lg:mx-0 lg:mt-0 lg:h-[83.3%] lg:w-auto lg:-translate-x-1/2"
+                    className="relative order-1 mx-auto mt-[6svh] aspect-[560/600] @container w-[min(88vw,420px)] tablet:col-span-2 tablet:mt-[2svh] tablet:w-[min(62vw,540px)] wide:absolute wide:left-1/2 wide:top-[13.9%] wide:mx-0 wide:mt-0 wide:h-[83.3%] wide:w-auto wide:-translate-x-1/2"
                 >
                     {/* luz ambiente de la llama sobre la escena (sigue el parpadeo) */}
                     <div className="hero-scene-glow" style={{ top: `${geometry.flameY}%` }} />
@@ -405,35 +405,35 @@ export default function Carrousel() {
                 <div
                     key={`copy-${slide.id}`}
                     aria-live="polite"
-                    className="order-2 mt-2 max-w-[400px] animate-[hero-arrive_.7s_ease-out_both] lg:absolute lg:left-[5.1%] lg:top-[41.2%] lg:mt-0 lg:max-w-none"
+                    className="order-2 mt-2 max-w-[400px] tablet:mt-4 animate-[hero-arrive_.7s_ease-out_both] wide:absolute wide:left-[5.1%] wide:top-[41.2%] wide:mt-0 wide:max-w-none"
                 >
-                    <h1 className="font-serif text-[clamp(2rem,9vw,2.6rem)] leading-[1.18] text-[var(--hero-title)] transition-colors duration-700 lg:text-[3.25cqw]">
-                        <span className="block lg:whitespace-nowrap">{slide.title[0]}</span>
-                        <span className="block lg:whitespace-nowrap">{slide.title[1]}</span>
+                    <h1 className="font-serif text-[clamp(2rem,9vw,2.6rem)] leading-[1.18] tablet:text-[clamp(2rem,4.2vw,2.6rem)] text-[var(--hero-title)] transition-colors duration-700 wide:text-[3.25cqw]">
+                        <span className="block wide:whitespace-nowrap">{slide.title[0]}</span>
+                        <span className="block wide:whitespace-nowrap">{slide.title[1]}</span>
                     </h1>
-                    <p className="mt-5 max-w-[330px] text-[13px] leading-[1.75] text-[var(--hero-text)] sm:text-sm lg:mt-[2.3cqw] lg:max-w-[28cqw] lg:text-[max(12px,1cqw)]">
+                    <p className="mt-5 max-w-[330px] text-[13px] leading-[1.75] text-[var(--hero-text)] sm:text-sm wide:mt-[2.3cqw] wide:max-w-[28cqw] wide:text-[max(12px,1cqw)]">
                         {slide.description}
                     </p>
                     <Link
                         href={slide.href}
-                        className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--hero-button-border)] px-9 text-[13px] font-medium text-[var(--hero-title)] transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#111] lg:mt-[2.6cqw] lg:h-[3.9cqw] lg:min-h-10 lg:w-[13.9cqw] lg:min-w-[150px] lg:px-0 lg:text-[max(12px,1.02cqw)]"
+                        className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--hero-button-border)] px-9 text-[13px] font-medium text-[var(--hero-title)] transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#111] wide:mt-[2.6cqw] wide:h-[3.9cqw] wide:min-h-10 wide:w-[13.9cqw] wide:min-w-[150px] wide:px-0 wide:text-[max(12px,1.02cqw)]"
                     >
                         Descubrir Aroma
                     </Link>
                 </div>
 
                 {/* Columna derecha: detalle + selector */}
-                <div className="relative z-30 order-3 mt-10 w-full max-w-[420px] lg:absolute lg:left-[65.6%] lg:top-[44.3%] lg:mt-0 lg:w-[29.4%] lg:max-w-none">
+                <div className="relative z-30 order-3 mt-10 w-full max-w-[420px] tablet:mt-6 tablet:justify-self-end wide:absolute wide:left-[65.6%] wide:top-[44.3%] wide:mt-0 wide:w-[29.4%] wide:max-w-none">
                     <div key={`detail-${slide.id}`} className="animate-[hero-arrive_.7s_ease-out_both]">
-                        <p className="font-serif text-[clamp(1.4rem,6vw,1.7rem)] italic leading-tight text-[var(--hero-title)] lg:text-[2.05cqw]">
+                        <p className="font-serif text-[clamp(1.4rem,6vw,1.7rem)] italic leading-tight text-[var(--hero-title)] wide:text-[2.05cqw]">
                             {slide.tagline}
                         </p>
-                        <p className="mt-3 max-w-[300px] text-[13px] leading-[1.65] text-[var(--hero-muted)] lg:mt-[1.6cqw] lg:max-w-[21cqw] lg:text-[max(12px,1.02cqw)]">
+                        <p className="mt-3 max-w-[300px] text-[13px] leading-[1.65] text-[var(--hero-muted)] wide:mt-[1.6cqw] wide:max-w-[21cqw] wide:text-[max(12px,1.02cqw)]">
                             {slide.detail}
                         </p>
                     </div>
 
-                    <div role="tablist" aria-label="Elegí un aroma" className="mt-8 grid grid-cols-4 gap-3 lg:mt-[2.9cqw] lg:gap-[1cqw]">
+                    <div role="tablist" aria-label="Elegí un aroma" className="mt-8 grid grid-cols-4 gap-3 wide:mt-[2.9cqw] wide:gap-[1cqw]">
                         {slides.map((s, index) => {
                             const selected = index === active;
                             return (
@@ -444,7 +444,7 @@ export default function Carrousel() {
                                     aria-selected={selected}
                                     aria-label={`${s.title[0]} ${s.title[1]}`}
                                     onClick={() => setActive(index)}
-                                    className={`relative aspect-[84/116] overflow-hidden rounded-lg border transition-all duration-300 lg:rounded-[.7cqw] ${
+                                    className={`relative aspect-[84/116] overflow-hidden rounded-lg border transition-all duration-300 wide:rounded-[.7cqw] ${
                                         selected
                                             ? "border-[var(--hero-accent)] shadow-[0_0_18px_color-mix(in_srgb,var(--hero-accent)_35%,transparent)]"
                                             : "border-white/20 hover:border-white/50"
@@ -463,7 +463,7 @@ export default function Carrousel() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-6 right-6 z-30 hidden items-center gap-5 text-white/60 sm:flex lg:bottom-auto lg:left-[86%] lg:right-auto lg:top-[89.6%] lg:gap-[2.3cqw] [&_svg]:lg:h-[1.6cqw] [&_svg]:lg:w-[1.6cqw]">
+                <div className="absolute bottom-6 right-6 z-30 hidden items-center gap-5 text-white/60 sm:flex wide:bottom-auto wide:left-[86%] wide:right-auto wide:top-[89.6%] wide:gap-[2.3cqw] [&_svg]:wide:h-[1.6cqw] [&_svg]:wide:w-[1.6cqw]">
                     <a
                         href="https://instagram.com/renacer.velasyaromas"
                         target="_blank"
@@ -524,7 +524,7 @@ function IngredientImage({ item, index, originY, front = false }: { item: Ingred
 
     return (
         <div
-            className={`absolute -translate-x-1/2 -translate-y-1/2 ${front ? "z-20" : "z-0"} ${item.hideOnMobile ? "max-lg:hidden" : ""}`}
+            className={`absolute -translate-x-1/2 -translate-y-1/2 ${front ? "z-20" : "z-0"} ${item.hideOnMobile ? "max-md:hidden" : ""}`}
             style={{ left: `${item.x}%`, top: `${item.y}%`, width: `${item.w}%`, ...vars }}
         >
             {/* salen despedidos desde la vela hasta su posición */}

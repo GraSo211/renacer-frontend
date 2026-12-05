@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+/*
+  Hero de la home: el "lienzo" de escritorio (16:9) solo se usa en pantallas
+  anchas y horizontales. Las tablets en vertical (p. ej. 1024×1366) usan el
+  diseño apilado, que aprovecha la altura.
+*/
+@custom-variant wide (@media (width >= 64rem) and (min-aspect-ratio: 1/1));
+@custom-variant tablet (@media (width >= 48rem) and ((width < 64rem) or (max-aspect-ratio: 1/1)));
+
 @theme {
   --color-cream-50: #fdfaf5;
   --color-cream-100: #faf3e7;
