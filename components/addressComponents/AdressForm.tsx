@@ -43,7 +43,7 @@ interface Props {
 
 export default function AdressForm({}: Props) {
     const router = useRouter();
-    const { data: session } = useSession({ required: true });
+    useSession({ required: true });
 
     const setAddress = useAddressStore((state) => state.addAddress);
     const address = useAddressStore((state) => state.address);
@@ -69,9 +69,9 @@ export default function AdressForm({}: Props) {
 
         setAddress(restoAddressForm);
         if (recordarDireccion) {
-            setUserAddress(restoAddressForm, session!.user.id);
+            setUserAddress(restoAddressForm);
         } else {
-            deleteUserAddress(session!.user.id);
+            deleteUserAddress();
         }
 
         router.replace("/checkout");

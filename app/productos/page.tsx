@@ -7,6 +7,9 @@ import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { getProducts } from "@/actions/products/getProducts";
 import { getFragrances } from "@/actions/fragrances/getFragrances";
+import { CategoryTabs } from "@/components/catalogComponents/CategoryTabs";
+import { getCategoryByValue } from "@/data/categories";
+import Link from "next/link";
 
 export const revalidate = 3600;
 
@@ -51,12 +54,16 @@ export default async function Page({ searchParams }: Props) {
     const [res, fragrancesRes]: [Res, { ok: boolean; fragrances?: import("@/types/product").Fragrance[] }] = await Promise.all([getProducts(filters), getFragrances()]);
     const fragrances = fragrancesRes.fragrances ?? [];
 
+    const activeCategory = getCategoryByValue(filters.category);
+
     return (
         <div className="flex-1 bg-cream-50 text-ink">
         <main className="mx-auto w-full max-w-7xl px-4 py-8">
             <Breadcrumbs items={[{ label: "Inicio", href: "/" }, { label: "Productos" }]} />
 
-            <PageHeading eyebrow="Colección" title="Productos" />
+            <PageHeading eyebrow="Colección" title="Todos los productos" description="Velas hechas a mano con cera de soja. Filtrá por categoría, aroma o precio." />
+
+            <CategoryTabs active={activeCategory?.slug} />
 
             <div className="grid grid-cols-1 gap-8 lg:grid-cols-[260px_1fr]">
                 {/* Sidebar de filtros */}
@@ -66,8 +73,16 @@ export default async function Page({ searchParams }: Props) {
 
                 {/* Resultados */}
                 <div className="flex flex-col items-center">
-                    {!res.ok ? (
-                        <EmptyState title="No hay productos para mostrar" description="Probá ajustar los filtros de búsqueda." />
+                    {!res.ok || !res.products?.content?.length ? (
+                        <EmptyState
+                            title="No hay productos para mostrar"
+                            description="Probá ajustar los filtros o volver a ver todo el catálogo."
+                            action={
+                                <Link href="/productos" className="font-semibold text-amber-700 underline-offset-4 hover:underline">
+                                    Ver todos los productos
+                                </Link>
+                            }
+                        />
                     ) : (
                         <>
                             <p className="mb-4 w-full text-sm text-ink-soft">

@@ -21,7 +21,7 @@ export default function AdressInfo({ session }: Props) {
 
     useEffect(() => {
         const fetchAddress = async () => {
-            const res = await getAddress(session.user.id);
+            const res = await getAddress();
 
             if (!res.ok) {
                 setAddress(false);

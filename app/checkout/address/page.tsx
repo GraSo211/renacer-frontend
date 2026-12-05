@@ -13,7 +13,7 @@ export default async function page() {
         redirect("/auth/login")
     }
 
-    const userAddress = await getAddress(session.user.id);
+    const userAddress = await getAddress();
 
 
     return (

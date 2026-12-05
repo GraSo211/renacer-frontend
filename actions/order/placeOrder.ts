@@ -31,8 +31,7 @@ interface Product {
 
 export const placeOrder = async (products: ProductToOrder[], address: Address) => {
     const session = await auth();
-    const userId = session?.user.id;
-    if (!userId) {
+    if (!session?.user) {
         return {
             ok: false,
             message: "No hay sesion de usuario.",
@@ -74,7 +73,6 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
 
 
     const dataForOrder = {
-        user: userId,
         itemsInOrder: itemsInOrder,
         subTotal: subTotal,
         tax: tax,
@@ -93,9 +91,13 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         method: "POST",
         headers: {
             "Content-Type": "application/json",
+            Authorization: `Bearer ${session.user.jwt}`,
         },
         body: JSON.stringify(dataForOrder),
     });
+    if (!orderRes.ok) {
+        return { ok: false, message: "No se pudo crear el pedido." };
+    }
 
     const dataOrder = await orderRes.json();
 

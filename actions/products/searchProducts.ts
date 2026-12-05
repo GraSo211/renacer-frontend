@@ -13,7 +13,7 @@ export const searchProducts = async (q: string, page?: number, size?: number) =>
             `${process.env.BACKEND_URL}/api/products/search${queryString ? `?${queryString}` : ""}`
         );
 
-        if (response.status === 404) {
+        if (!response.ok) {
             return {
                 ok: false,
             };

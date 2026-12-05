@@ -1,5 +1,7 @@
 "use server";
 
+import { auth } from "@/auth.config";
+
 interface Address {
     nombre: string;
     apellido: string;
@@ -11,9 +13,14 @@ interface Address {
     telefono: string;
 }
 
-export const setUserAddress = async (address: Address, userId: string) => {
+export const setUserAddress = async (address: Address) => {
+    const session = await auth();
+    if (!session?.user) {
+        return { ok: false, message: "Debe estar autenticado." };
+    }
+
     try {
-        const newAddress = await createOrReplaceAddress(address, userId);
+        const newAddress = await createOrReplaceAddress(address, session.user.id, session.user.jwt);
         return {
             ok: true,
             address: newAddress,
@@ -27,54 +34,43 @@ export const setUserAddress = async (address: Address, userId: string) => {
     }
 };
 
-const createOrReplaceAddress = async (address: Address, userId: string) => {
-    try {
+const createOrReplaceAddress = async (address: Address, userId: string, jwt: string) => {
+    const headers = {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${jwt}`,
+    };
 
-        const response = await fetch(`${process.env.BACKEND_URL}/api/address/user/${userId}`);
+    const response = await fetch(`${process.env.BACKEND_URL}/api/address/user/${userId}`, { headers });
 
-        const existentAddress = await response.json();
+    // El backend toma el usuario del token; no hace falta mandarlo en el cuerpo.
+    const addressToSave = JSON.stringify({
+        nombre: address.nombre,
+        apellido: address.apellido,
+        direccion: address.direccion,
+        codigoPostal: address.codigoPostal,
+        ciudad: address.ciudad,
+        provincia: address.provincia,
+        pais: address.pais,
+        telefono: address.telefono,
+    });
 
-        const addressToSave = JSON.stringify({
-            nombre: address.nombre,
-            apellido: address.apellido,
-            direccion: address.direccion,
-            codigoPostal: address.codigoPostal,
-            ciudad: address.ciudad,
-            provincia: address.provincia,
-            pais: address.pais,
-            telefono: address.telefono,
-            user: {id:userId},
-        });
-
-        if (existentAddress.status===404) {
-            const newAddress = await fetch(`${process.env.BACKEND_URL}/api/address/`, {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: addressToSave,
-            })
-                .then((res) => res.json())
-                .then((data) => {
-                    return data;
-                });
-            return newAddress;
-        }
-
-        const updatedAddress = await fetch(`${process.env.BACKEND_URL}/api/address/${userId}`, {
-            method: "PUT",
-            headers: {
-                "Content-Type": "application/json",
-            },
+    let saved: Response;
+    if (response.status === 404) {
+        saved = await fetch(`${process.env.BACKEND_URL}/api/address/`, {
+            method: "POST",
+            headers,
             body: addressToSave,
-        })
-            .then((res) => res.json())
-            .then((data) => {
-                return data;
-            });
-        return updatedAddress;
-    } catch (error) {
-        console.error(error);
-        throw new Error("No se pudo guardar la direccion.");
+        });
+    } else if (response.ok) {
+        saved = await fetch(`${process.env.BACKEND_URL}/api/address/${userId}`, {
+            method: "PUT",
+            headers,
+            body: addressToSave,
+        });
+    } else {
+        throw new Error(`No se pudo leer la direccion (${response.status}).`);
     }
+
+    if (!saved.ok) throw new Error(`No se pudo guardar la direccion (${saved.status}).`);
+    return saved.json();
 };

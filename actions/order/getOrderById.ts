@@ -13,12 +13,14 @@ export const getOrderById = async (id: string) => {
     }
 
     try {
-        const res = await fetch(`${process.env.BACKEND_URL}/api/orders/id/${id}`);
+        const res = await fetch(`${process.env.BACKEND_URL}/api/orders/id/${id}`, {
+            headers: { Authorization: `Bearer ${session.user.jwt}` },
+        });
+        if (!res.ok) throw "Orden no disponible";
         const data = await res.json();
         if(data.error){
             throw "Orden no existe"
         }
-        console.log(session.user.role)
         if(session.user.role === "USER"){
             if(session.user.id !== data.user.id){
                 throw `${id} no es de usuario.`

@@ -38,10 +38,10 @@ export function ProductFilters({ fragrances, category, showCategory = true }: Pr
         if (maxPrice) params.set("maxPrice", maxPrice);
         if (fragranceId) params.set("fragranceId", fragranceId);
         if (sort) params.set("sort", sort);
-        if (cat) params.set("category", cat);
+        if (cat && showCategory) params.set("category", cat);
         params.set("page", "0");
         router.push(`${pathname}?${params.toString()}`);
-    }, [minPrice, maxPrice, fragranceId, sort, cat, pathname, router]);
+    }, [minPrice, maxPrice, fragranceId, sort, cat, showCategory, pathname, router]);
 
     const clearFilters = () => {
         setMinPrice("");
@@ -52,7 +52,7 @@ export function ProductFilters({ fragrances, category, showCategory = true }: Pr
         router.push(pathname);
     };
 
-    const hasActiveFilters = minPrice || maxPrice || fragranceId || sort || cat;
+    const hasActiveFilters = minPrice || maxPrice || fragranceId || sort || (showCategory && cat);
 
     return (
         <div className="flex flex-col gap-4 rounded-card border border-cream-200 bg-cream-100 p-5 shadow-soft md:grid md:grid-cols-2 md:gap-x-5 lg:flex">
