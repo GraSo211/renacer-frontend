@@ -53,6 +53,7 @@
 
   --font-sans: var(--font-montserrat), ui-sans-serif, system-ui, sans-serif;
   --font-serif: var(--font-playfair), Georgia, serif;
+  --font-script: var(--font-great-vibes), cursive;
 }
 
 :root {
@@ -96,6 +97,43 @@
   --button-outline-hover: #ffffff;
   --button-outline-hover-text: #111111;
   --badge-terracotta-text: #e09d7f;
+}
+
+/*
+  Secciones cálidas de la portada ("amanecer"): devuelve los tokens claros
+  originales de @theme dentro de un fondo crema, aunque body tenga home-theme.
+*/
+.dawn-theme {
+  --color-cream-50: #fdfaf5;
+  --color-cream-100: #faf3e7;
+  --color-cream-200: #f3e6d0;
+  --color-cream-300: #ead3ae;
+  --color-terracotta-100: #f7e2d8;
+  --color-terracotta-200: #eec4b0;
+  --color-terracotta-300: #e09d7f;
+  --color-terracotta-400: #d17a55;
+  --color-terracotta-500: #c05f38;
+  --color-terracotta-600: #a64a2b;
+  --color-terracotta-700: #8a3b24;
+  --color-brown-500: #8b5e3c;
+  --color-brown-600: #71492e;
+  --color-brown-700: #5c3a25;
+  --color-brown-800: #472c1d;
+  --color-brown-900: #382217;
+  --color-sage-100: #e8efe4;
+  --color-sage-200: #cddfc4;
+  --color-sage-300: #a9c69c;
+  --color-sage-400: #84a873;
+  --color-sage-500: #648c55;
+  --color-sage-600: #4c6f41;
+  --color-sage-700: #3d5836;
+  --color-ink: #2b211a;
+  --color-ink-soft: #5c4b3c;
+  --button-outline-text: #70491e;
+  --button-outline-border: #d99b35;
+  --button-outline-hover: #f9edcf;
+  --button-outline-hover-text: #120d09;
+  --badge-terracotta-text: #8a3b24;
 }
 
 @layer base {

@@ -10,18 +10,23 @@ import { formatPrice } from "@/services/formatPrice";
 
 interface Props {
     product: Product;
+    tone?: "dark" | "light";
 }
 
-export const ProductGridItem = ({ product }: Props) => {
+export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
     const [displayImage, setDisplayImage] = useState(product.images[0]);
     const hasSecondImage = !!product.images[1];
     const isOutOfStock = product.stock === 0;
     const hasSale = !!product.salePrice && product.salePrice < product.price;
 
     const displayPrice = hasSale ? product.salePrice! : product.price;
+    const light = tone === "light";
+    const priceClass = light ? "text-[#9b6b2f]" : "text-amber-300";
 
     return (
-        <article className="group relative flex flex-col overflow-hidden rounded-card border border-white/10 bg-[#151b17] shadow-soft transition-all hover:-translate-y-1 hover:border-white/20 hover:shadow-lift">
+        <article className={`group relative flex flex-col overflow-hidden rounded-card border shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift ${
+                light ? "border-[#2b211a]/10 bg-[#fffaf2] hover:border-[#2b211a]/20" : "border-white/10 bg-[#151b17] hover:border-white/20"
+            }`}>
             <Link
                 href={`/producto/${product.slug}`}
                 className="block relative aspect-square overflow-hidden"
@@ -72,7 +77,7 @@ export const ProductGridItem = ({ product }: Props) => {
             <div className="flex flex-1 flex-col gap-1 p-4">
                 <Link
                     href={`/producto/${product.slug}`}
-                        className="font-medium text-white transition-colors hover:text-amber-300"
+                        className={`font-medium transition-colors ${light ? "text-[#2b211a] hover:text-[#9b6b2f]" : "text-white hover:text-amber-300"}`}
                 >
                     {product.name}
                 </Link>
@@ -80,11 +85,11 @@ export const ProductGridItem = ({ product }: Props) => {
                 <div className="mt-auto flex items-baseline gap-2 pt-1">
                     {hasSale ? (
                         <>
-                            <span className="text-lg font-semibold text-amber-300">{formatPrice(displayPrice)}</span>
-                            <span className="text-sm text-ink-soft/60 line-through">{formatPrice(product.price)}</span>
+                            <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(displayPrice)}</span>
+                            <span className={`text-sm line-through ${light ? "text-[#2b211a]/50" : "text-ink-soft/60"}`}>{formatPrice(product.price)}</span>
                         </>
                     ) : (
-                        <span className="text-lg font-semibold text-amber-300">{formatPrice(product.price)}</span>
+                        <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(product.price)}</span>
                     )}
                 </div>
             </div>
