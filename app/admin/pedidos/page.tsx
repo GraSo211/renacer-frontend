@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 import { getPaginatedOrders } from "@/actions/order/getPaginatedOrders";
 import { auth } from "@/auth.config";
 import Pagination from "@/components/utilComponents/Pagination";
@@ -96,29 +97,29 @@ export default async function page({ searchParams }: Props) {
     const orders: OrderPageable = res.orders!;
     return (
         <main className="flex flex-col gap-5">
-            <h1 className="font-bold text-2xl 2xl:text-4xl text-brown-800">Pedidos</h1>
+            <PageHeading eyebrow="Administración" title="Pedidos" className="mb-0" />
 
-            <div className="flex flex-col h-full items-center gap-3 overflow-x-auto rounded-card bg-white p-4 shadow-soft border border-cream-200">
+            <div className="flex flex-col h-full items-center gap-3 overflow-x-auto rounded-card bg-night-card p-4 shadow-soft border border-cream-200">
                 <table className="min-w-full">
                     <thead className="bg-cream-100 border-b border-cream-200">
                         <tr>
-                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">#ID</th>
-                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Nombre completo</th>
-                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Estado</th>
-                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Aprobar</th>
-                            <th scope="col" className="text-sm font-semibold text-brown-800 px-6 py-4 text-left">Opciones</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">#ID</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Nombre completo</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Estado</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Aprobar</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         {orders.content.map((order) => (
-                            <tr key={order.id} className="bg-white border-b border-cream-100 transition duration-300 ease-in-out hover:bg-cream-50">
+                            <tr key={order.id} className="border-b border-white/5 transition duration-300 ease-in-out hover:bg-white/[0.03]">
                                 <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-ink">{order.id.split("-", 1)}</td>
                                 <td className="text-sm text-ink-soft px-6 py-4 whitespace-nowrap">{order.orderAddress.nombre}</td>
                                 <td className="px-6 py-4 whitespace-nowrap">
                                     <span
                                         className={clsx(
                                             "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
-                                            order.paid ? "bg-sage-100 text-sage-700" : "bg-terracotta-100 text-terracotta-700"
+                                            order.paid ? "bg-sage-100 text-sage-700" : "bg-terracotta-100 text-[color:var(--badge-terracotta-text)]"
                                         )}
                                     >
                                         <IoCardOutline aria-hidden="true" />
@@ -129,7 +130,7 @@ export default async function page({ searchParams }: Props) {
                                     <HabilitarPedido idPedido={order.id} estado={order.controlled} />
                                 </td>
                                 <td className="text-sm text-ink-soft px-6">
-                                    <Link href={`/pedidos/${order.id}`} className="font-semibold text-amber-700 hover:text-amber-800 hover:underline">
+                                    <Link href={`/pedidos/${order.id}`} className="font-semibold text-amber-300 hover:text-amber-200 hover:underline">
                                         Ver orden
                                     </Link>
                                 </td>

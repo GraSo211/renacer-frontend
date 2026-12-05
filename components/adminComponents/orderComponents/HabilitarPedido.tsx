@@ -19,7 +19,7 @@ export default function HabilitarPedido({ idPedido, estado }: Props) {
     return (
         <select
             value={`${estado}`}
-            className="text-sm text-gray-900 w-full p-2"
+            className="text-sm text-ink w-full p-2"
             onChange={
                 e=>actualizarAprobacionOrden(e.target.value as "true"| "false")
             }

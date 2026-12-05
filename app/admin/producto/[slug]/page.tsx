@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 import { getProductBySlug } from "@/actions/products/getProductBySlug";
 import { ProductForm } from "@/components/adminComponents/productsComponents/ProductForm";
 import {  redirect } from "next/navigation";
@@ -35,7 +36,7 @@ export default async function page({ params }: Props) {
     return (
         <main>
             <div className="py-2 px-5">
-                <h1 className="font-bold text-2xl 2xl:text-4xl text-brown-800">{title}</h1>
+                <PageHeading eyebrow="Administración" title={title} className="mb-2" />
                 <ProductForm product={product} />
             </div>
         </main>

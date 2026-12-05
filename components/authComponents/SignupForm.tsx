@@ -99,7 +99,7 @@ export default function LoginForm() {
 
             <span className="text-md font-light text-ink-soft flex justify-center">
                 ¿Ya tienes cuenta?{" "}
-                <Link href="/auth/login" className="font-medium text-amber-700 hover:underline hover:text-amber-800">
+                <Link href="/auth/login" className="font-medium text-amber-300 hover:underline hover:text-amber-200">
                     Inicia Sesión
                 </Link>
             </span>

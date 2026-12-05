@@ -42,7 +42,7 @@ export default function LoginForm() {
                 {isPending ? "Ingresando..." : "Iniciar Sesión"}
             </Button>
             <div className="w-full text-center">
-                <Link href="/auth/recover" className="text-sm font-medium text-amber-700 hover:text-amber-800 hover:underline">
+                <Link href="/auth/recover" className="text-sm font-medium text-amber-300 hover:text-amber-200 hover:underline">
                     ¿Olvidaste tu contraseña?
                 </Link>
             </div>
@@ -53,7 +53,7 @@ export default function LoginForm() {
             </div>
             <p className="text-md font-light text-ink-soft text-center">
                 ¿No tienes cuenta?{" "}
-                <Link href="/auth/signup" className="font-medium text-amber-700 hover:text-amber-800 hover:underline">
+                <Link href="/auth/signup" className="font-medium text-amber-300 hover:text-amber-200 hover:underline">
                     Regístrate
                 </Link>
             </p>

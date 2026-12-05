@@ -63,7 +63,7 @@ export default function Pagination({ totalPages, firstPage, lastPage }: Props) {
                         aria-label={number === "..." ? "Páginas intermedias" : `Ir a la página ${Number(number) + 1}`}
                         className={clsx(
                             "hidden sm:inline-grid h-11 min-w-11 place-content-center rounded-full px-3 font-semibold transition-colors focus-visible:outline-3 focus-visible:outline-amber-400",
-                            isCurrent ? "bg-amber-500 text-brown-900 shadow-soft" : "text-ink hover:bg-cream-200"
+                            isCurrent ? "bg-amber-500 text-ink shadow-soft" : "text-ink hover:bg-cream-200"
                         )}
                     >
                         {number === "..." ? number : Number(number) + 1}

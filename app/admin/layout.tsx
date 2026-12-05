@@ -8,7 +8,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return (
         <div className="flex min-h-dvh flex-col lg:flex-row">
             {/* Navegación lateral */}
-            <aside className="w-full shrink-0 border-b border-cream-200 bg-white lg:w-60 lg:border-b-0 lg:border-r">
+            <aside className="w-full shrink-0 border-b border-cream-200 bg-night-card lg:w-60 lg:border-b-0 lg:border-r">
                 <nav className="flex flex-row gap-1 p-3 lg:flex-col" aria-label="Navegación de administración">
                     <Link
                         href="/admin/productos"

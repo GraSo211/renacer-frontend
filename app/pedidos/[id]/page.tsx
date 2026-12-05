@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 import React from "react";
 
 import type { Metadata } from "next";
@@ -94,7 +95,7 @@ export default async function Page({ params }: Props) {
     return (
         <div className="flex justify-center items-start px-6 sm:px-10">
             <div className="flex flex-col w-full max-w-[1000px]">
-                <h1 className="font-bold text-2xl 2xl:text-4xl mt-8 text-brown-800">Pedido #{id.split("-", 1)}</h1>
+                <PageHeading eyebrow="Detalle del pedido" title={<>Pedido #{id.split("-", 1)}</>} className="mt-8" />
 
                 <DataPedido order={order} orderToSend={orderToSend} />
             </div>

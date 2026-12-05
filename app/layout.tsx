@@ -50,7 +50,7 @@ export default async function RootLayout({
 }>) {
     return (
         <html lang="es" className={`${montserrat.variable} ${playfair.variable} ${greatVibes.variable}`}>
-            <body className="z-50 antialiased flex min-h-dvh flex-col">
+            <body className="home-theme z-50 antialiased flex min-h-dvh flex-col">
                 <Provider>
                     <Header />
                     <SideBar />

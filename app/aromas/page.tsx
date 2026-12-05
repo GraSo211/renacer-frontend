@@ -23,7 +23,7 @@ export default async function Page() {
     const aromas: Res = await getFragrances();
 
     return (
-        <main className="home-theme flex flex-1 flex-col items-center bg-cream-50 px-4 pb-8 text-ink">
+        <main className="flex flex-1 flex-col items-center bg-cream-50 px-4 pb-8 text-ink">
             <div className="mt-8 mb-6 text-center">
                 <span className="text-xs font-medium uppercase tracking-[0.18em] text-amber-300">Fragancias</span>
                 <h1 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Aromas</h1>

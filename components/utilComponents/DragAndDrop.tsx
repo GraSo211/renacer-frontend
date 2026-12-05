@@ -38,7 +38,7 @@ export default function DragAndDrop({ options, setFiles }: Props) {
                     {acceptedFiles.map((file) => (
                         <div key={file.path} className="flex gap-2 items-center text-ink-soft">
                             {file.type === "application/pdf" && <FaRegFilePdf size={25} className="text-terracotta-600" aria-hidden="true" />}
-                            {file.type.match("image") && <FaRegImage size={20} className="text-amber-600" aria-hidden="true" />}
+                            {file.type.match("image") && <FaRegImage size={20} className="text-amber-400" aria-hidden="true" />}
                             <span className="max-w-[85%] overflow-clip">{file.name}</span>
                         </div>
                     ))}

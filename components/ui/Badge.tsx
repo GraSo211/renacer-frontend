@@ -12,7 +12,7 @@ interface BadgeProps {
 const tones: Record<BadgeTone, string> = {
     sage: "bg-sage-100 text-sage-700",
     terracotta: "bg-terracotta-100 text-[color:var(--badge-terracotta-text)]",
-    amber: "bg-amber-100 text-amber-800",
+    amber: "bg-amber-400/15 text-amber-200",
     neutral: "bg-cream-200 text-ink-soft",
 };
 

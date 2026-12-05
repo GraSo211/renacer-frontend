@@ -1,3 +1,4 @@
+import { PageHeading } from "@/components/ui/PageHeading";
 
 import { auth } from "@/auth.config";
 import Pagination from "@/components/utilComponents/Pagination";
@@ -60,7 +61,7 @@ export default async function page({ searchParams }: Props) {
     const users: UserPageable = res.users!;
     return (
         <main className="flex flex-col gap-5">
-            <h1 className="font-bold text-2xl 2xl:text-4xl text-brown-800">Usuarios</h1>
+            <PageHeading eyebrow="Administración" title="Usuarios" className="mb-0" />
 
             <div className="flex flex-col h-full items-center gap-3">
                 <UsersTable users={users.content} />

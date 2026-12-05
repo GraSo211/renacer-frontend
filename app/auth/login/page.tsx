@@ -1,5 +1,7 @@
 import { auth } from "@/auth.config";
 import LoginForm from "@/components/authComponents/LoginForm";
+import { GlowPanel } from "@/components/ui/GlowPanel";
+import { PageHeading } from "@/components/ui/PageHeading";
 import { redirect } from "next/navigation";
 
 export default async function Page() {
@@ -9,15 +11,13 @@ export default async function Page() {
     }
 
     return (
-        <main>
-            <section className="bg-cream-100 grid h-full place-content-center">
-                <div className="flex flex-col px-6 my-5 items-center">
-                    <div className="w-full bg-white rounded-card shadow-lift border border-cream-200 sm:max-w-[800px] p-6 sm:p-8 lg:min-w-[500px]">
-                        <h1 className="text-xl font-bold tracking-tight text-brown-800 md:text-3xl">Ingresar</h1>
-                        <LoginForm />
-                    </div>
+        <main className="flex flex-col">
+            <GlowPanel>
+                <div className="w-full max-w-md rounded-card border border-white/10 bg-night-card/80 p-6 shadow-lift backdrop-blur-sm sm:p-8">
+                    <PageHeading eyebrow="Bienvenido de nuevo" title="Ingresar" align="center" className="mb-6" />
+                    <LoginForm />
                 </div>
-            </section>
+            </GlowPanel>
         </main>
     );
 }

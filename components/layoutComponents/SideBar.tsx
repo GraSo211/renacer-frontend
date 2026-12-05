@@ -135,7 +135,7 @@ export const SideBar = () => {
 
                 {isAdmin && (
                     <>
-                        <h2 className="font-semibold text-2xl my-5 text-center text-amber-700">Espacio Administrador</h2>
+                        <h2 className="font-semibold text-2xl my-5 text-center text-amber-300">Espacio Administrador</h2>
                         <Link href={"/admin/productos"} className={linkBase} onClick={() => closeMenu()}>
                             <GiCandleHolder size={28} aria-hidden="true" />
                             <span>Productos</span>

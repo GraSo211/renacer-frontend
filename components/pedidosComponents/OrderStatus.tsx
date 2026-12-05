@@ -11,7 +11,7 @@ export default function OrderStatus({ paid }: Props) {
         <div
             className={clsx(
                 "flex items-center rounded-full py-2 px-4 text-xs font-bold text-white mb-5 w-fit shadow-soft",
-                paid ? "bg-sage-600" : "bg-terracotta-600"
+                paid ? "bg-sage-300" : "bg-terracotta-600"
             )}
         >
             <IoCardOutline size={24} aria-hidden="true" />

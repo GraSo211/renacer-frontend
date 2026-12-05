@@ -29,8 +29,8 @@ export default function Transferencia({ orderId }: Props) {
         }
     };
     return (
-        <div className="p-4 bg-white rounded-card shadow-soft border border-cream-200 mb-3">
-            <h2 className="text-lg font-semibold text-brown-800 mb-3">Instrucciones de Pago</h2>
+        <div className="p-4 bg-night-card rounded-card shadow-soft border border-cream-200 mb-3">
+            <h2 className="text-lg font-semibold text-ink mb-3">Instrucciones de Pago</h2>
 
             <div className="text-ink-soft text-base leading-relaxed">
                 <p className="mb-2">Realizar transferencia bancaria a:</p>
@@ -66,7 +66,7 @@ export default function Transferencia({ orderId }: Props) {
                     <DragAndDrop options={{ accept: { "application/pdf": [] }, maxFiles: 1, maxSize: 5242880 }} setFiles={setComprobante} />
                     <button
                         onClick={subirComprobante}
-                        className="w-full mt-2 justify-center p-3 bg-sage-600 text-white font-bold rounded-full cursor-pointer hover:bg-sage-700 transition-colors"
+                        className="w-full mt-2 justify-center p-3 bg-sage-300 text-white font-bold rounded-full cursor-pointer hover:bg-sage-400 transition-colors"
                     >
                         Subir Comprobante
                     </button>
