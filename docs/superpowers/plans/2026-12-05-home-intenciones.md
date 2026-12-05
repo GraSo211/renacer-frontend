@@ -47,7 +47,7 @@
 
 ---
 
-### Tarea 1: Backend, campo `intention` en los aromas
+### Task 1: Backend, campo `intention` en los aromas
 
 **Archivos:**
 - Modificar: `renacer-backend/src/main/java/com/renacer/renacer/app/fragrances/models/FragranceModel.java`
@@ -82,7 +82,7 @@
   git commit -m "feat: campo opcional intention en aromas"
   ```
 
-### Tarea 2: Frontend, tipo `Fragrance` y campo en el panel
+### Task 2: Frontend, tipo `Fragrance` y campo en el panel
 
 **Archivos:**
 - Modificar: `types/product.ts` (interfaz `Fragrance`)
@@ -104,7 +104,7 @@
 
 - [ ] **Paso 4: commit.** `git add types/product.ts components/adminComponents/fragrancesComponents/FragranceForm.tsx && git commit -m "feat(admin): campo intención en aromas"`
 
-### Tarea 3: Base visual: `.dawn-theme`, letra manuscrita y tarjetas claras
+### Task 3: Base visual: `.dawn-theme`, letra manuscrita y tarjetas claras
 
 **Archivos:**
 - Modificar: `app/globals.css`
@@ -133,7 +133,7 @@
 
 - [ ] **Paso 5: commit.** `git add app/globals.css app/layout.tsx components/productComponents/ProductGrid.tsx components/productComponents/ProductGridItem.tsx && git commit -m "feat: tema dawn, letra manuscrita y tarjetas claras"`
 
-### Tarea 4: Hero, texto de fondo en español
+### Task 4: Hero, texto de fondo en español
 
 **Archivos:**
 - Modificar: `components/homeComponents/Carrousel.tsx` (las propiedades `marquee:` de las 4 escenas: líneas 226, 247, 268 y 282)
@@ -153,7 +153,7 @@
 
 - [ ] **Paso 3: commit.** `git add components/homeComponents/Carrousel.tsx && git commit -m "feat(hero): texto de fondo en español"`
 
-### Tarea 5: Secciones fijas: promesa, personalizá, testimonios y newsletter
+### Task 5: Secciones fijas: promesa, personalizá, testimonios y newsletter
 
 **Archivos:**
 - Crear: `components/homeComponents/BrandPromise.tsx`, para la sección 2.
@@ -218,7 +218,7 @@
 
 - [ ] **Paso 6: commit.** `git add components/homeComponents/{BrandPromise,CustomCandleInvite,Testimonials,Newsletter}.tsx && git commit -m "feat(home): secciones promesa, personalizá, testimonios reales y newsletter cálido"`
 
-### Tarea 6: Sección de intenciones (con datos)
+### Task 6: Sección de intenciones (con datos)
 
 **Archivos:**
 - Crear: `actions/fragrances/getHomeIntentions.ts`
@@ -246,7 +246,7 @@
 
 - [ ] **Paso 4: commit.** `git add actions/fragrances/getHomeIntentions.ts components/homeComponents/Intentions.tsx && git commit -m "feat(home): sección elegí tu intención"`
 
-### Tarea 7: "Los más elegidos"
+### Task 7: "Los más elegidos"
 
 **Archivos:**
 - Modificar: `components/homeComponents/FeaturedProducts.tsx`
@@ -263,7 +263,7 @@
 
 - [ ] **Paso 3: commit.** `git add components/homeComponents/FeaturedProducts.tsx components/homeComponents/SectionHeading.tsx && git commit -m "feat(home): los más elegidos en tono claro"`
 
-### Tarea 8: Armar la portada y limpiar
+### Task 8: Armar la portada y limpiar
 
 **Archivos:**
 - Reescribir: `app/page.tsx`
