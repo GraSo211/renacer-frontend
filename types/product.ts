@@ -3,6 +3,7 @@ export interface Fragrance {
     name: string;
     description: string;
     image: string;
+    intention?: string | null;
 }
 
 export type ProductBadge = "NUEVO" | "OFERTA" | null;
