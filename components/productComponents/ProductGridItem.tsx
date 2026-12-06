@@ -9,6 +9,7 @@ import { WishlistButton } from "./WishlistButton";
 import { formatPrice } from "@/services/formatPrice";
 import { getCategoryByValue } from "@/data/categories";
 import { IoStar } from "react-icons/io5";
+import { discountPercent, displayPrice, endsSoon } from "@/lib/productPromo";
 
 interface Props {
     product: Product;
@@ -19,10 +20,8 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
     const [displayImage, setDisplayImage] = useState(product.images[0]);
     const hasSecondImage = !!product.images[1];
     const isOutOfStock = product.stock != null && product.stock <= 0;
-    const hasSale = !!product.salePrice && product.salePrice < product.price;
-
-    const displayPrice = hasSale ? product.salePrice! : product.price;
-    const discount = hasSale ? Math.round((1 - product.salePrice! / product.price) * 100) : 0;
+    const discount = product.onSale ? discountPercent(product) : 0;
+    const showEndsSoon = product.onSale && endsSoon(product.saleEndsAt);
     const categoryLabel = getCategoryByValue(product.category)?.label;
     const hasReviews = !!product.reviewCount && product.rating != null;
     const light = tone === "light";
@@ -55,12 +54,8 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                         </Badge>
                     ) : (
                         <>
-                            {hasSale ? (
-                                <Badge tone="terracotta">-{discount}%</Badge>
-                            ) : (
-                                product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>
-                            )}
-                            {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
+                            {product.onSale && <Badge tone="terracotta">{discount > 0 ? `-${discount}%` : "OFERTA"}</Badge>}
+                            {product.isNew && <Badge tone="amber">NUEVO</Badge>}
                         </>
                     )}
                 </div>
@@ -97,14 +92,16 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                     {product.name}
                 </Link>
 
-                <div className="mt-auto flex items-baseline gap-2 pt-1">
-                    {hasSale ? (
-                        <>
-                            <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(displayPrice)}</span>
-                            <span className={`text-sm line-through ${light ? "text-[#2b211a]/70" : "text-ink-soft/60"}`}>{formatPrice(product.price)}</span>
-                        </>
-                    ) : (
-                        <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(product.price)}</span>
+                <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1">
+                    <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(displayPrice(product))}</span>
+                    {product.onSale && (
+                        <span className={`text-sm line-through ${light ? "text-[#2b211a]/70" : "text-ink-soft/60"}`}>
+                            <span className="sr-only">Antes </span>
+                            {formatPrice(product.price)}
+                        </span>
+                    )}
+                    {showEndsSoon && (
+                        <span className={`w-full text-xs font-semibold ${light ? "text-[#a4502f]" : "text-terracotta-300"}`}>Termina pronto</span>
                     )}
                 </div>
             </div>

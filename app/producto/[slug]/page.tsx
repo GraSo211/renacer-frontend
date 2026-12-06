@@ -21,6 +21,7 @@ import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbJsonLd, noIndex, toHttps, t
 import { getFragrances } from "@/actions/fragrances/getFragrances";
 import { getProductBySlug } from "@/actions/products/getProductBySlug";
 import { formatPrice } from "@/services/formatPrice";
+import { discountPercent, displayPrice, formatShortDate } from "@/lib/productPromo";
 import { getCategoryByValue } from "@/data/categories";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -53,9 +54,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 /** Datos estructurados de producto para resultados enriquecidos (precio, stock, imagen). */
 function productJsonLd(product: Product) {
     const category = getCategoryByValue(product.category);
-    const onSale = !!product.salePrice && product.salePrice < product.price;
-    const price = onSale ? product.salePrice! : product.price;
-    const validUntil = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString().slice(0, 10);
+    // Con oferta que vence, el precio solo vale hasta ese día; si no, se declara un horizonte de 30 días.
+    const validUntil = (product.onSale && product.saleEndsAt
+        ? new Date(product.saleEndsAt)
+        : new Date(Date.now() + 1000 * 60 * 60 * 24 * 30)
+    )
+        .toISOString()
+        .slice(0, 10);
 
     return {
         "@context": "https://schema.org",
@@ -81,7 +86,7 @@ function productJsonLd(product: Product) {
             "@type": "Offer",
             url: absoluteUrl(`/producto/${product.slug}`),
             priceCurrency: "ARS",
-            price,
+            price: displayPrice(product),
             priceValidUntil: validUntil,
             itemCondition: "https://schema.org/NewCondition",
             availability: product.stock === 0 ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
@@ -160,21 +165,23 @@ export default async function Page({ params }: Props) {
                 {/* Badges + Categoria */}
                 <div className="mt-2 flex flex-wrap items-center gap-2">
                     {product.stock === 0 && <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>}
-                    {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
-                    {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
+                    {product.onSale && <Badge tone="terracotta">{discountPercent(product) > 0 ? `-${discountPercent(product)}%` : "OFERTA"}</Badge>}
+                    {product.isNew && <Badge tone="amber">NUEVO</Badge>}
                 </div>
 
                 {/* Precio */}
                 <div className="mt-3 flex items-baseline gap-2">
-                    {product.salePrice && product.salePrice < product.price ? (
-                        <>
-                            <p className="text-amber-300 text-2xl font-bold">{formatPrice(product.salePrice)}</p>
-                            <p className="text-lg text-ink-soft/60 line-through">{formatPrice(product.price)}</p>
-                        </>
-                    ) : (
-                        <p className="text-amber-300 text-2xl font-bold">{formatPrice(product.price)}</p>
+                    <p className="text-amber-300 text-2xl font-bold">{formatPrice(displayPrice(product))}</p>
+                    {product.onSale && (
+                        <p className="text-lg text-ink-soft/60 line-through">
+                            <span className="sr-only">Antes </span>
+                            {formatPrice(product.price)}
+                        </p>
                     )}
                 </div>
+                {product.onSale && product.saleEndsAt && (
+                    <p className="mt-1 text-sm font-medium text-terracotta-300">Oferta válida hasta el {formatShortDate(product.saleEndsAt)}</p>
+                )}
 
                 <div className="my-4 h-px bg-cream-300"></div>
 
