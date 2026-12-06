@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { PageHeading } from "@/components/ui/PageHeading";
 import type { Product } from "@/types/product";
@@ -9,8 +10,10 @@ import { SearchForm } from "@/components/catalogComponents/SearchForm";
 import { searchProducts } from "@/actions/products/searchProducts";
 import { CATEGORIES } from "@/data/categories";
 
-export const metadata = {
+export const metadata: Metadata = {
     title: "Búsqueda",
+    // Las páginas de resultados no aportan al índice; sí se siguen sus enlaces.
+    robots: { index: false, follow: true },
 };
 
 interface ProductPageable {

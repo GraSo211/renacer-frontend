@@ -1,11 +1,12 @@
 import { PageHeading } from "@/components/ui/PageHeading";
 import { getOrdersByUser } from "@/actions/order/getOrdersByUser";
+import type { Metadata } from "next";
 import clsx from "clsx";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { IoCardOutline } from "react-icons/io5";
 
-export const metadata = {
+export const metadata: Metadata = {
     title: "Pedidos",
 };
 

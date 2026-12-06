@@ -9,7 +9,8 @@ import { Testimonials } from "../components/homeComponents/Testimonials";
 import { Newsletter } from "../components/homeComponents/Newsletter";
 
 export const metadata: Metadata = {
-    title: "Home | Renacer - Tienda de Velas y Aromas",
+    alternates: { canonical: "/" },
+    openGraph: { url: "/" },
 };
 
 export const revalidate = 3600;

@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Recuperar contraseña" };
+
 import Link from "next/link";
 import { GlowPanel } from "@/components/ui/GlowPanel";
 import { PageHeading } from "@/components/ui/PageHeading";

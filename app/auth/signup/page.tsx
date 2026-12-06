@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Registrarse" };
+
 import SignupForm from "@/components/authComponents/SignupForm";
 import { GlowPanel } from "@/components/ui/GlowPanel";
 import { PageHeading } from "@/components/ui/PageHeading";

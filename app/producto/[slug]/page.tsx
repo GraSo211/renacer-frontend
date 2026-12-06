@@ -14,8 +14,10 @@ import ImgCarousel from "@/components/productComponents/carouselImages/ImgCarous
 import ImgMobileCarousel from "@/components/productComponents/carouselImages/ImgMobileCarousel";
 
 import AddToCart from "@/components/productComponents/AddToCart";
-import notFound from "@/app/not-found";
-import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
+import { SITE_NAME, SITE_URL, absoluteUrl, breadcrumbJsonLd, noIndex, toHttps, truncate } from "@/lib/seo";
 import { getFragrances } from "@/actions/fragrances/getFragrances";
 import { getProductBySlug } from "@/actions/products/getProductBySlug";
 import { formatPrice } from "@/services/formatPrice";
@@ -29,20 +31,61 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const res = await getProductBySlug(slug);
 
     if (!res.ok || !res.product) {
-        return {
-            title: "Producto no encontrado",
-        };
+        return { title: "Producto no encontrado", robots: noIndex };
     }
 
     const product: Product = res.product;
+    const category = getCategoryByValue(product.category);
+    const url = `/producto/${product.slug}`;
+    const title = category ? `${product.name} · ${category.title}` : product.name;
+    const description = truncate(product.description || `${product.name}: vela artesanal de cera de soja hecha a mano por Renacer.`);
+    const images = product.images.slice(0, 4).map((src) => ({ url: toHttps(src), alt: product.name }));
 
     return {
-        title: product.name,
+        title,
+        description,
+        alternates: { canonical: url },
+        openGraph: { type: "website", title, description, url, images },
+        twitter: { card: "summary_large_image", title, description, images: images.map((i) => i.url) },
+    };
+}
+
+/** Datos estructurados de producto para resultados enriquecidos (precio, stock, imagen). */
+function productJsonLd(product: Product) {
+    const category = getCategoryByValue(product.category);
+    const onSale = !!product.salePrice && product.salePrice < product.price;
+    const price = onSale ? product.salePrice! : product.price;
+    const validUntil = new Date(Date.now() + 1000 * 60 * 60 * 24 * 30).toISOString().slice(0, 10);
+
+    return {
+        "@context": "https://schema.org",
+        "@type": "Product",
+        "@id": `${absoluteUrl(`/producto/${product.slug}`)}#product`,
+        name: product.name,
         description: product.description,
-        openGraph: {
-            title: product.name,
-            description: product.description,
-            images: [product.images[0]],
+        image: product.images.map(toHttps),
+        sku: product.id,
+        url: absoluteUrl(`/producto/${product.slug}`),
+        category: category?.title,
+        brand: { "@type": "Brand", name: SITE_NAME },
+        ...(product.rating && product.reviewCount
+            ? {
+                  aggregateRating: {
+                      "@type": "AggregateRating",
+                      ratingValue: product.rating,
+                      reviewCount: product.reviewCount,
+                  },
+              }
+            : {}),
+        offers: {
+            "@type": "Offer",
+            url: absoluteUrl(`/producto/${product.slug}`),
+            priceCurrency: "ARS",
+            price,
+            priceValidUntil: validUntil,
+            itemCondition: "https://schema.org/NewCondition",
+            availability: product.stock === 0 ? "https://schema.org/OutOfStock" : "https://schema.org/InStock",
+            seller: { "@id": `${SITE_URL}/#organization` },
         },
     };
 }
@@ -53,7 +96,7 @@ export default async function Page({ params }: Props) {
     const res = await getProductBySlug(slug);
 
     if (!res.ok || !res.product) {
-        return notFound();
+        notFound();
     }
 
     const product: Product = res.product;
@@ -63,6 +106,17 @@ export default async function Page({ params }: Props) {
 
     return (
         <div className="flex-1 bg-cream-50 text-ink">
+        <JsonLd
+            data={[
+                productJsonLd(product),
+                breadcrumbJsonLd([
+                    { name: "Inicio", path: "/" },
+                    { name: "Productos", path: "/productos" },
+                    ...(category ? [{ name: category.title, path: `/productos/${category.slug}` }] : []),
+                    { name: product.name, path: `/producto/${product.slug}` },
+                ]),
+            ]}
+        />
         <main className="mx-auto mb-20 grid max-w-[1400px] grid-cols-1 gap-3 px-4 md:mt-5 md:grid-cols-3 md:p-5">
             <div className="col-span-full">
                 <Breadcrumbs
@@ -133,14 +187,14 @@ export default async function Page({ params }: Props) {
                 )}
 
                 {/* Descripcion */}
-                <h3 className="mt-6 font-serif text-2xl text-ink">Descripción</h3>
+                <h2 className="mt-6 font-serif text-2xl text-ink">Descripción</h2>
                 <p className="text-base text-ink-soft leading-relaxed">{product.description}</p>
             </div>
 
             <div className="col-span-full bg-cream-300 h-[1px]"></div>
 
             <section className="col-span-full flex w-4/5 flex-col items-center justify-center space-y-6 rounded-card border border-cream-200 bg-cream-100 p-8 text-center shadow-soft xl:w-full">
-                <h3 className="font-serif text-3xl text-ink xl:text-4xl">Instrucciones de Uso</h3>
+                <h2 className="font-serif text-3xl text-ink xl:text-4xl">Instrucciones de uso</h2>
                 <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
                     Para el primer uso, enciende la vela durante al menos <strong>tres horas</strong> o hasta que toda la superficie de cera se derrita por completo. Esto evita el efecto túnel y
                     prolonga la vida útil de la vela.
