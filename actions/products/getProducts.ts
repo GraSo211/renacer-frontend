@@ -13,10 +13,14 @@ export const getProducts = async (filters: ProductFilters = {}) => {
     try {
         const params = new URLSearchParams();
 
-        if (filters.category) params.set("category", filters.category);
+        const many = <T,>(value: T | T[] | undefined) => (value === undefined ? [] : Array.isArray(value) ? value : [value]);
+
+        many(filters.category).forEach((c) => params.append("category", c));
         if (filters.minPrice !== undefined) params.set("minPrice", String(filters.minPrice));
         if (filters.maxPrice !== undefined) params.set("maxPrice", String(filters.maxPrice));
-        if (filters.fragranceId !== undefined) params.set("fragranceId", String(filters.fragranceId));
+        many(filters.fragranceId).forEach((id) => params.append("fragranceId", String(id)));
+        many(filters.promo).forEach((p) => params.append("promo", p));
+        many(filters.availability).forEach((a) => params.append("availability", a));
         if (filters.sort) params.set("sort", backendSort[filters.sort] ?? filters.sort);
         if (filters.page !== undefined) params.set("page", String(filters.page));
         if (filters.size !== undefined) params.set("size", String(filters.size));

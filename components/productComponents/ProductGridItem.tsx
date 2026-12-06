@@ -7,6 +7,8 @@ import { Badge } from "@/components/ui/Badge";
 import type { Product } from "@/types/product";
 import { WishlistButton } from "./WishlistButton";
 import { formatPrice } from "@/services/formatPrice";
+import { getCategoryByValue } from "@/data/categories";
+import { IoStar } from "react-icons/io5";
 
 interface Props {
     product: Product;
@@ -16,15 +18,18 @@ interface Props {
 export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
     const [displayImage, setDisplayImage] = useState(product.images[0]);
     const hasSecondImage = !!product.images[1];
-    const isOutOfStock = product.stock === 0;
+    const isOutOfStock = product.stock != null && product.stock <= 0;
     const hasSale = !!product.salePrice && product.salePrice < product.price;
 
     const displayPrice = hasSale ? product.salePrice! : product.price;
+    const discount = hasSale ? Math.round((1 - product.salePrice! / product.price) * 100) : 0;
+    const categoryLabel = getCategoryByValue(product.category)?.label;
+    const hasReviews = !!product.reviewCount && product.rating != null;
     const light = tone === "light";
     const priceClass = light ? "text-[#9b6b2f]" : "text-amber-300";
 
     return (
-        <article className={`group relative flex flex-col overflow-hidden rounded-card border shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift ${
+        <article className={`group relative flex w-full flex-col overflow-hidden rounded-card border shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift ${
                 light ? "border-[#2b211a]/10 bg-[#fffaf2] hover:border-[#2b211a]/20" : "border-white/10 bg-[#151b17] hover:border-white/20"
             }`}>
             <Link
@@ -50,13 +55,12 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                         </Badge>
                     ) : (
                         <>
-                            {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
-                            {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
-                            {product.category === "MOLDE" ? (
-                                <Badge tone="neutral">Molde</Badge>
+                            {hasSale ? (
+                                <Badge tone="terracotta">-{discount}%</Badge>
                             ) : (
-                                <Badge tone="neutral">Envase</Badge>
+                                product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>
                             )}
+                            {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
                         </>
                     )}
                 </div>
@@ -75,6 +79,17 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
             </div>
 
             <div className="flex flex-1 flex-col gap-1 p-4">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                    {categoryLabel && <span className={light ? "text-[#2b211a]/70" : "text-ink-soft"}>{categoryLabel}</span>}
+                    {/* Las reviews todavía no existen: la fila aparece sola cuando el backend mande rating. */}
+                    {hasReviews && (
+                        <span className={`ml-auto inline-flex items-center gap-1 font-semibold ${light ? "text-[#2b211a]" : "text-ink"}`}>
+                            <IoStar className="text-amber-400" aria-hidden="true" />
+                            {product.rating!.toFixed(1)}
+                            <span className="sr-only">de 5, {product.reviewCount} reseñas</span>
+                        </span>
+                    )}
+                </div>
                 <Link
                     href={`/producto/${product.slug}`}
                         className={`font-medium transition-colors ${light ? "text-[#2b211a] hover:text-[#9b6b2f]" : "text-white hover:text-amber-300"}`}
