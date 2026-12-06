@@ -25,6 +25,8 @@ interface Product {
     category: string;
     description: string;
     price: number;
+    /** Precio a cobrar: el de oferta si está vigente. Lo calcula el backend. */
+    finalPrice: number;
     images: string[];
     slug: string;
 }
@@ -61,7 +63,9 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
             const product = dataProducts.find((product) => product.id === item.productId);
 
             if (!product) throw new Error(`${item.productId} no existe.`);
-            const subTotal = product.price * productQuantity;
+            // Sin finalPrice (backend desactualizado) no se puede saber qué cobrar: mejor no crear el pedido.
+            if (typeof product.finalPrice !== "number") throw new Error(`${item.productId} no tiene precio final.`);
+            const subTotal = product.finalPrice * productQuantity;
             totals.subTotal += subTotal;
             totals.tax += subTotal * 0.15;
             totals.total += subTotal * 1.15;
@@ -81,7 +85,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
             quantity: p.quantity,
             color: p.color,
             aroma: p.aroma,
-            price: dataProducts.find((product) => product.id === p.productId)?.price ?? 0,
+            price: dataProducts.find((product) => product.id === p.productId)?.finalPrice ?? 0,
             product: p.productId
         })),
 
