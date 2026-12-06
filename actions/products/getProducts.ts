@@ -29,7 +29,8 @@ export const getProducts = async (filters: ProductFilters = {}) => {
             `${process.env.BACKEND_URL}/api/products/paginated${queryString ? `?${queryString}` : ""}`
         );
 
-        if (response.status === 404) {
+        // El backend puede responder un error sin cuerpo (p. ej. 403 ante un sort inválido): no intentar parsearlo.
+        if (!response.ok) {
             return {
                 ok: false,
             };
