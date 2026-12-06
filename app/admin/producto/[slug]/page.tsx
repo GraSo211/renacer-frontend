@@ -3,16 +3,7 @@ import { getProductBySlug } from "@/actions/products/getProductBySlug";
 import { ProductForm } from "@/components/adminComponents/productsComponents/ProductForm";
 import {  redirect } from "next/navigation";
 import React from "react";
-
-interface Product {
-    id: string;
-    name: string;
-    category: string;
-    description: string;
-    price: number;
-    images: string[];
-    slug: string;
-}
+import type { Product } from "@/types/product";
 
 interface Response {
     ok: boolean;
