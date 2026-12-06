@@ -31,7 +31,7 @@ export interface Product {
     finalPrice: number;
     saleStatus: SaleStatus;
     fragrances?: Fragrance[];
-    /** Promedio de reviews (1–5). Todavía no existe en el backend: la tarjeta lo muestra solo si llega. */
+    /** Promedio de reseñas (1–5, un decimal). Nulo si no tiene reseñas. */
     rating?: number | null;
     reviewCount?: number | null;
     created_at?: string;

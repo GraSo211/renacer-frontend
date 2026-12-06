@@ -74,7 +74,6 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
             <div className="flex flex-1 flex-col gap-1 p-4">
                 <div className="flex items-center justify-between gap-2 text-xs">
                     {categoryLabel && <span className={light ? "text-[#2b211a]/70" : "text-ink-soft"}>{categoryLabel}</span>}
-                    {/* Las reviews todavía no existen: la fila aparece sola cuando el backend mande rating. */}
                     {hasReviews && (
                         <span className={`ml-auto inline-flex items-center gap-1 font-semibold ${light ? "text-[#2b211a]" : "text-ink"}`}>
                             <IoStar className="text-amber-400" aria-hidden="true" />

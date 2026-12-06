@@ -23,6 +23,8 @@ import { getProductBySlug } from "@/actions/products/getProductBySlug";
 import { formatPrice } from "@/services/formatPrice";
 import { discountPercent, displayPrice, formatShortDate } from "@/lib/productPromo";
 import { getCategoryByValue } from "@/data/categories";
+import { ProductReviews } from "@/components/reviewComponents/ProductReviews";
+import { Stars } from "@/components/reviewComponents/Stars";
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
     // read route params
@@ -158,6 +160,15 @@ export default async function Page({ params }: Props) {
                             <span className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-amber-300">{product.category}</span>
                         )}
                         <h1 className="font-serif text-3xl leading-tight text-ink">{product.name}</h1>
+                        {!!product.reviewCount && product.rating != null && (
+                            <a href="#resenas" className="mt-1 inline-flex items-center gap-2 text-sm text-ink-soft underline-offset-4 hover:underline">
+                                <Stars rating={product.rating} size={16} />
+                                <span>
+                                    {product.rating.toFixed(1)}
+                                    <span className="sr-only"> de 5</span> ({product.reviewCount} {product.reviewCount === 1 ? "reseña" : "reseñas"})
+                                </span>
+                            </a>
+                        )}
                     </div>
                     <WishlistButton productId={product.id} productName={product.name} />
                 </div>
@@ -197,6 +208,10 @@ export default async function Page({ params }: Props) {
                 <h2 className="mt-6 font-serif text-2xl text-ink">Descripción</h2>
                 <p className="text-base text-ink-soft leading-relaxed">{product.description}</p>
             </div>
+
+            <div className="col-span-full bg-cream-300 h-[1px]"></div>
+
+            <ProductReviews productId={product.id} slug={product.slug} rating={product.rating} reviewCount={product.reviewCount} />
 
             <div className="col-span-full bg-cream-300 h-[1px]"></div>
 
