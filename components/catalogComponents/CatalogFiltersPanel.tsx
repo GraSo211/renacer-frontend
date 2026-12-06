@@ -10,7 +10,7 @@ const PRICE_DEBOUNCE_MS = 700;
 
 /** Contenido del sidebar de filtros. Se usa en el aside de escritorio y en el drawer de mobile. */
 export function CatalogFiltersPanel() {
-    const { filters, fragrances, update } = useCatalog();
+    const { filters, update } = useCatalog();
 
     return (
         <div className="flex flex-col divide-y divide-cream-200">
@@ -25,18 +25,6 @@ export function CatalogFiltersPanel() {
                 ))}
             </FilterSection>
 
-            {fragrances.length > 0 && (
-                <FilterSection title="Aromas" scroll={fragrances.length > 6}>
-                    {fragrances.map((f) => (
-                        <CheckOption
-                            key={f.id}
-                            label={f.name}
-                            checked={filters.fragranceIds.includes(f.id)}
-                            onChange={() => update({ fragranceIds: toggle(filters.fragranceIds, f.id) })}
-                        />
-                    ))}
-                </FilterSection>
-            )}
 
             <FilterSection title="Precio">
                 <PriceRange />

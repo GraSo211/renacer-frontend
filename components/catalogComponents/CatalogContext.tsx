@@ -2,14 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useMemo, useTransition, type ReactNode } from "react";
-import type { Fragrance } from "@/types/product";
 import { catalogHref, withFilters, type CatalogFilters } from "@/lib/catalogFilters";
 
 interface CatalogContextValue {
     filters: CatalogFilters;
     /** Categoría fija de la ruta /productos/<slug>, si se está en una. */
     routeCategory?: string;
-    fragrances: Fragrance[];
     /** Aplica un cambio de filtros/orden: nueva entrada en el historial, vuelve a la primera tanda. */
     update: (patch: Partial<CatalogFilters>) => void;
     /** Hay una navegación de filtros en curso. */
@@ -21,12 +19,10 @@ const CatalogContext = createContext<CatalogContextValue | null>(null);
 export function CatalogProvider({
     filters,
     routeCategory,
-    fragrances,
     children,
 }: {
     filters: CatalogFilters;
     routeCategory?: string;
-    fragrances: Fragrance[];
     children: ReactNode;
 }) {
     const router = useRouter();
@@ -40,7 +36,7 @@ export function CatalogProvider({
         [filters, routeCategory, router]
     );
 
-    const value = useMemo(() => ({ filters, routeCategory, fragrances, update, isPending }), [filters, routeCategory, fragrances, update, isPending]);
+    const value = useMemo(() => ({ filters, routeCategory, update, isPending }), [filters, routeCategory, update, isPending]);
     return <CatalogContext.Provider value={value}>{children}</CatalogContext.Provider>;
 }
 

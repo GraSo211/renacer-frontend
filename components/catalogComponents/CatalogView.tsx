@@ -1,8 +1,7 @@
-import { getFragrances } from "@/actions/fragrances/getFragrances";
 import { getProducts } from "@/actions/products/getProducts";
 import { Breadcrumbs, type Crumb } from "@/components/ui/Breadcrumbs";
 import { PAGE_SIZE, toProductQuery, type CatalogFilters } from "@/lib/catalogFilters";
-import type { Fragrance, ProductPage } from "@/types/product";
+import type { ProductPage } from "@/types/product";
 import { CatalogFiltersPanel } from "./CatalogFiltersPanel";
 import { CatalogProvider } from "./CatalogContext";
 import { CatalogResults } from "./CatalogResults";
@@ -19,10 +18,7 @@ interface Props {
 /** Página de catálogo compartida por /productos y /productos/[category]. */
 export async function CatalogView({ filters, title, description, breadcrumbs, routeCategory }: Props) {
     // Todas las tandas vistas en una sola consulta: ?page=2 → los primeros 36 productos.
-    const [res, fragrancesRes]: [{ ok: boolean; products?: ProductPage }, { ok: boolean; fragrances?: Fragrance[] }] = await Promise.all([
-        getProducts(toProductQuery(filters, 0, PAGE_SIZE * (filters.page + 1))),
-        getFragrances(),
-    ]);
+    const res: { ok: boolean; products?: ProductPage } = await getProducts(toProductQuery(filters, 0, PAGE_SIZE * (filters.page + 1)));
     const products = res.products?.content ?? [];
     const total = res.products?.totalElements ?? 0;
 
@@ -40,7 +36,7 @@ export async function CatalogView({ filters, title, description, breadcrumbs, ro
                 </div>
             </section>
 
-            <CatalogProvider filters={filters} routeCategory={routeCategory} fragrances={fragrancesRes.fragrances ?? []}>
+            <CatalogProvider filters={filters} routeCategory={routeCategory}>
                 <main className="mx-auto grid w-full max-w-7xl grid-cols-1 gap-8 px-4 py-10 lg:grid-cols-[240px_1fr] lg:gap-10">
                     <aside className="hidden lg:block" aria-labelledby="catalog-filters-title">
                         <h2 id="catalog-filters-title" className="mb-5 border-b border-cream-200 pb-4 text-lg font-bold text-ink">

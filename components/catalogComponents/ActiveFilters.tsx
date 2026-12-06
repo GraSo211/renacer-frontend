@@ -8,18 +8,13 @@ import { useCatalog } from "./CatalogContext";
 
 /** Chips de "Filtros activos": cada uno quita su filtro; "Limpiar todo" deja solo el orden. */
 export function ActiveFilters() {
-    const { filters, fragrances, update } = useCatalog();
+    const { filters, update } = useCatalog();
 
     const chips: { key: string; label: string; remove: () => void }[] = [
         ...filters.categories.map((value) => ({
             key: `c-${value}`,
             label: CATEGORIES.find((c) => c.value === value)?.label ?? value,
             remove: () => update({ categories: filters.categories.filter((v) => v !== value) }),
-        })),
-        ...filters.fragranceIds.map((id) => ({
-            key: `f-${id}`,
-            label: fragrances.find((f) => f.id === id)?.name ?? `Aroma #${id}`,
-            remove: () => update({ fragranceIds: filters.fragranceIds.filter((v) => v !== id) }),
         })),
         ...(filters.minPrice !== undefined || filters.maxPrice !== undefined
             ? [
@@ -64,7 +59,7 @@ export function ActiveFilters() {
             </ul>
             <button
                 type="button"
-                onClick={() => update({ categories: [], fragranceIds: [], promos: [], availability: [], minPrice: undefined, maxPrice: undefined })}
+                onClick={() => update({ categories: [], promos: [], availability: [], minPrice: undefined, maxPrice: undefined })}
                 className="min-h-8 px-1 text-sm font-medium text-amber-400 underline underline-offset-4 hover:text-amber-300"
             >
                 Limpiar todo

@@ -35,7 +35,6 @@ export interface ProductFilters {
     category?: string | string[];
     minPrice?: number;
     maxPrice?: number;
-    fragranceId?: number | number[];
     promo?: Promo[];
     availability?: Availability[];
     sort?: string;
