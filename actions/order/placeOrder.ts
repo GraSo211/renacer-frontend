@@ -1,7 +1,6 @@
 "use server";
 
 import { auth } from "@/auth.config";
-import { priceOrder } from "@/lib/orderPricing";
 
 interface ProductToOrder {
     productId: string;
@@ -22,18 +21,6 @@ interface Address {
     pais: string;
     telefono: string;
 }
-interface Product {
-    id: string;
-    name: string;
-    category: string;
-    description: string;
-    price: number;
-    /** Precio a cobrar: el de oferta si está vigente. Lo calcula el backend. */
-    finalPrice: number;
-    images: string[];
-    slug: string;
-}
-
 export const placeOrder = async (products: ProductToOrder[], address: Address) => {
     const session = await auth();
     if (!session?.user) {
@@ -43,32 +30,12 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         };
     }
 
-    // Obtenemos los ids de los productos y los buscamos
-    const ids: string[] = products.map((p) => {
-        return p.productId;
-    });
-    let requestParam: string = "";
-    ids.map((id) => {
-        requestParam += "ids=" + id + "&";
-    });
-    const resProducts = await fetch(`${process.env.BACKEND_URL}/api/products/ids?${requestParam}`, { cache: "no-store" });
-    if (!resProducts.ok) {
-        return { ok: false, message: "No pudimos confirmar los precios. Probá de nuevo en unos minutos." };
-    }
-    const dataProducts: Product[] = await resProducts.json();
-
-
-    // Si el precio vigente cambió desde que el cliente lo vio en el carrito, se frena acá para avisarle.
-    // (Los precios y totales del pedido los calcula el backend; el front no los envía.)
-    const pricing = priceOrder(products, dataProducts);
-    if (!pricing.ok) {
-        return { ok: false, message: pricing.message, prices: pricing.prices };
-    }
-
-
+    // Los precios y totales los calcula el backend. expectedPrice es el precio que vio el cliente:
+    // si ya no es el vigente, el backend responde 409 con los precios actuales y no crea el pedido.
     const dataForOrder = {
         orderItems: products.map((p) => ({
             quantity: p.quantity,
+            expectedPrice: p.price,
             color: p.color,
             aroma: p.aroma,
             product: p.productId,
@@ -85,6 +52,14 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         body: JSON.stringify(dataForOrder),
     });
     if (!orderRes.ok) {
+        const error: { message?: string; prices?: Record<string, number> } = await orderRes.json().catch(() => ({}));
+        if (orderRes.status === 409 && error.prices) {
+            return { ok: false, message: error.message ?? "Cambiaron los precios. Revisá el total antes de confirmar.", prices: error.prices };
+        }
+        // 400: producto agotado, sin stock suficiente o no disponible; el backend explica cuál.
+        if (orderRes.status === 400 && error.message) {
+            return { ok: false, message: error.message };
+        }
         return { ok: false, message: "No se pudo crear el pedido." };
     }
 

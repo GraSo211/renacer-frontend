@@ -41,6 +41,7 @@ const cartStore: StateCreator<Cart> = (set, get) => ({
     getOrderInformation:()=>{
         const {cart} = get();
         const subTotal = cart.reduce((total, i)=> total + i.price * i.quantity, 0);
+        // Estimado para mostrar: el IVA que se cobra lo define OrderService.TAX_RATE en el backend.
         const taxes = subTotal * 0.15;
         const total = subTotal + taxes;
         const cantProds = cart.reduce((total, i)=> total + i.quantity, 0);
