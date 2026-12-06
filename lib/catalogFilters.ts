@@ -6,7 +6,7 @@ import type { Availability, ProductFilters, Promo } from "@/types/product";
  * filtros, el orden y cuántas tandas de "Cargar más" hay cargadas se leen y se
  * escriben acá, así "Atrás" y los links compartidos reconstruyen la misma vista.
  *
- *   /productos?category=ENVASE,MOLDE&fragranceId=1,3&promo=OFERTA&availability=IN_STOCK
+ *   /productos?category=ENVASE,MOLDE&promo=OFERTA&availability=IN_STOCK
  *             &minPrice=1000&maxPrice=5000&sort=price_asc&page=2
  *
  * /productos/<slug> es la entrada por categoría: mientras esa siga siendo la única categoría
@@ -16,7 +16,6 @@ import type { Availability, ProductFilters, Promo } from "@/types/product";
  */
 export interface CatalogFilters {
     categories: string[];
-    fragranceIds: number[];
     promos: Promo[];
     availability: Availability[];
     minPrice?: number;
@@ -71,7 +70,6 @@ export function parseCatalogFilters(sp: RawParams, fixedCategory?: string): Cata
     const sort = Array.isArray(sp.sort) ? sp.sort[0] : sp.sort;
     return {
         categories: fixedCategory ? [fixedCategory] : oneOf(categoryValues)(list(sp.category)),
-        fragranceIds: [...new Set(list(sp.fragranceId).map(Number).filter((n) => Number.isInteger(n) && n > 0))],
         promos: oneOf(PROMO_OPTIONS.map((o) => o.value))(list(sp.promo)),
         availability: oneOf(AVAILABILITY_OPTIONS.map((o) => o.value))(list(sp.availability)),
         minPrice: positiveNumber(sp.minPrice),
@@ -98,7 +96,6 @@ export function catalogHref(f: CatalogFilters, routeCategory?: string): string {
             ? CATEGORIES.find((c) => c.value === routeCategory)
             : undefined;
     if (!single && f.categories.length) params.set("category", f.categories.join(","));
-    if (f.fragranceIds.length) params.set("fragranceId", f.fragranceIds.join(","));
     if (f.promos.length) params.set("promo", f.promos.join(","));
     if (f.availability.length) params.set("availability", f.availability.join(","));
     if (f.minPrice !== undefined) params.set("minPrice", String(f.minPrice));
@@ -119,7 +116,6 @@ export function filtersKey(f: CatalogFilters): string {
 export function countActiveFilters(f: CatalogFilters): number {
     return (
         f.categories.length +
-        f.fragranceIds.length +
         f.promos.length +
         f.availability.length +
         (f.minPrice !== undefined || f.maxPrice !== undefined ? 1 : 0)
@@ -130,7 +126,6 @@ export function countActiveFilters(f: CatalogFilters): number {
 export function toProductQuery(f: CatalogFilters, page: number, size: number): ProductFilters {
     return {
         category: f.categories,
-        fragranceId: f.fragranceIds,
         promo: f.promos,
         availability: f.availability,
         minPrice: f.minPrice,

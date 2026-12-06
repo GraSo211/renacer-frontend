@@ -4,7 +4,7 @@ import { parseCatalogFilters } from "@/lib/catalogFilters";
 
 const title = "Velas artesanales: todos los productos";
 const description =
-    "Comprá velas artesanales de cera de soja hechas a mano: velas en envase y de molde con aromas únicos. Filtrá por categoría, fragancia o precio.";
+    "Comprá velas artesanales de cera de soja hechas a mano: velas en envase y de molde con aromas únicos. Elegí tu aroma favorito al comprar.";
 
 export const metadata: Metadata = {
     title,
@@ -27,7 +27,7 @@ export default async function Page({ searchParams }: Props) {
         <CatalogView
             filters={filters}
             title="Todos los productos"
-            description="Velas hechas a mano con cera de soja. Filtrá por categoría, aroma o precio."
+            description="Velas hechas a mano con cera de soja. Filtrá por categoría o precio y elegí tu aroma al comprar."
             breadcrumbs={[{ label: "Inicio", href: "/" }, { label: "Productos" }]}
         />
     );

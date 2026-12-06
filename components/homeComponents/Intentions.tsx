@@ -20,7 +20,7 @@ export async function Intentions() {
                     {intentions.map((f) => (
                         <li key={f.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc((100%-3rem)/3)]">
                             <Link
-                                href={`/productos?fragranceId=${f.id}`}
+                                href="/productos"
                                 className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-[#1a1512] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f]"
                             >
                                 <Image
