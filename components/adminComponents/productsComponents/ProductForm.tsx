@@ -14,6 +14,11 @@ import { getFragrances } from "@/actions/fragrances/getFragrances";
 import { Field } from "@/components/ui/Field";
 import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
+import { FormSection } from "./FormSection";
+import { SaleFields } from "./SaleFields";
+import { NewFields } from "./NewFields";
+import type { ProductFormValues } from "./productFormTypes";
+import { arLocalInputToIso, defaultNewUntil, isoToArLocalInput } from "@/lib/productPromo";
 import { Button } from "@/components/ui/Button";
 import type { Fragrance, Product as ProductType } from "@/types/product";
 
@@ -21,20 +26,9 @@ interface Props {
     product?: ProductType;
 }
 
-interface FormValues {
-    name: string;
-    description: string;
-    price: number;
-    category: string;
-    stock: number;
-    featured: boolean;
-    badge: "NUEVO" | "OFERTA" | "";
-    salePrice: number | null;
-}
-
 export const ProductForm = ({ product }: Props) => {
     const [files, setFiles] = useState<null | readonly FileWithPath[]>(null);
-    const [message, setMessage] = useState("");
+    const [message, setMessage] = useState<{ tone: "ok" | "error"; text: string } | null>(null);
     const [messageImage, setMessageImage] = useState("");
     const [fragrances, setFragrances] = useState<Fragrance[]>([]);
     const [selectedFragrances, setSelectedFragrances] = useState<number[]>([]);
@@ -42,8 +36,11 @@ export const ProductForm = ({ product }: Props) => {
     const {
         register,
         handleSubmit,
-        formState: { isValid },
-    } = useForm<FormValues>({
+        control,
+        setValue,
+        formState: { errors, isValid, isSubmitting },
+    } = useForm<ProductFormValues>({
+        mode: "onChange",
         defaultValues: {
             name: product?.name ?? "",
             description: product?.description ?? "",
@@ -51,8 +48,11 @@ export const ProductForm = ({ product }: Props) => {
             category: product?.category ?? "",
             stock: product?.stock ?? 0,
             featured: product?.featured ?? false,
-            badge: product?.badge ?? "",
+            onSaleEnabled: product?.salePrice != null,
             salePrice: product?.salePrice ?? null,
+            saleStartsAt: isoToArLocalInput(product?.saleStartsAt),
+            saleEndsAt: isoToArLocalInput(product?.saleEndsAt),
+            newUntil: isoToArLocalInput(product?.newUntil ?? defaultNewUntil(product?.created_at)),
         },
     });
 
@@ -71,50 +71,40 @@ export const ProductForm = ({ product }: Props) => {
         setSelectedFragrances((prev) => (prev.includes(id) ? prev.filter((f) => f !== id) : [...prev, id]));
     };
 
-    const onSubmit = async (data: FormValues) => {
+    const totalImages = (product?.images.length ?? 0) + (files?.length ?? 0);
+    const missingImages = totalImages < 2;
+    const disabledReason = missingImages ? "Faltan imágenes: mínimo 2." : !isValid ? "Revisá los campos marcados." : null;
+
+    const onSubmit = async (data: ProductFormValues) => {
+        setMessage(null);
+        // Sin oferta se limpian precio y fechas, así una oferta anterior deja de aplicar.
+        const onSale = data.onSaleEnabled;
         const payload = {
-            ...data,
-            salePrice: data.salePrice ? Number(data.salePrice) : null,
+            name: data.name,
+            description: data.description,
+            category: data.category,
+            featured: data.featured,
             price: Number(data.price),
             stock: Number(data.stock),
+            salePrice: onSale ? Number(data.salePrice) : null,
+            saleStartsAt: onSale ? arLocalInputToIso(data.saleStartsAt) : null,
+            saleEndsAt: onSale ? arLocalInputToIso(data.saleEndsAt) : null,
+            newUntil: arLocalInputToIso(data.newUntil),
             fragranceIds: selectedFragrances,
         };
 
-        if (product?.id) {
-            //actualizar producto
-            const formData = new FormData();
-            formData.append("productModel", new Blob([JSON.stringify(payload)], { type: "application/json" }));
-            formData.append("imagesProduct", JSON.stringify(product.images));
-            if (files && files.length > 0) {
-                files.forEach((file) => {
-                    formData.append("images", file);
-                });
-            }
+        const formData = new FormData();
+        formData.append("productModel", new Blob([JSON.stringify(payload)], { type: "application/json" }));
+        if (product?.id) formData.append("imagesProduct", JSON.stringify(product.images));
+        files?.forEach((file) => formData.append("images", file));
 
-            const res = await updateProduct(product.id, formData, product.slug);
-            if (res.ok) {
-                setMessage("Producto Actualizado con éxito");
-                router.replace("/admin/productos");
-            } else {
-                setMessage("Error al actualizar producto");
-            }
+        const res = product?.id ? await updateProduct(product.id, formData, product.slug) : await createProduct(formData);
+        if (res.ok) {
+            setMessage({ tone: "ok", text: product?.id ? "Producto actualizado." : "Producto creado." });
+            router.replace("/admin/productos");
         } else {
-            //crear producto
-            const formData = new FormData();
-            formData.append("productModel", new Blob([JSON.stringify(payload)], { type: "application/json" }));
-            if (files && files.length > 0) {
-                files.forEach((file) => {
-                    formData.append("images", file);
-                });
-            }
-
-            const res = await createProduct(formData);
-            if (res.ok) {
-                setMessage("Producto creado con éxito");
-                router.replace("/admin/productos");
-            } else {
-                setMessage("Error al crear producto");
-            }
+            const fallback = product?.id ? "No se pudo actualizar el producto." : "No se pudo crear el producto.";
+            setMessage({ tone: "error", text: res.message ?? fallback });
         }
     };
 
@@ -130,59 +120,65 @@ export const ProductForm = ({ product }: Props) => {
     };
 
     return (
-        <form onSubmit={handleSubmit(onSubmit)} className="grid px-5 mb-16 grid-cols-1 sm:px-0 sm:grid-cols-2 gap-6">
-            {/* Textos */}
-            <div className="w-full flex flex-col gap-4">
-                <Field label="Título" htmlFor="name" required>
-                    <Input id="name" {...register("name", { required: true })} />
-                </Field>
-
-                <Field label="Descripción" htmlFor="description" required>
-                    <textarea
-                        id="description"
-                        rows={5}
-                        className="w-full rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
-                        {...register("description", { required: true })}
-                    ></textarea>
-                </Field>
-
-                <div className="grid grid-cols-2 gap-4">
-                    <Field label="Precio" htmlFor="price" required>
-                        <Input id="price" type="number" step="0.01" min="0" {...register("price", { required: true, min: 0 })} />
+        <form onSubmit={handleSubmit(onSubmit)} className="grid px-5 mb-16 grid-cols-1 sm:px-0 lg:grid-cols-2 gap-6" noValidate>
+            <div className="w-full flex flex-col gap-6">
+                <FormSection title="Información">
+                    <Field label="Nombre" htmlFor="name" required error={errors.name && "Ingresá el nombre"}>
+                        <Input id="name" invalid={!!errors.name} {...register("name", { required: true })} />
                     </Field>
-                    <Field label="Precio oferta" htmlFor="salePrice">
-                        <Input id="salePrice" type="number" step="0.01" min="0" placeholder="Opcional" {...register("salePrice", { min: 0 })} />
-                    </Field>
-                </div>
 
-                <div className="grid grid-cols-2 gap-4">
-                    <Field label="Stock" htmlFor="stock" required>
-                        <Input id="stock" type="number" min="0" {...register("stock", { required: true, min: 0 })} />
+                    <Field label="Descripción" htmlFor="description" required error={errors.description && "Ingresá la descripción"}>
+                        <textarea
+                            id="description"
+                            rows={5}
+                            className="w-full rounded-lg border border-cream-300 bg-cream-50 px-4 py-3 text-ink focus-visible:outline-3 focus-visible:outline-amber-400"
+                            {...register("description", { required: true })}
+                        ></textarea>
                     </Field>
-                    <Field label="Categoría" htmlFor="category" required>
+
+                    <Field label="Categoría" htmlFor="category" required error={errors.category && "Elegí una categoría"}>
                         <Select id="category" {...register("category", { required: true })}>
                             <option value="">[Seleccione]</option>
                             <option value="MOLDE">Molde</option>
                             <option value="ENVASE">Envase</option>
                         </Select>
                     </Field>
-                </div>
+                </FormSection>
 
-                <Field label="Etiqueta" htmlFor="badge">
-                    <Select id="badge" {...register("badge")}>
-                        <option value="">Sin etiqueta</option>
-                        <option value="NUEVO">Nuevo</option>
-                        <option value="OFERTA">Oferta</option>
-                    </Select>
-                </Field>
+                <FormSection title="Precio y stock">
+                    <div className="grid grid-cols-2 gap-4">
+                        <Field label="Precio" htmlFor="price" required error={errors.price && "Ingresá un precio mayor a 0"}>
+                            <Input
+                                id="price"
+                                type="number"
+                                step="0.01"
+                                min="0"
+                                invalid={!!errors.price}
+                                {...register("price", { required: true, validate: (v) => Number(v) > 0, deps: ["salePrice"] })}
+                            />
+                        </Field>
+                        <Field label="Stock" htmlFor="stock" required error={errors.stock && "Ingresá el stock (0 o más)"}>
+                            <Input id="stock" type="number" min="0" invalid={!!errors.stock} {...register("stock", { required: true, min: 0 })} />
+                        </Field>
+                    </div>
+                </FormSection>
 
-                <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-cream-300 bg-cream-50 px-4 py-3">
-                    <input type="checkbox" className="h-5 w-5 accent-amber-500" {...register("featured")} />
-                    <span className="font-semibold text-ink">Destacado en la página de inicio</span>
-                </label>
+                <FormSection title="Oferta" description="Programá un precio especial con fecha de inicio y fin. Vence sola.">
+                    <SaleFields product={product} control={control} register={register} errors={errors} />
+                </FormSection>
 
-                <div className="flex flex-col gap-2">
-                    <span className="text-sm font-semibold text-ink">Aromas</span>
+                <FormSection title="Novedad" description="Los productos nuevos llevan la etiqueta NUEVO y aparecen en Novedades.">
+                    <NewFields control={control} register={register} setValue={setValue} />
+                </FormSection>
+
+                <FormSection title="Visibilidad">
+                    <label className="flex cursor-pointer items-center gap-3 rounded-lg border border-cream-300 bg-cream-50 px-4 py-3">
+                        <input type="checkbox" className="h-5 w-5 accent-amber-500" {...register("featured")} />
+                        <span className="font-semibold text-ink">Destacado en la página de inicio</span>
+                    </label>
+                </FormSection>
+
+                <FormSection title="Aromas">
                     <div className="flex flex-wrap gap-2">
                         {fragrances.map((f) => {
                             const active = selectedFragrances.includes(f.id);
@@ -205,19 +201,28 @@ export const ProductForm = ({ product }: Props) => {
                         })}
                         {fragrances.length === 0 && <span className="text-sm text-ink-soft/70">No hay aromas disponibles.</span>}
                     </div>
-                </div>
+                </FormSection>
 
-                <Button type="submit" disabled={!isValid || ((files === null || files?.length < 2) && product && product.images.length < 2)} className="w-full">
-                    Guardar
-                </Button>
-                <span className="font-semibold text-ink">{message}</span>
+                <div className="flex flex-col gap-2">
+                    <Button type="submit" disabled={!!disabledReason || isSubmitting} loading={isSubmitting} className="w-full">
+                        Guardar
+                    </Button>
+                    {disabledReason && <p className="text-sm text-ink-soft/80">{disabledReason}</p>}
+                    <div role="status" aria-live="polite">
+                        {message && (
+                            <p className={clsx("font-semibold", message.tone === "ok" ? "text-sage-700" : "text-terracotta-600")}>{message.text}</p>
+                        )}
+                    </div>
+                </div>
             </div>
 
             {/* Fotos */}
             <div className="w-full flex flex-col gap-4">
-                <div className="flex flex-col gap-2">
-                    <span className="text-sm font-semibold text-ink">Imágenes</span>
-                    <span className="text-sm font-medium text-ink-soft/70">*Mínimo 2 imágenes</span>
+                <div className="flex flex-col gap-2 rounded-card border border-cream-300 bg-cream-50/40 p-5">
+                    <h2 className="text-base font-semibold text-ink">Imágenes</h2>
+                    <p className="text-sm text-ink-soft/80">
+                        Mínimo 2 imágenes (PNG o JPG, hasta 5 MB). {totalImages > 0 && `Cargadas: ${totalImages}.`}
+                    </p>
                     <DragAndDrop options={{ accept: { "image/png": [], "image/jpeg": [] }, maxFiles: 5, maxSize: 5242880 }} setFiles={setFiles} />
                     {product && (
                         <div className="flex flex-wrap gap-3 mt-2">

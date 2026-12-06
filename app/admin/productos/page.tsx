@@ -3,6 +3,11 @@ import { getPaginatedProducts } from "@/actions/products/getPaginatedProducts";
 import { auth } from "@/auth.config";
 import Pagination from "@/components/utilComponents/Pagination";
 import { Badge } from "@/components/ui/Badge";
+import { PromoStatusChips } from "@/components/adminComponents/productsComponents/PromoStatusChips";
+import { formatPrice } from "@/services/formatPrice";
+import { displayPrice } from "@/lib/productPromo";
+import type { ProductPage, Promo } from "@/types/product";
+import clsx from "clsx";
 import { Button } from "@/components/ui/Button";
 
 import Image from "next/image";
@@ -13,36 +18,16 @@ export const metadata = {
     title: "Productos",
 };
 
-interface ProductPageable {
-    content: Product[];
-    last: boolean;
-    totalPages: number;
-    totalElements: number;
-    number: number;
-    first: boolean;
-    empty: boolean;
-}
-
 interface Res {
-    products?: ProductPageable;
+    products?: ProductPage;
     ok: boolean;
 }
 
-interface Product {
-    id: string;
-    name: string;
-    description: string;
-    category: string;
-    images: string[];
-    price: number;
-    salePrice?: number | null;
-    stock?: number | null;
-    featured?: boolean;
-    badge?: "NUEVO" | "OFERTA" | null;
-    slug: string;
-    created_at: string;
-    updated_at: string;
-}
+const TABS: { label: string; promo?: Promo }[] = [
+    { label: "Todos" },
+    { label: "En oferta", promo: "OFERTA" },
+    { label: "Nuevos", promo: "NUEVO" },
+];
 
 interface Props {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;
@@ -50,13 +35,15 @@ interface Props {
 
 export default async function page({ searchParams }: Props) {
     const size = 10;
-    const page = (await searchParams).page ?? 0;
-    const res: Res = await getPaginatedProducts(size, Number(page));
+    const params = await searchParams;
+    const page = params.page ?? 0;
+    const promo = TABS.find((t) => t.promo && t.promo === params.promo)?.promo;
+    const res: Res = await getPaginatedProducts(size, Number(page), promo);
     const session = await auth();
     if (session?.user.role !== "ADMIN") {
         redirect("/auth/login");
     }
-    const products: ProductPageable = res.products!;
+    const products: ProductPage = res.products!;
     return (
         <main className="flex flex-col p-4 gap-5">
             <div className="flex justify-between items-center">
@@ -65,6 +52,25 @@ export default async function page({ searchParams }: Props) {
                     <Button>Nuevo Producto</Button>
                 </Link>
             </div>
+
+            <nav aria-label="Filtrar productos" className="flex flex-wrap gap-2">
+                {TABS.map((tab) => {
+                    const active = tab.promo === promo;
+                    return (
+                        <Link
+                            key={tab.label}
+                            href={tab.promo ? `/admin/productos?promo=${tab.promo}` : "/admin/productos"}
+                            aria-current={active ? "page" : undefined}
+                            className={clsx(
+                                "rounded-full border px-4 py-2 text-sm font-medium transition-colors",
+                                active ? "border-amber-500 bg-amber-500 text-white" : "border-cream-300 text-ink hover:bg-cream-200"
+                            )}
+                        >
+                            {tab.label}
+                        </Link>
+                    );
+                })}
+            </nav>
 
             <div className="flex flex-col h-full items-center gap-3 overflow-x-auto rounded-card bg-night-card p-4 shadow-soft border border-cream-200">
                 <table className="min-w-full">
@@ -75,11 +81,18 @@ export default async function page({ searchParams }: Props) {
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Categoría</th>
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Precio</th>
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Stock</th>
-                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Etiqueta</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Estado</th>
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Destacado</th>
                         </tr>
                     </thead>
                     <tbody>
+                        {products.content.length === 0 && (
+                            <tr>
+                                <td colSpan={7} className="px-6 py-10 text-center text-sm text-ink-soft">
+                                    {promo === "OFERTA" ? "No hay productos con oferta vigente." : promo === "NUEVO" ? "No hay productos nuevos." : "Todavía no hay productos."}
+                                </td>
+                            </tr>
+                        )}
                         {products.content.map((product) => (
                             <tr key={product.id} className="border-b border-white/5 transition duration-300 ease-in-out hover:bg-white/[0.03]">
                                 <td className="px-6 py-4 whitespace-nowrap">
@@ -94,13 +107,13 @@ export default async function page({ searchParams }: Props) {
                                 </td>
                                 <td className="text-sm text-ink-soft px-6 py-4 whitespace-nowrap">{product.category === "MOLDE" ? "Molde" : "Envase"}</td>
                                 <td className="text-sm text-ink px-6 py-4 whitespace-nowrap font-bold">
-                                    {product.salePrice && product.salePrice < product.price ? (
+                                    {product.onSale ? (
                                         <span className="flex flex-col">
-                                            <span className="text-terracotta-600">$ {product.salePrice}</span>
-                                            <span className="text-xs text-ink-soft/60 line-through">$ {product.price}</span>
+                                            <span className="text-terracotta-600">{formatPrice(displayPrice(product))}</span>
+                                            <span className="text-xs text-ink-soft/60 line-through">{formatPrice(product.price)}</span>
                                         </span>
                                     ) : (
-                                        `$ ${product.price}`
+                                        formatPrice(product.price)
                                     )}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
@@ -111,9 +124,7 @@ export default async function page({ searchParams }: Props) {
                                     )}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
-                                    {product.badge === "NUEVO" && <Badge tone="amber">NUEVO</Badge>}
-                                    {product.badge === "OFERTA" && <Badge tone="terracotta">OFERTA</Badge>}
-                                    {!product.badge && <span className="text-sm text-ink-soft/50">—</span>}
+                                    <PromoStatusChips product={product} />
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
                                     {product.featured ? (

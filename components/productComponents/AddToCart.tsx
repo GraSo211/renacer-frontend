@@ -1,6 +1,7 @@
 "use client";
 import React, { useState } from "react";
 import { MdAddShoppingCart } from "react-icons/md";
+import { displayPrice } from "@/lib/productPromo";
 import { useCart } from "@/services/stores/cart";
 import { QuantityStepper } from "@/components/ui/QuantityStepper";
 import { Label } from "@/components/ui/Label";
@@ -49,7 +50,8 @@ export default function AddToCart({ product, aromas }: Props) {
         product.fragrances && product.fragrances.length > 0 ? product.fragrances : aromas;
 
     const addProductToCart = (producto: Product) => {
-        const productCart: ProductCart = { ...producto, quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
+        // Se guarda el precio final (con oferta si está vigente): es el que se cobra.
+        const productCart: ProductCart = { ...producto, price: displayPrice(producto), quantity: cantproducts, fragrance: aromaSeleccionado, color: colorSeleccionado };
         addToCart(productCart);
         setAdded(true);
         setTimeout(() => setAdded(false), 2000);

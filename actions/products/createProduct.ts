@@ -21,6 +21,15 @@ export const createProduct = async (product: FormData) => {
             },
         });
 
+        // Errores del backend (p. ej. 400 de validación): devolver su mensaje para mostrarlo en el formulario.
+        if (!response.ok) {
+            const error = await response.json().catch(() => null);
+            return {
+                ok: false,
+                message: typeof error?.message === "string" ? (error.message as string) : undefined,
+            };
+        }
+
         const data = await response.json();
 
         revalidatePath("/");

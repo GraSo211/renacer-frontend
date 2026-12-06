@@ -2,6 +2,7 @@ import { PageHeading } from "@/components/ui/PageHeading";
 import React from "react";
 
 import Link from "next/link";
+import { CartPriceSync } from "@/components/cartComponents/CartPriceSync";
 import ProductsInCart from "../../components/cartComponents/ProductsInCart";
 import OrderSummary from "../../components/cartComponents/OrderSummary";
 
@@ -18,6 +19,7 @@ export default function Page() {
                             Continuar Comprando
                         </Link>
 
+                        <CartPriceSync />
                         <ProductsInCart />
                     </section>
 

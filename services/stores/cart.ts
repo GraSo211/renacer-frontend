@@ -25,6 +25,8 @@ interface Cart {
     removeFromCart: (product: ProductCart) => void;
     updateProductQuantity: (product: ProductCart, quantity: number) => void;
     clearCart: () => void;
+    /** Actualiza precios desactualizados (p. ej. terminó una oferta). Devuelve los nombres que cambiaron. */
+    syncPrices: (prices: Record<string, number>) => string[];
 }
 
 const cartStore: StateCreator<Cart> = (set, get) => ({
@@ -91,6 +93,19 @@ const cartStore: StateCreator<Cart> = (set, get) => ({
     },
 
     clearCart: () => set({ cart: [] }),
+
+    syncPrices: (prices: Record<string, number>) => {
+        const { cart } = get();
+        const changed = new Set<string>();
+        const updated = cart.map((item) => {
+            const price = prices[item.id];
+            if (price === undefined || price === item.price) return item;
+            changed.add(item.name);
+            return { ...item, price };
+        });
+        if (changed.size > 0) set({ cart: updated });
+        return [...changed];
+    },
 });
 
 export const useCart = create<Cart>()(persist(cartStore, { name: "cart" }));

@@ -6,7 +6,8 @@ export interface Fragrance {
     intention?: string | null;
 }
 
-export type ProductBadge = "NUEVO" | "OFERTA" | null;
+/** Estado de la oferta, calculado por el backend en cada lectura. */
+export type SaleStatus = "NONE" | "SCHEDULED" | "ACTIVE" | "EXPIRED";
 
 export interface Product {
     id: string;
@@ -18,8 +19,17 @@ export interface Product {
     images: string[];
     stock?: number | null;
     featured?: boolean;
-    badge?: ProductBadge;
     salePrice?: number | null;
+    /** Fechas ISO (UTC). Sin inicio: rige ya. Sin fin: no vence. */
+    saleStartsAt?: string | null;
+    saleEndsAt?: string | null;
+    /** Hasta cuándo se muestra como nuevo. Sin valor: alta + 30 días. */
+    newUntil?: string | null;
+    /** Calculados por el backend: usar siempre estos, no recalcular la oferta en el front. */
+    isNew: boolean;
+    onSale: boolean;
+    finalPrice: number;
+    saleStatus: SaleStatus;
     fragrances?: Fragrance[];
     /** Promedio de reviews (1–5). Todavía no existe en el backend: la tarjeta lo muestra solo si llega. */
     rating?: number | null;
