@@ -3,7 +3,7 @@ import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
-import { IoTicketOutline } from "react-icons/io5";
+import { IoHelpCircleOutline, IoTicketOutline } from "react-icons/io5";
 import { FaUsers } from "react-icons/fa6";
 
 export const metadata: Metadata = {
@@ -44,6 +44,13 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
                     >
                         <FaUsers size={22} aria-hidden="true" />
                         <span>Usuarios</span>
+                    </Link>
+                    <Link
+                        href="/admin/preguntas"
+                        className="flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-ink transition-colors hover:bg-cream-200"
+                    >
+                        <IoHelpCircleOutline size={22} aria-hidden="true" />
+                        <span>Preguntas</span>
                     </Link>
                 </nav>
             </aside>

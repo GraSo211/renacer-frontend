@@ -1,7 +1,7 @@
 "use client";
 import Link from "next/link";
 import React, { useEffect, useRef } from "react";
-import { IoCartOutline, IoCloseOutline, IoHeartOutline, IoHomeOutline, IoLogInOutline, IoLogOutOutline, IoPersonOutline, IoTicketOutline } from "react-icons/io5";
+import { IoCartOutline, IoCloseOutline, IoHeartOutline, IoHelpCircleOutline, IoHomeOutline, IoLogInOutline, IoLogOutOutline, IoPersonOutline, IoTicketOutline } from "react-icons/io5";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
 import { useSideMenu } from "../../services/stores/sideMenu";
@@ -130,6 +130,10 @@ export const SideBar = () => {
                         <Link href={"/admin/usuarios"} className={linkBase} onClick={() => closeMenu()}>
                             <FaUsers size={28} aria-hidden="true" />
                             <span>Usuarios</span>
+                        </Link>
+                        <Link href={"/admin/preguntas"} className={linkBase} onClick={() => closeMenu()}>
+                            <IoHelpCircleOutline size={28} aria-hidden="true" />
+                            <span>Preguntas</span>
                         </Link>
                     </>
                 )}

@@ -47,6 +47,9 @@ export default function Footer() {
                     <Link className="text-sm font-medium text-white transition-colors hover:text-amber-300" href="/aromas">
                         Aromas
                     </Link>
+                    <Link className="text-sm font-medium text-white transition-colors hover:text-amber-300" href="/preguntas-frecuentes">
+                        Preguntas frecuentes
+                    </Link>
                 </nav>
 
                 {/* Separador */}
