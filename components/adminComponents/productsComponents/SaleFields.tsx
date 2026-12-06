@@ -82,7 +82,7 @@ export function SaleFields({ product, control, register, errors }: Props) {
 
                     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                         <Field label="Empieza" htmlFor="saleStartsAt" hint="Vacío: empieza al guardar.">
-                            <Input id="saleStartsAt" type="datetime-local" {...register("saleStartsAt")} />
+                            <Input id="saleStartsAt" type="datetime-local" {...register("saleStartsAt", { deps: ["saleEndsAt"] })} />
                         </Field>
                         <Field label="Termina" htmlFor="saleEndsAt" hint="Vacío: no vence." error={errors.saleEndsAt?.message}>
                             <Input
@@ -91,7 +91,6 @@ export function SaleFields({ product, control, register, errors }: Props) {
                                 invalid={!!errors.saleEndsAt}
                                 aria-invalid={!!errors.saleEndsAt}
                                 {...register("saleEndsAt", {
-                                    deps: ["saleStartsAt"],
                                     validate: (value, values) =>
                                         !values.onSaleEnabled || !value || !values.saleStartsAt || value > values.saleStartsAt
                                             ? true
