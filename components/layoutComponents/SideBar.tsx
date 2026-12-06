@@ -141,18 +141,16 @@ export const SideBar = () => {
                     </Link>
                 ) : (
                     <>
-                        {!isAdmin && (
-                            <>
-                                <Link href={"/perfil"} className={linkBase} onClick={() => closeMenu()}>
-                                    <IoPersonOutline size={28} aria-hidden="true" />
-                                    <span>Perfil</span>
-                                </Link>
-                                <Link href={"/pedidos"} className={linkBase} onClick={() => closeMenu()}>
-                                    <IoTicketOutline size={28} aria-hidden="true" />
-                                    <span>Pedidos</span>
-                                </Link>
-                            </>
-                        )}
+                        {/* Perfil e historial propio: para todos, también el admin */}
+                        {isAdmin && <h2 className="font-semibold text-2xl my-5 text-center text-amber-300">Mi cuenta</h2>}
+                        <Link href={"/perfil"} className={linkBase} onClick={() => closeMenu()}>
+                            <IoPersonOutline size={28} aria-hidden="true" />
+                            <span>Perfil</span>
+                        </Link>
+                        <Link href={"/pedidos"} className={linkBase} onClick={() => closeMenu()}>
+                            <IoTicketOutline size={28} aria-hidden="true" />
+                            <span>Mis pedidos</span>
+                        </Link>
                         <Link href={"/"} className={linkBase} onClick={handleExit}>
                             <IoLogOutOutline size={28} aria-hidden="true" />
                             <span>Salir</span>

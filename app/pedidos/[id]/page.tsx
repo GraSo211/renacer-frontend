@@ -73,31 +73,12 @@ export default async function Page({ params }: Props) {
         redirect("/");
     }
 
-    const taxItem: OrderItem = {
-        id: "tax",
-        quantity: 1,
-        price: order.tax,
-        color: "",
-        aroma: "",
-        product: {
-            id: "tax",
-            name: "tax",
-            description: "All taxes.",
-            category: "",
-            images: [""],
-            price: order.tax,
-            slug: "taxes",
-        },
-    };
-    const orderToSend: OrderItem[] = [...order.orderItems];
-    orderToSend.push(taxItem);
-
     return (
         <div className="flex justify-center items-start px-6 sm:px-10">
             <div className="flex flex-col w-full max-w-[1000px]">
                 <PageHeading eyebrow="Detalle del pedido" title={<>Pedido #{id.split("-", 1)}</>} className="mt-8" />
 
-                <DataPedido order={order} orderToSend={orderToSend} />
+                <DataPedido order={order} />
             </div>
         </div>
     );

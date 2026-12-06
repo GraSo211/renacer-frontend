@@ -62,44 +62,31 @@ interface OrderAddress {
 
 interface Props {
     order: Order;
-    orderToSend: OrderItem[];
-}
-
-interface OrderItemPref {
-    id: string;
-    title: string;
-    currencyId?: string;
-    pictureUrl: string;
-    description: string;
-    categoryId?: string;
-    quantity: number;
-    unitPrice: number;
 }
 
 type MedioDePago = "" | "MP" | "TF";
 
-export default function DataPedido({ order, orderToSend }: Props) {
+export default function DataPedido({ order }: Props) {
     const [pagar, setPagar] = useState<boolean>(false);
     const [medioDePago, setMedioDePago] = useState<MedioDePago>("");
     const [preferenceId, setPreferenceId] = useState<string>("");
+    const [cargandoMP, setCargandoMP] = useState<boolean>(false);
+    const [errorMP, setErrorMP] = useState<string>("");
 
     const habilitarSeccionPagar = () => {
         setPagar(!pagar);
     };
 
     const pagarMercadoPago = async () => {
-        const items: OrderItemPref[] = orderToSend.map((oItem) => {
-            return {
-                id: oItem.id,
-                title: oItem.product.name,
-                pictureUrl: oItem.product.images[0],
-                description: oItem.product.description,
-                quantity: oItem.quantity,
-                unitPrice: oItem.price,
-            };
-        });
-
-        setPreferenceId(await getPreference(items, order.id));
+        setCargandoMP(true);
+        setErrorMP("");
+        const res = await getPreference(order.id);
+        setCargandoMP(false);
+        if (!res.ok) {
+            setErrorMP(res.message);
+            return;
+        }
+        setPreferenceId(res.preferenceId);
         setMedioDePago("MP");
     };
 
@@ -147,10 +134,17 @@ export default function DataPedido({ order, orderToSend }: Props) {
                     <div className="flex flex-col gap-4">
                         <button
                             onClick={pagarMercadoPago}
-                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[color:var(--button-on-amber)] font-semibold border-amber-400 hover:border-amber-300 shadow-soft transition duration-200"
+                            disabled={cargandoMP}
+                            aria-busy={cargandoMP}
+                            className="disabled:opacity-60 disabled:cursor-wait flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[color:var(--button-on-amber)] font-semibold border-amber-400 hover:border-amber-300 shadow-soft transition duration-200"
                         >
-                            <MercadoPagoLogo /> <p className="w-[40%] text-left">Mercado Pago</p>
+                            <MercadoPagoLogo /> <p className="w-[40%] text-left">{cargandoMP ? "Cargando…" : "Mercado Pago"}</p>
                         </button>
+                        {errorMP && (
+                            <p role="alert" className="text-sm font-semibold text-terracotta-600">
+                                {errorMP}
+                            </p>
+                        )}
 
                         <button
                             onClick={pagarTransferencia}

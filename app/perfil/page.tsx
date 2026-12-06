@@ -3,6 +3,8 @@ import { auth } from "@/auth.config";
 import { redirect } from "next/navigation";
 import { PiUserCircle } from "react-icons/pi";
 import React from "react";
+import Link from "next/link";
+import { IoTicketOutline } from "react-icons/io5";
 import AdressInfo from "../../components/addressComponents/AdressInfo";
 
 export default async function Page() {
@@ -31,6 +33,14 @@ export default async function Page() {
                         </span>
                     </div>
                 </div>
+
+                <Link
+                    href="/pedidos"
+                    className="mt-4 flex items-center justify-center gap-2 rounded-full border border-amber-400 px-4 py-3 font-semibold text-amber-300 transition-colors hover:bg-amber-400/10"
+                >
+                    <IoTicketOutline size={22} aria-hidden="true" />
+                    Mis pedidos
+                </Link>
 
                 {/* Información de Dirección */}
                 <div className="mt-6">
