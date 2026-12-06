@@ -12,7 +12,8 @@ export const getFeaturedProducts = async (page?: number, size?: number) => {
             `${process.env.BACKEND_URL}/api/products/featured${queryString ? `?${queryString}` : ""}`
         );
 
-        if (response.status === 404) {
+        // El backend puede responder un error sin cuerpo (p. ej. 403 ante un sort inválido): no intentar parsearlo.
+        if (!response.ok) {
             return {
                 ok: false,
             };

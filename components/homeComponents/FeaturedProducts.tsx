@@ -9,10 +9,11 @@ export async function FeaturedProducts() {
     const res = await getFeaturedProducts(0, 4);
     const featured: Product[] = res.ok && res.products?.content ? res.products.content : [];
 
-    // Si no hay destacados cargados, la portada igual muestra velas: las más recientes.
+    // Si no hay destacados cargados, la portada igual muestra velas.
+    // Sin sort: el backend todavía no admite ordenar por created_at (responde 403).
     let products = featured;
     if (products.length === 0) {
-        const latest = await getProducts({ sort: "newest", size: 4, page: 0 });
+        const latest = await getProducts({ size: 4, page: 0 });
         products = latest.ok && latest.products?.content ? latest.products.content : [];
     }
     if (products.length === 0) return null;
