@@ -58,29 +58,20 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
     const dataProducts: Product[] = await resProducts.json();
 
 
-    // Contamos la cantidad de productos.
-    const itemsInOrder = products.reduce((count, p) => count + p.quantity, 0);
-
-
-    // Subtotal, impuestos y total con el precio vigente; si cambió desde el carrito, se frena acá.
+    // Si el precio vigente cambió desde que el cliente lo vio en el carrito, se frena acá para avisarle.
+    // (Los precios y totales del pedido los calcula el backend; el front no los envía.)
     const pricing = priceOrder(products, dataProducts);
     if (!pricing.ok) {
         return { ok: false, message: pricing.message, prices: pricing.prices };
     }
-    const { subTotal, tax, total, unitPrices } = pricing;
 
 
     const dataForOrder = {
-        itemsInOrder: itemsInOrder,
-        subTotal: subTotal,
-        tax: tax,
-        total: total,
         orderItems: products.map((p) => ({
             quantity: p.quantity,
             color: p.color,
             aroma: p.aroma,
-            price: unitPrices[p.productId],
-            product: p.productId
+            product: p.productId,
         })),
 
         orderAddress: address,

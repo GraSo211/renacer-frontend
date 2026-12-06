@@ -47,17 +47,15 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                 />
 
                 {/* Badges */}
-                <div className="absolute top-3 left-3 flex flex-col items-start gap-1.5">
-                    {isOutOfStock ? (
+                <div className="absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">
+                    {isOutOfStock && (
                         <Badge tone="neutral" className="bg-brown-800 text-white">
                             AGOTADO
                         </Badge>
-                    ) : (
-                        <>
-                            {product.onSale && <Badge tone="terracotta">{discount > 0 ? `-${discount}%` : "OFERTA"}</Badge>}
-                            {product.isNew && <Badge tone="amber">NUEVO</Badge>}
-                        </>
                     )}
+                    {/* La oferta se sigue mostrando aunque esté agotado, para que se note el precio especial. */}
+                    {product.onSale && <Badge tone="terracotta">{discount > 0 ? `-${discount}%` : "OFERTA"}</Badge>}
+                    {!isOutOfStock && product.isNew && <Badge tone="amber">NUEVO</Badge>}
                 </div>
 
                 {/* Overlay cuando está agotado */}

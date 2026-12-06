@@ -463,7 +463,7 @@ export default function Carrousel() {
                     </div>
                 </div>
 
-                <div className="absolute bottom-6 right-6 z-30 hidden items-center gap-5 text-white/60 sm:flex wide:bottom-auto wide:left-[86%] wide:right-auto wide:top-[89.6%] wide:gap-[2.3cqw] [&_svg]:wide:h-[1.6cqw] [&_svg]:wide:w-[1.6cqw]">
+                <div className="absolute bottom-6 right-6 z-30 hidden items-center text-white/60 sm:flex wide:bottom-auto wide:left-[87.95%] wide:right-auto wide:top-[89.6%] [&_svg]:wide:h-[1.6cqw] [&_svg]:wide:w-[1.6cqw]">
                     <a
                         href="https://instagram.com/renacer.velasyaromas"
                         target="_blank"
@@ -475,18 +475,6 @@ export default function Carrousel() {
                             <rect x="3.5" y="3.5" width="17" height="17" rx="5" />
                             <circle cx="12" cy="12" r="4" />
                             <circle cx="17.7" cy="6.5" r=".7" fill="currentColor" stroke="none" />
-                        </svg>
-                    </a>
-                    <a
-                        href="https://www.tiktok.com/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label="TikTok"
-                        className="transition-colors hover:text-white"
-                    >
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="h-5 w-5" aria-hidden="true">
-                            <path d="M14 4v10.5a4.5 4.5 0 1 1-4-4.47" />
-                            <path d="M14 4c.5 2.8 2.2 4.6 5 5" />
                         </svg>
                     </a>
                 </div>

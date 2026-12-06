@@ -21,7 +21,8 @@ const COPY: Record<Promo, { eyebrow: string; title: string; description: string;
 
 /** Sección de la portada con productos en oferta o nuevos. No se muestra si no hay ninguno. */
 export async function PromoProducts({ promo }: { promo: Promo }) {
-    const res = await getProducts({ promo: [promo], size: 4, page: 0 });
+    // Solo con stock: mostrar una oferta o novedad que no se puede comprar frustra.
+    const res = await getProducts({ promo: [promo], availability: ["IN_STOCK"], size: 4, page: 0 });
     const products: Product[] = res.ok && res.products?.content ? res.products.content : [];
     if (products.length === 0) return null;
 
