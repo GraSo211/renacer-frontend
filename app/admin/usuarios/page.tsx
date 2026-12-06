@@ -9,7 +9,7 @@ import { UsersTable } from "../../../components/adminComponents/usersComponents/
 import { getPaginatedUsers } from "@/actions/user/getPaginatedUsers";
 
 export const metadata = {
-    title: "Pedidos",
+    title: "Usuarios",
 };
 
 interface UserPageable {

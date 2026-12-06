@@ -1,3 +1,7 @@
+import type { Metadata } from "next";
+
+export const metadata: Metadata = { title: "Ingresar" };
+
 import { auth } from "@/auth.config";
 import LoginForm from "@/components/authComponents/LoginForm";
 import { GlowPanel } from "@/components/ui/GlowPanel";

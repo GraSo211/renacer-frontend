@@ -1,8 +1,15 @@
+import type { Metadata } from "next";
+import { noIndex } from "@/lib/seo";
 import Link from "next/link";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
 import { IoTicketOutline } from "react-icons/io5";
 import { FaUsers } from "react-icons/fa6";
+
+export const metadata: Metadata = {
+    title: { template: "%s | Admin Renacer", default: "Admin" },
+    robots: noIndex,
+};
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
     return (

@@ -10,8 +10,16 @@ import type { Metadata } from "next";
 
 import { getFragrances } from "../../actions/fragrances/getFragrances";
 
+const title = "Aromas y fragancias para velas";
+const description =
+    "Conocé todas las fragancias de las velas Renacer: aromas florales, frutales, cítricos y amaderados para crear el ambiente perfecto en tu hogar.";
+
 export const metadata: Metadata = {
-    title: "Aromas",
+    title,
+    description,
+    alternates: { canonical: "/aromas" },
+    openGraph: { title, description, url: "/aromas" },
+    twitter: { title, description },
 };
 
 interface Res {
