@@ -25,6 +25,8 @@ export default function Header() {
     const isHome = pathName === "/";
     const { data: session, status } = useSession();
     const isAuthenticated = !!session?.user;
+    // Historial de pedidos propio, para cualquier usuario logueado (admin incluido).
+    const links = isAuthenticated ? [...navLinks, { href: "/pedidos", label: "Mis pedidos" }] : navLinks;
 
     useEffect(() => setLoaded(true), []);
 
@@ -56,8 +58,8 @@ export default function Header() {
                 </Link>
 
                 <nav aria-label="Navegación principal" className="ml-auto mr-6 hidden items-center gap-7 lg:flex">
-                    {navLinks.map((link) => {
-                        const active = link.href === "/" ? pathName === "/" : pathName === link.href;
+                    {links.map((link) => {
+                        const active = link.href === "/" ? pathName === "/" : pathName.startsWith(link.href);
                         return (
                             <Link
                                 key={link.href}

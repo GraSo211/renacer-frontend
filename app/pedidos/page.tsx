@@ -28,9 +28,11 @@ interface User {
     id: string;
 }
 
-interface Res{
-    orders?:Order[],
-    ok:boolean
+interface Res {
+    orders?: Order[];
+    ok: boolean;
+    unauthenticated?: boolean;
+    message?: string;
 }
 
 interface OrderItem {
@@ -68,13 +70,26 @@ interface OrderAddress {
 
 export default async function page() {
     const res: Res = await getOrdersByUser();
-    if(!res.ok){
-        redirect("/auth/login")
+    if (res.unauthenticated) {
+        redirect("/auth/login");
     }
-    const orders:Order[] = res.orders!;
+    const orders: Order[] = res.orders ?? [];
     return (
         <main className="flex flex-col p-4 gap-5 max-w-[1000px] mx-auto w-full">
             <PageHeading eyebrow="Mi cuenta" title="Mis pedidos" className="mt-4 mb-0" />
+
+            {!res.ok ? (
+                <p role="alert" className="mb-10 rounded-card border border-terracotta-300 bg-night-card p-6 text-ink">
+                    {res.message ?? "No se pudieron cargar los pedidos."} Intente de nuevo en unos minutos.
+                </p>
+            ) : orders.length === 0 ? (
+                <div className="mb-10 flex flex-col items-start gap-3 rounded-card border border-cream-200 bg-night-card p-6 shadow-soft">
+                    <p className="text-ink">Todavía no hizo ningún pedido.</p>
+                    <Link href="/productos" className="font-semibold text-amber-300 hover:text-amber-200 hover:underline">
+                        Ir a la tienda
+                    </Link>
+                </div>
+            ) : (
 
             <div className="mb-10 overflow-x-auto rounded-card bg-night-card shadow-soft border border-cream-200">
                 <table className="min-w-full">
@@ -120,6 +135,7 @@ export default async function page() {
                     </tbody>
                 </table>
             </div>
+            )}
         </main>
     );
 }

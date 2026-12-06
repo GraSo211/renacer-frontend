@@ -2,31 +2,24 @@
 
 import { auth } from "@/auth.config";
 
-interface OrderItemPref {
-    id: string;
-    title: string;
-    currencyId?: string;
-    pictureUrl: string;
-    description: string;
-    categoryId?: string;
-    quantity: number;
-    unitPrice: number;
-}
+type PreferenceResult = { ok: true; preferenceId: string } | { ok: false; message: string };
 
-export const getPreference = async (orderItems: OrderItemPref[], orderId : string) => {
+/** Pide al backend la preferencia de pago del pedido; los ítems y precios salen del pedido guardado. */
+export const getPreference = async (orderId: string): Promise<PreferenceResult> => {
     const session = await auth();
-    if (!session?.user) return undefined;
+    if (!session?.user) return { ok: false, message: "Debe iniciar sesión para pagar." };
 
-    const res = await fetch(`${process.env.BACKEND_URL}/api/payment/mp/preference/${orderId}`, {
-        method: "POST",
-        headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${session.user.jwt}`,
-        },
-        body: JSON.stringify(orderItems),
-    });
-
-    if (!res.ok) return undefined;
-    const data = await res.json();
-    return data.preferenceId;
+    try {
+        const res = await fetch(`${process.env.BACKEND_URL}/api/payment/mp/preference/${orderId}`, {
+            method: "POST",
+            headers: { Authorization: `Bearer ${session.user.jwt}` },
+        });
+        const data = await res.json().catch(() => ({}));
+        if (!res.ok || !data.preferenceId) {
+            return { ok: false, message: data.error ?? "No se pudo iniciar el pago con Mercado Pago." };
+        }
+        return { ok: true, preferenceId: data.preferenceId };
+    } catch {
+        return { ok: false, message: "No se pudo iniciar el pago con Mercado Pago." };
+    }
 };
