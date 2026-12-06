@@ -14,6 +14,7 @@ export default function PlaceOrder() {
     const [error, setError] = useState("");
     const address = useAddressStore((state) => state.address);
     const clearCart = useCart((state) => state.clearCart);
+    const syncPrices = useCart((state) => state.syncPrices);
     const router = useRouter();
 
     const { total, subTotal, taxes, cantProds } = useCart(useShallow((state) => state.getOrderInformation()));
@@ -31,12 +32,15 @@ export default function PlaceOrder() {
             quantity: product.quantity,
             color: product.color,
             aroma: product.fragrance,
+            price: product.price,
         }));
 
         const res = await placeOrder(productsToOrder, address);
         if (!res.ok) {
+            // Si cambió algún precio, el carrito se actualiza para que el resumen muestre lo que se va a cobrar.
+            if (res.prices) syncPrices(res.prices);
             setIsPlacingOrder(false);
-            setError(res.message);
+            setError(res.message ?? "No se pudo crear el pedido.");
             return;
         }
 

@@ -1,12 +1,15 @@
 "use server";
 
 import { auth } from "@/auth.config";
+import { priceOrder } from "@/lib/orderPricing";
 
 interface ProductToOrder {
     productId: string;
     quantity: number;
     color: string;
     aroma: string;
+    /** Precio unitario que el cliente vio: si no coincide con el vigente, no se crea el pedido. */
+    price: number;
 }
 
 interface Address {
@@ -48,7 +51,10 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
     ids.map((id) => {
         requestParam += "ids=" + id + "&";
     });
-    const resProducts = await fetch(`${process.env.BACKEND_URL}/api/products/ids?${requestParam}`);
+    const resProducts = await fetch(`${process.env.BACKEND_URL}/api/products/ids?${requestParam}`, { cache: "no-store" });
+    if (!resProducts.ok) {
+        return { ok: false, message: "No pudimos confirmar los precios. Probá de nuevo en unos minutos." };
+    }
     const dataProducts: Product[] = await resProducts.json();
 
 
@@ -56,24 +62,12 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
     const itemsInOrder = products.reduce((count, p) => count + p.quantity, 0);
 
 
-    // Creamos el subtotal, tax y total
-    const { subTotal, tax, total } = products.reduce(
-        (totals, item) => {
-            const productQuantity = item.quantity;
-            const product = dataProducts.find((product) => product.id === item.productId);
-
-            if (!product) throw new Error(`${item.productId} no existe.`);
-            // Sin finalPrice (backend desactualizado) no se puede saber qué cobrar: mejor no crear el pedido.
-            if (typeof product.finalPrice !== "number") throw new Error(`${item.productId} no tiene precio final.`);
-            const subTotal = product.finalPrice * productQuantity;
-            totals.subTotal += subTotal;
-            totals.tax += subTotal * 0.15;
-            totals.total += subTotal * 1.15;
-
-            return totals;
-        },
-        { subTotal: 0, tax: 0, total: 0 }
-    );
+    // Subtotal, impuestos y total con el precio vigente; si cambió desde el carrito, se frena acá.
+    const pricing = priceOrder(products, dataProducts);
+    if (!pricing.ok) {
+        return { ok: false, message: pricing.message, prices: pricing.prices };
+    }
+    const { subTotal, tax, total, unitPrices } = pricing;
 
 
     const dataForOrder = {
@@ -85,7 +79,7 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
             quantity: p.quantity,
             color: p.color,
             aroma: p.aroma,
-            price: dataProducts.find((product) => product.id === p.productId)?.finalPrice ?? 0,
+            price: unitPrices[p.productId],
             product: p.productId
         })),
 
