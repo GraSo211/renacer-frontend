@@ -4,7 +4,8 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useSideMenu } from "../../services/stores/sideMenu";
-import { IoCartOutline, IoHeartOutline, IoSearchOutline } from "react-icons/io5";
+import { IoCartOutline, IoHeartOutline, IoPersonOutline, IoSearchOutline } from "react-icons/io5";
+import { useSession } from "next-auth/react";
 import { useCart } from "../../services/stores/cart";
 import { useWishlist } from "../../services/stores/wishlist";
 import { clsx } from "clsx";
@@ -22,6 +23,8 @@ export default function Header() {
     const wishlistCount = useWishlist((state) => state.count());
     const [loaded, setLoaded] = useState(false);
     const isHome = pathName === "/";
+    const { data: session, status } = useSession();
+    const isAuthenticated = !!session?.user;
 
     useEffect(() => setLoaded(true), []);
 
@@ -104,6 +107,27 @@ export default function Header() {
                             </span>
                         )}
                     </Link>
+                    {/* Cuenta (solo desktop: en mobile se accede desde el menú lateral) */}
+                    {status !== "loading" &&
+                        (isAuthenticated ? (
+                            <button
+                                type="button"
+                                onClick={() => openSideMenu()}
+                                aria-label="Mi cuenta"
+                                aria-haspopup="dialog"
+                                className="hidden h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white lg:grid"
+                            >
+                                <IoPersonOutline size={23} aria-hidden="true" />
+                            </button>
+                        ) : (
+                            <Link
+                                href="/auth/login"
+                                aria-label="Iniciar sesión"
+                                className="hidden h-11 w-11 place-content-center rounded-full text-white/85 transition-colors hover:bg-white/10 hover:text-white lg:grid"
+                            >
+                                <IoPersonOutline size={23} aria-hidden="true" />
+                            </Link>
+                        ))}
                     <button
                         type="button"
                         onClick={() => openSideMenu()}
