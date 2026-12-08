@@ -33,9 +33,8 @@ export default async function Page() {
     return (
         <main className="flex flex-1 flex-col items-center bg-cream-50 px-4 pb-8 text-ink">
             <div className="mt-8 mb-6 text-center">
-                <span className="text-xs font-medium uppercase tracking-[0.18em] text-amber-300">Fragancias</span>
+                <span className="text-sm font-medium text-amber-300">Fragancias</span>
                 <h1 className="mt-2 font-serif text-4xl text-ink sm:text-5xl">Aromas</h1>
-                <span className="mx-auto mt-3 block h-px w-12 bg-amber-400"></span>
             </div>
 
             {!aromas.ok ? (

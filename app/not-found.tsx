@@ -6,9 +6,8 @@ export default function notFound() {
         <main className="flex flex-col">
             <GlowPanel>
                 <div className="flex flex-col items-center text-center">
-                    <span className="text-xs font-medium uppercase tracking-[0.18em] text-amber-300">Página no encontrada</span>
+                    <span className="text-sm font-medium text-amber-300">Página no encontrada</span>
                     <h1 className="mt-2 font-serif text-8xl leading-none text-ink sm:text-9xl">404</h1>
-                    <span className="mt-4 block h-px w-12 bg-amber-400" aria-hidden="true"></span>
                     <p className="mt-5 max-w-sm text-ink-soft">Esta llama se apagó. La página que buscás no existe o fue movida.</p>
                     <Link
                         href="/"
