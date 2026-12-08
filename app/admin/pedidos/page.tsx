@@ -9,6 +9,7 @@ import { IoCardOutline } from "react-icons/io5";
 import HabilitarPedido from "@/components/adminComponents/orderComponents/HabilitarPedido";
 import { formatPrice } from "@/services/formatPrice";
 import { Button } from "@/components/ui/Button";
+import { AdminSearchForm } from "@/components/adminComponents/AdminSearchForm";
 
 export const metadata = {
     title: "Pedidos",
@@ -90,8 +91,11 @@ interface Props {
 
 export default async function page({ searchParams }: Props) {
     const size = 10;
-    const page = (await searchParams).page ?? 0;
-    const res: Res = await getPaginatedOrders(size, Number(page));
+    const params = await searchParams;
+    const page = params.page ?? 0;
+    const q = typeof params.q === "string" ? params.q : "";
+    const status = typeof params.status === "string" ? params.status : "";
+    const res: Res = await getPaginatedOrders(size, Number(page), { q, status });
     const session = await auth();
     if (session?.user.role !== "ADMIN") {
         redirect("/auth/login");
@@ -117,6 +121,24 @@ export default async function page({ searchParams }: Props) {
                 </a>
             </div>
 
+            <AdminSearchForm
+                q={q}
+                placeholder="Buscar por # o nombre"
+                resetHref="/admin/pedidos"
+                selects={[
+                    {
+                        name: "status",
+                        label: "Estado",
+                        value: status,
+                        options: [
+                            { value: "", label: "Todos" },
+                            { value: "PENDING", label: "Por revisar" },
+                            { value: "SETTLED", label: "Cobrados" },
+                        ],
+                    },
+                ]}
+            />
+
             <div className="flex flex-col h-full items-center gap-3 overflow-x-auto rounded-card bg-night-card p-4 shadow-soft border border-cream-200">
                 <table className="min-w-full">
                     <thead className="bg-cream-100 border-b border-cream-200">
@@ -133,7 +155,7 @@ export default async function page({ searchParams }: Props) {
                     <tbody>
                         {orders.content.length === 0 && (
                             <tr>
-                                <td colSpan={7} className="px-6 py-10 text-center text-sm text-ink-soft">Todavía no hay pedidos.</td>
+                                <td colSpan={7} className="px-6 py-10 text-center text-sm text-ink-soft">{q || status ? "No hay pedidos con esos filtros." : "Todavía no hay pedidos."}</td>
                             </tr>
                         )}
                         {orders.content.map((order) => (
