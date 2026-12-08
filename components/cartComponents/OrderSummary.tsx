@@ -6,7 +6,7 @@ import { redirect } from "next/navigation";
 import React, { useEffect, useState } from "react";
 import { useShallow } from "zustand/shallow";
 import { Spinner } from "../ui/Spinner";
-import { Button } from "../ui/Button";
+import { OrderTotals } from "../orderComponents/OrderTotals";
 
 export default function OrderSummary() {
     const { total, subTotal, taxes, cantProds } = useCart(useShallow((state) => state.getOrderInformation()));
@@ -20,22 +20,12 @@ export default function OrderSummary() {
     }
 
     return (
-        <section className="rounded-card bg-night-card p-7 shadow-lift h-fit border border-cream-200">
-            <h2 className="text-2xl mb-4 font-bold text-ink">Resumen de Pedido</h2>
+        <section aria-labelledby="resumen-titulo" className="h-fit rounded-card border border-cream-200 bg-night-card p-6 md:sticky md:top-28">
+            <h2 id="resumen-titulo" className="mb-5 font-serif text-2xl text-ink">
+                Resumen
+            </h2>
             {loaded ? (
-                <dl className="grid grid-cols-2 gap-y-3 text-ink">
-                    <dt className="text-ink-soft">Nro. Productos</dt>
-                    <dd className="text-right font-medium">{cantProds}</dd>
-
-                    <dt className="text-ink-soft">Subtotal</dt>
-                    <dd className="text-right font-medium">$ {subTotal.toFixed(2)}</dd>
-
-                    <dt className="text-ink-soft">Impuestos</dt>
-                    <dd className="text-right font-medium">$ {taxes.toFixed(2)}</dd>
-
-                    <dt className="mt-3 text-xl font-bold text-ink">Total</dt>
-                    <dd className="mt-3 text-xl font-bold text-right text-terracotta-600">$ {total.toFixed(2)}</dd>
-                </dl>
+                <OrderTotals count={cantProds} subTotal={subTotal} tax={taxes} total={total} />
             ) : (
                 <div className="grid place-content-center py-6" role="status">
                     <Spinner className="text-amber-500" />
@@ -43,13 +33,12 @@ export default function OrderSummary() {
                 </div>
             )}
 
-            <div className="mt-6 w-full">
-                <Link href={"/checkout/address"} className="block">
-                    <Button className="w-full" size="lg">
-                        Finalizar Compra
-                    </Button>
-                </Link>
-            </div>
+            <Link
+                href="/checkout/address"
+                className="mt-6 inline-flex min-h-12 w-full items-center justify-center rounded-full bg-amber-400 px-8 font-medium text-[color:var(--button-on-amber)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+            >
+                Finalizar compra
+            </Link>
         </section>
     );
 }

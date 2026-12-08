@@ -1,14 +1,16 @@
 "use client";
 import React, { useState } from "react";
-import Image from "next/image";
-import { RiBankFill } from "react-icons/ri";
-import { IoCardOutline } from "react-icons/io5";
+import { IoBusinessOutline } from "react-icons/io5";
+import clsx from "clsx";
 
 import MercadoPago from "@/components/pagosComponents/mercado-pago/MercadoPago";
 import { getPreference } from "@/actions/payment/mercado-pago/getPreference";
 import OrderStatus from "./OrderStatus";
 import Transferencia from "../pagosComponents/transferencia/Transferencia";
 import MercadoPagoLogo from "../pagosComponents/mercado-pago/MercadoPagoLogo";
+import { OrderLine } from "../orderComponents/OrderLine";
+import { OrderTotals } from "../orderComponents/OrderTotals";
+import { provincias } from "@/data/provincias-data";
 
 interface Order {
     id: string;
@@ -94,112 +96,124 @@ export default function DataPedido({ order }: Props) {
         setMedioDePago("TF");
     };
 
-    return (
-        <div className="grid grid-col-1 sm:grid-cols-2 gap-10 md:w-[1000px]">
-            {!pagar ? (
-                /* Carrito */
-                <section className="flex flex-col mt-5">
-                    <OrderStatus paid={order.paid} />
+    const provincia = provincias.find((p) => p.id === order.orderAddress.provincia)?.nombre ?? order.orderAddress.provincia;
 
-                    {/* Items */}
-                    <ul className="flex flex-col gap-4">
+    return (
+        <div className="grid grid-cols-1 items-start gap-8 pb-16 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+            {!pagar ? (
+                <section aria-label="Productos del pedido" className="flex flex-col gap-4">
+                    <OrderStatus paid={order.paid} controlled={order.controlled} />
+
+                    <ul className="flex flex-col gap-3">
                         {order.orderItems.map((orderItem) => (
-                            <li key={orderItem.id} className="flex gap-4 rounded-card border border-cream-200 bg-night-card p-3 shadow-soft">
-                                <Image
-                                    src={orderItem.product.images[0]}
-                                    width={100}
-                                    height={100}
-                                    alt={orderItem.product.name}
-                                    className="rounded-lg w-[100px] h-[100px] object-cover"
-                                />
-                                <div className="w-full flex flex-col gap-1">
-                                    <p className="font-semibold text-ink">{orderItem.product.name}</p>
-                                    <p className="text-ink-soft">
-                                        $ {orderItem.price} x {orderItem.quantity}
-                                    </p>
-                                    <p className="font-bold text-terracotta-600">Subtotal: $ {orderItem.price * orderItem.quantity}</p>
-                                </div>
-                            </li>
+                            <OrderLine
+                                key={orderItem.id}
+                                name={orderItem.product.name}
+                                image={orderItem.product.images[0]}
+                                href={`/producto/${orderItem.product.slug}`}
+                                color={orderItem.color}
+                                aroma={orderItem.aroma}
+                                price={orderItem.price}
+                                quantity={orderItem.quantity}
+                            />
                         ))}
                     </ul>
                 </section>
             ) : (
-                /*Metodos de Pago */
-                <section className="flex flex-col mt-6 gap-5">
-                    <div className="flex items-center rounded-full py-2 px-4 text-xs font-bold bg-amber-500 text-white shadow-soft w-fit">
-                        <IoCardOutline size={24} aria-hidden="true" />
-                        <span className="ml-2">Métodos de Pago</span>
+                <section aria-labelledby="medios-titulo" className="flex flex-col gap-4">
+                    <div className="flex items-baseline justify-between gap-3">
+                        <h2 id="medios-titulo" className="font-serif text-2xl text-ink">
+                            Elegí cómo pagar
+                        </h2>
+                        <button type="button" onClick={habilitarSeccionPagar} className="text-sm text-amber-300 underline-offset-4 hover:underline">
+                            Ver productos
+                        </button>
                     </div>
 
-                    <div className="flex flex-col gap-4">
-                        <button
-                            onClick={pagarMercadoPago}
-                            disabled={cargandoMP}
-                            aria-busy={cargandoMP}
-                            className="disabled:opacity-60 disabled:cursor-wait flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-amber-400 hover:bg-amber-300 text-[color:var(--button-on-amber)] font-semibold border-amber-400 hover:border-amber-300 shadow-soft transition duration-200"
-                        >
-                            <MercadoPagoLogo /> <p className="w-[40%] text-left">{cargandoMP ? "Cargando…" : "Mercado Pago"}</p>
-                        </button>
-                        {errorMP && (
-                            <p role="alert" className="text-sm font-semibold text-terracotta-600">
-                                {errorMP}
-                            </p>
+                    <button
+                        type="button"
+                        onClick={pagarMercadoPago}
+                        disabled={cargandoMP}
+                        aria-busy={cargandoMP}
+                        aria-pressed={medioDePago === "MP"}
+                        className={clsx(
+                            "flex min-h-16 items-center gap-4 rounded-card border bg-night-card px-5 text-left transition-colors disabled:cursor-wait disabled:opacity-60",
+                            medioDePago === "MP" ? "border-amber-400" : "border-cream-200 hover:border-cream-300"
                         )}
+                    >
+                        <span className="grid w-20 shrink-0 place-content-center">
+                            <MercadoPagoLogo />
+                        </span>
+                        <span className="flex flex-col">
+                            <span className="font-medium text-ink">{cargandoMP ? "Cargando…" : "Mercado Pago"}</span>
+                            <span className="text-sm text-ink-soft">Pagás en el sitio de Mercado Pago</span>
+                        </span>
+                    </button>
+                    {errorMP && (
+                        <p role="alert" className="text-sm font-medium text-terracotta-400">
+                            {errorMP}
+                        </p>
+                    )}
 
-                        <button
-                            onClick={pagarTransferencia}
-                            className="flex items-center justify-center gap-2 border cursor-pointer p-3 rounded-full bg-sage-300 hover:bg-sage-400 text-white font-semibold border-sage-300 hover:border-sage-400 shadow-soft transition duration-200"
-                        >
-                            <RiBankFill size={26} aria-hidden="true" /> <p className="w-[45%]">Transferencia Bancaria</p>
-                        </button>
-                    </div>
+                    <button
+                        type="button"
+                        onClick={pagarTransferencia}
+                        aria-pressed={medioDePago === "TF"}
+                        className={clsx(
+                            "flex min-h-16 items-center gap-4 rounded-card border bg-night-card px-5 text-left transition-colors",
+                            medioDePago === "TF" ? "border-amber-400" : "border-cream-200 hover:border-cream-300"
+                        )}
+                    >
+                        <span className="grid w-20 shrink-0 place-content-center text-ink-soft">
+                            <IoBusinessOutline size={20} aria-hidden="true" />
+                        </span>
+                        <span className="flex flex-col">
+                            <span className="font-medium text-ink">Transferencia bancaria</span>
+                            <span className="text-sm text-ink-soft">Subís el comprobante y lo revisamos</span>
+                        </span>
+                    </button>
                 </section>
             )}
 
-            {/* Checkout and Address */}
-            <section className="bg-night-card rounded-card shadow-lift px-7 h-fit mb-5 border border-cream-200 py-7">
-                <h2 className="text-2xl mb-2 font-bold text-ink">Dirección de Entrega</h2>
-                <div className="text-ink-soft space-y-0.5">
-                    <p>{order.orderAddress.nombre + order.orderAddress.apellido}</p>
-                    <p>{order.orderAddress.direccion}</p>
-                    <p>{order.orderAddress.ciudad}</p>
-                    <p>{order.orderAddress.provincia}</p>
-                    <p>{order.orderAddress.pais}</p>
-                    <p>{order.orderAddress.codigoPostal}</p>
-                    <p>{order.orderAddress.telefono}</p>
+            <section className="h-fit rounded-card border border-cream-200 bg-night-card p-6 md:sticky md:top-28">
+                <h2 className="font-serif text-2xl text-ink">Entrega</h2>
+                <address className="mt-3 text-sm not-italic leading-6 text-ink-soft">
+                    <span className="block text-ink">
+                        {order.orderAddress.nombre} {order.orderAddress.apellido}
+                    </span>
+                    {order.orderAddress.direccion}
+                    <br />
+                    {order.orderAddress.codigoPostal} {order.orderAddress.ciudad}, {provincia}
+                    <br />
+                    {order.orderAddress.telefono}
+                </address>
+
+                <div className="my-6 h-px bg-cream-200" />
+
+                <h2 className="mb-5 font-serif text-2xl text-ink">Resumen</h2>
+                <OrderTotals count={order.itemsInOrder} subTotal={order.subTotal} tax={order.tax} total={order.total} />
+
+                <div className="mt-6">
+                    {!order.controlled ? (
+                        <p className="rounded-lg border border-cream-200 bg-cream-100 p-4 text-sm leading-6 text-ink-soft">
+                            Estamos revisando tu pedido. Cuando lo habilitemos vas a poder pagarlo desde esta página.
+                        </p>
+                    ) : !order.paid ? (
+                        (medioDePago == "" && !pagar && (
+                            <button
+                                type="button"
+                                onClick={habilitarSeccionPagar}
+                                className="min-h-12 w-full rounded-full bg-amber-400 px-8 font-medium text-[color:var(--button-on-amber)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                            >
+                                Pagar
+                            </button>
+                        )) ||
+                        (medioDePago == "MP" && <MercadoPago preferenceId={preferenceId} />) ||
+                        (medioDePago == "TF" && <Transferencia orderId={order.id} />)
+                    ) : (
+                        <OrderStatus paid={order.paid} />
+                    )}
                 </div>
-                <div className="w-full h-0.5 rounded bg-cream-200 my-5"></div>
-
-                <h2 className="text-2xl mb-2 font-bold text-ink">Resumen de Pedido</h2>
-                <dl className="grid grid-cols-2 mb-3 text-ink">
-                    <dt className="text-ink-soft">Nro. Productos</dt>
-                    <dd className="text-right font-medium">{order.itemsInOrder}</dd>
-
-                    <dt className="text-ink-soft">Subtotal</dt>
-                    <dd className="text-right font-medium">$ {order.subTotal}</dd>
-
-                    <dt className="text-ink-soft">Impuestos</dt>
-                    <dd className="text-right font-medium">$ {order.tax}</dd>
-
-                    <dt className="mt-5 text-xl font-bold text-ink">Total</dt>
-                    <dd className="mt-5 text-xl font-bold text-right text-terracotta-600">$ {order.total}</dd>
-                </dl>
-                <div className="w-full h-0.5 rounded bg-cream-200 my-3"></div>
-                {!order.controlled ? (
-                    <div className="font-semibold mb-2 py-3 text-amber-200 bg-amber-400/10 border-l-4 border-amber-400 px-4 rounded-r-lg">
-                        Su Pedido se encuentra pendiente de habilitación, una vez se realice la misma se le permitirá pagar.
-                    </div>
-                ) : !order.paid ? (
-                    (medioDePago == "" && (
-                        <button onClick={habilitarSeccionPagar} className="border mb-3 p-3 bg-amber-400 hover:bg-amber-300 text-[color:var(--button-on-amber)] font-bold border-amber-400 hover:border-amber-300 w-full rounded-full shadow-soft transition-colors">
-                            Pagar
-                        </button>
-                    )) ||
-                    (medioDePago == "MP" && <MercadoPago preferenceId={preferenceId} />) ||
-                    (medioDePago == "TF" && <Transferencia orderId={order.id} />)
-                ) : (
-                    <OrderStatus paid={order.paid} />
-                )}
             </section>
         </div>
     );

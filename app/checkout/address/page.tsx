@@ -17,7 +17,7 @@ export default async function page() {
 
 
     return (
-        <main className="flex flex-col sm:justify-center sm:items-center my-3 px-10 sm:px-0">
+        <main className="flex justify-center px-6 pb-16 sm:px-10">
 
 
             <AddressForm userStoredAdress={userAddress.data} ></AddressForm>

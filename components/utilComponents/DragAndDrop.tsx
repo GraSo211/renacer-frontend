@@ -20,26 +20,26 @@ export default function DragAndDrop({ options, setFiles }: Props) {
     }, [acceptedFiles, setFiles]);
 
     return (
-        <section className="bg-cream-100 rounded-lg">
+        <section>
             <div
                 {...getRootProps()}
-                className="bg-cream-100 p-5 flex flex-col border-dashed border-2 border-amber-300 items-center justify-center rounded-lg cursor-pointer hover:bg-cream-200 transition-colors focus-visible:outline-3 focus-visible:outline-amber-400"
+                className="flex cursor-pointer flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-cream-300 bg-cream-100 p-5 text-center transition-colors hover:border-amber-400/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
             >
                 <input {...getInputProps()} aria-label="Subir archivo de comprobante" />
-                <MdOutlineFileUpload size={50} className="text-amber-500" aria-hidden="true" />
+                <MdOutlineFileUpload size={24} className="mb-1 text-ink-soft" aria-hidden="true" />
 
-                <p className="font-bold text-ink-soft">Subir Archivos</p>
-                <p className="text-xs text-ink-soft/70">Arrastrá un archivo o hacé clic para seleccionarlo</p>
+                <p className="text-sm font-medium text-ink">Elegí un archivo</p>
+                <p className="text-xs text-ink-soft">o arrastralo hasta acá</p>
             </div>
             {!(acceptedFiles.length === 0) && (
-                <aside className="mt-2">
-                    <h4 className="font-semibold text-ink">Archivos Subidos:</h4>
+                <aside className="mt-3">
+                    <h4 className="sr-only">Archivo elegido</h4>
 
                     {acceptedFiles.map((file) => (
-                        <div key={file.path} className="flex gap-2 items-center text-ink-soft">
-                            {file.type === "application/pdf" && <FaRegFilePdf size={25} className="text-terracotta-600" aria-hidden="true" />}
-                            {file.type.match("image") && <FaRegImage size={20} className="text-amber-400" aria-hidden="true" />}
-                            <span className="max-w-[85%] overflow-clip">{file.name}</span>
+                        <div key={file.path} className="flex items-center gap-2 text-sm text-ink">
+                            {file.type === "application/pdf" && <FaRegFilePdf size={16} className="shrink-0 text-ink-soft" aria-hidden="true" />}
+                            {file.type.match("image") && <FaRegImage size={16} className="shrink-0 text-ink-soft" aria-hidden="true" />}
+                            <span className="truncate">{file.name}</span>
                         </div>
                     ))}
                 </aside>

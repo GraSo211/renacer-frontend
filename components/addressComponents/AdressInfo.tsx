@@ -2,6 +2,7 @@
 import { getAddress } from "@/actions/address/getAddress";
 import { Session } from "next-auth";
 import React, { useEffect, useState } from "react";
+import { provincias } from "@/data/provincias-data";
 interface Address {
     nombre: string;
     apellido: string;
@@ -34,33 +35,28 @@ export default function AdressInfo({ session }: Props) {
     }, [session]);
 
     if (typeof address === "boolean") return;
-    return (
-        <div className="bg-night-card p-6 rounded-card shadow-soft border border-cream-200">
-            <strong className="text-xl font-semibold text-ink block mb-4">Datos de la Dirección del Usuario:</strong>
 
-            <div className="flex flex-col gap-2 text-ink-soft">
-                <span className="border-b border-cream-200 pb-1">
-                    <strong>Nombre:</strong> {address.nombre} {address.apellido}
-                </span>
-                <span className="border-b border-cream-200 pb-1">
-                    <strong>Dirección:</strong> {address.direccion}
-                </span>
-                <span className="border-b border-cream-200 pb-1">
-                    <strong>Código Postal:</strong> {address.codigoPostal}
-                </span>
-                <span className="border-b border-cream-200 pb-1">
-                    <strong>Ciudad:</strong> {address.ciudad}
-                </span>
-                <span className="border-b border-cream-200 pb-1">
-                    <strong>Provincia:</strong> {address.provincia}
-                </span>
-                <span className="border-b border-cream-200 pb-1">
-                    <strong>País:</strong> {address.pais}
-                </span>
-                <span>
-                    <strong>Teléfono:</strong> {address.telefono}
-                </span>
-            </div>
-        </div>
+    const rows: [string, string][] = [
+        ["Nombre", `${address.nombre} ${address.apellido}`],
+        ["Dirección", address.direccion],
+        ["Código postal", address.codigoPostal],
+        ["Ciudad", address.ciudad],
+        ["Provincia", provincias.find((p) => p.id === address.provincia)?.nombre ?? address.provincia],
+        ["País", address.pais],
+        ["Teléfono", address.telefono],
+    ];
+
+    return (
+        <section className="rounded-card border border-cream-200 bg-night-card p-6">
+            <h2 className="mb-4 font-serif text-xl text-ink">Dirección guardada</h2>
+            <dl className="grid grid-cols-[auto_1fr] gap-x-6 text-sm">
+                {rows.map(([label, value]) => (
+                    <div key={label} className="contents">
+                        <dt className="border-b border-cream-200 py-2 text-ink-soft">{label}</dt>
+                        <dd className="border-b border-cream-200 py-2 text-ink">{value}</dd>
+                    </div>
+                ))}
+            </dl>
+        </section>
     );
 }

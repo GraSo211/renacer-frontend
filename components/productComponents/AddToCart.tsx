@@ -8,6 +8,7 @@ import { Label } from "@/components/ui/Label";
 import { Button } from "@/components/ui/Button";
 import { Select } from "@/components/ui/Select";
 import type { Fragrance, Product } from "@/types/product";
+import { COLORS } from "@/data/colors";
 
 type ProductCart = {
     id: string;
@@ -25,17 +26,6 @@ interface Props {
     aromas: Fragrance[];
 }
 
-const colores = [
-    { value: "white", label: "Blanco" },
-    { value: "red", label: "Rojo" },
-    { value: "blue", label: "Azul" },
-    { value: "black", label: "Negro" },
-    { value: "green", label: "Verde" },
-    { value: "yellow", label: "Amarillo" },
-    { value: "purple", label: "Violeta" },
-    { value: "pink", label: "Rosa" },
-    { value: "orange", label: "Naranja" },
-];
 
 export default function AddToCart({ product, aromas }: Props) {
     const [colorSeleccionado, setColorSeleccionado] = useState("white");
@@ -70,7 +60,7 @@ export default function AddToCart({ product, aromas }: Props) {
                         value={colorSeleccionado}
                         onChange={(e) => setColorSeleccionado(e.currentTarget.value)}
                     >
-                        {colores.map((c) => (
+                        {COLORS.map((c) => (
                             <option key={c.value} value={c.value}>
                                 {c.label}
                             </option>
@@ -94,7 +84,7 @@ export default function AddToCart({ product, aromas }: Props) {
                     value={aromaSeleccionado}
                     onChange={(e) => setAromaSeleccionado(e.currentTarget.value)}
                 >
-                    <option value={"Ninguno"}>Sin Aroma</option>
+                    <option value={"Ninguno"}>Sin aroma</option>
                     {productAromas?.map((aroma: Fragrance) => (
                         <option key={aroma.id} value={aroma.name}>
                             {aroma.name}
@@ -117,8 +107,8 @@ export default function AddToCart({ product, aromas }: Props) {
                 className="w-full"
                 aria-live="polite"
             >
-                <MdAddShoppingCart size={24} aria-hidden="true" />
-                {added ? "¡Agregado al carrito!" : "Agregar al Carrito"}
+                <MdAddShoppingCart size={20} aria-hidden="true" />
+                {added ? "Agregado al carrito" : "Agregar al carrito"}
             </Button>
         </div>
     );

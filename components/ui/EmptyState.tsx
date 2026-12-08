@@ -15,7 +15,7 @@ export function EmptyState({ title, description, action }: EmptyStateProps) {
                     <path d="M12 3l1.465 1.638a2 2 0 1 1 -3.015 .099l1.55 -1.737z" />
                 </svg>
             </span>
-            <h3 className="text-xl font-bold text-ink">{title}</h3>
+            <h3 className="text-xl font-medium text-ink">{title}</h3>
             {description && <p className="max-w-sm text-ink-soft">{description}</p>}
             {action && <div className="mt-2">{action}</div>}
         </div>

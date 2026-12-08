@@ -12,7 +12,7 @@ interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const base =
-    "inline-flex items-center justify-center gap-2 font-medium rounded-full transition-all duration-300 select-none disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-amber-400 focus-visible:outline-offset-2 min-h-[44px]";
+    "inline-flex items-center justify-center gap-2 font-medium rounded-full transition-colors duration-200 select-none disabled:opacity-60 disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-amber-400 focus-visible:outline-offset-2 min-h-[44px]";
 
 const variants: Record<Variant, string> = {
     primary: "bg-amber-400 text-[color:var(--button-on-amber)] hover:bg-amber-300 shadow-soft",

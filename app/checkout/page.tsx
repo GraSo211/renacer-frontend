@@ -9,22 +9,24 @@ import PlaceOrder from "../../components/checkoutComponents/PlaceOrder";
 
 export default function Page() {
     return (
-        <main className="flex justify-center items-start px-6 sm:px-10">
-            <div className="flex flex-col w-full max-w-[1000px]">
-                <PageHeading eyebrow="Checkout" title="Verificar pedido" className="mt-8" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                    {/* Carrito */}
-                    <section className="flex flex-col mt-5">
-                        <span className="text-lg font-semibold text-ink">Ajustar Elementos</span>
-                        <Link href="/cart" className="underline text-amber-400 hover:text-amber-200 mb-4 w-fit">
-                            Editar Carrito
+        <main className="flex items-start justify-center px-6 pb-16 sm:px-10">
+            <div className="flex w-full max-w-[1000px] flex-col">
+                <PageHeading
+                    eyebrow="Checkout"
+                    title="Revisá tu pedido"
+                    className="mt-8"
+                    action={
+                        <Link href="/cart" className="text-sm text-amber-300 underline-offset-4 hover:underline">
+                            Editar carrito
                         </Link>
-
+                    }
+                />
+                <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+                    <section aria-label="Productos del pedido">
                         <CartPriceSync />
                         <ProductsInCart />
                     </section>
 
-                    {/* Checkout and Address */}
                     <PlaceOrder />
                 </div>
             </div>

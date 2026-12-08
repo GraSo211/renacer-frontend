@@ -8,6 +8,8 @@ import { placeOrder } from "@/actions/order/placeOrder";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/Button";
 import { Spinner } from "@/components/ui/Spinner";
+import { OrderTotals } from "@/components/orderComponents/OrderTotals";
+import Link from "next/link";
 
 export default function PlaceOrder() {
     const [loaded, setLoaded] = useState<boolean>(false);
@@ -54,54 +56,52 @@ export default function PlaceOrder() {
 
     if (!loaded)
         return (
-            <section className="grid place-content-center rounded-card bg-night-card p-10 shadow-lift h-fit" role="status">
+            <section className="grid h-fit place-content-center rounded-card border border-cream-200 bg-night-card p-10" role="status">
                 <Spinner className="text-amber-500" />
                 <span className="sr-only">Cargando pedido</span>
             </section>
         );
 
+    const provincia = provincias.find((p) => p.id === address.provincia)?.nombre ?? address.provincia;
+
     return (
-        <section className="rounded-card bg-night-card p-7 shadow-lift h-fit border border-cream-200">
-            <h2 className="text-2xl mb-2 font-bold text-ink">Dirección de Entrega</h2>
-            <div className="text-ink-soft space-y-0.5">
-                <p>{address.nombre + " " + address.apellido}</p>
-                <p>{address.direccion}</p>
-                <p>{address.codigoPostal}</p>
-                <p>{address.ciudad}</p>
-                <p>{provincias.find((p) => p.id === address.provincia)?.nombre}</p>
-                <p>{address.pais}</p>
-                <p>{address.telefono}</p>
+        <section className="h-fit rounded-card border border-cream-200 bg-night-card p-6 md:sticky md:top-28">
+            <div className="flex items-baseline justify-between gap-3">
+                <h2 className="font-serif text-2xl text-ink">Entrega</h2>
+                <Link href="/checkout/address" className="text-sm text-amber-300 underline-offset-4 hover:underline">
+                    Cambiar
+                </Link>
             </div>
-            <div className="w-full h-0.5 rounded bg-cream-200 my-5"></div>
+            <address className="mt-3 text-sm not-italic leading-6 text-ink-soft">
+                <span className="block text-ink">
+                    {address.nombre} {address.apellido}
+                </span>
+                {address.direccion}
+                <br />
+                {address.codigoPostal} {address.ciudad}, {provincia}
+                <br />
+                {address.telefono}
+            </address>
 
-            <h2 className="text-2xl mb-2 font-bold text-ink">Resumen de Pedido</h2>
-            <dl className="grid grid-cols-2 gap-y-3 text-ink">
-                <dt className="text-ink-soft">Nro. Productos</dt>
-                <dd className="text-right font-medium">{cantProds}</dd>
-                <dt className="text-ink-soft">Subtotal</dt>
-                <dd className="text-right font-medium">$ {subTotal.toFixed(2)}</dd>
-                <dt className="text-ink-soft">Impuestos</dt>
-                <dd className="text-right font-medium">$ {taxes.toFixed(2)}</dd>
-                <dt className="mt-3 text-xl font-bold text-ink">Total</dt>
-                <dd className="mt-3 text-xl font-bold text-right text-terracotta-600">$ {total.toFixed(2)}</dd>
-            </dl>
+            <div className="my-6 h-px bg-cream-200" />
 
-            <div className="mt-5 mb-2 w-full">
-                <p className="text-xs my-2 text-ink-soft">
-                    Al hacer click en &quot;Generar Pedido&quot;, aceptas nuestros <span className="underline">términos y condiciones</span> y{" "}
-                    <span className="underline">política de privacidad.</span>
+            <h2 className="mb-5 font-serif text-2xl text-ink">Resumen</h2>
+            <OrderTotals count={cantProds} subTotal={subTotal} tax={taxes} total={total} />
+
+            <p className="mt-6 text-xs leading-5 text-ink-soft">
+                Al generar el pedido aceptás nuestros <span className="underline">términos y condiciones</span> y nuestra{" "}
+                <span className="underline">política de privacidad</span>.
+            </p>
+
+            {error && (
+                <p role="alert" className="mt-3 text-sm font-medium text-terracotta-400">
+                    {error}
                 </p>
+            )}
 
-                {error && (
-                    <p role="alert" className="text-terracotta-600 font-medium mb-2">
-                        {error}
-                    </p>
-                )}
-
-                <Button type="button" onClick={onPlaceOrder} disabled={isPlacingOrder} loading={isPlacingOrder} size="lg" className="w-full">
-                    {isPlacingOrder ? "Generando pedido..." : "Generar Pedido"}
-                </Button>
-            </div>
+            <Button type="button" onClick={onPlaceOrder} disabled={isPlacingOrder} loading={isPlacingOrder} size="lg" className="mt-4 w-full">
+                {isPlacingOrder ? "Generando pedido…" : "Generar pedido"}
+            </Button>
         </section>
     );
 }

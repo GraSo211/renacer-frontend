@@ -29,50 +29,39 @@ export default function Transferencia({ orderId }: Props) {
         }
     };
     return (
-        <div className="p-4 bg-night-card rounded-card shadow-soft border border-cream-200 mb-3">
-            <h2 className="text-lg font-semibold text-ink mb-3">Instrucciones de Pago</h2>
-
-            <div className="text-ink-soft text-base leading-relaxed">
-                <p className="mb-2">Realizar transferencia bancaria a:</p>
-                <ul className="mb-3 space-y-1 pl-4 border-l-4 border-amber-400 text-ink">
-                    <li>
-                        <strong>Alias:</strong> AAAAAAAAAAAAAAAAAAAAAAA
-                    </li>
-                    <li>
-                        <strong>CBU:</strong> NNNNNNNNNNNNNNNNNNNNNNN
-                    </li>
-                </ul>
-
-                <p className="mb-3">Cargar el comprobante de transferencia en el espacio habilitado a continuación.</p>
-
-                <p className="mb-3">
-                    Una vez enviado el comprobante, el pedido se procesará dentro de las <strong>72 horas hábiles</strong>.
-                </p>
-
-                <p className="text-sm text-ink-soft/80 italic">
-                    * El pedido continuará figurando como <span className="font-semibold">&quot;No Pagado&quot;</span> hasta que el comprobante sea supervisado.
-                </p>
+        <div className="flex flex-col gap-5 text-sm leading-6 text-ink-soft">
+            <div>
+                <h3 className="font-medium text-ink">Datos para transferir</h3>
+                {/* TODO: completar con el alias y el CBU reales de la tienda */}
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 rounded-lg border border-cream-200 bg-cream-100 p-4">
+                    <dt>Alias</dt>
+                    <dd className="font-mono text-ink">AAAAAAAAAAAAAAAAAAAAAAA</dd>
+                    <dt>CBU</dt>
+                    <dd className="font-mono text-ink">NNNNNNNNNNNNNNNNNNNNNNN</dd>
+                </dl>
             </div>
 
-            <div className="mt-4 p-3 bg-cream-100 rounded-lg border border-cream-300">
-                <p className="text-sm text-ink font-medium mb-1">📄 Adjuntar comprobante</p>
-                <p className="text-xs text-ink-soft">
-                    Máximo 1 archivo en formato <span className="font-semibold">PDF</span>
+            <p>
+                Después de transferir, subí el comprobante acá. Procesamos el pedido dentro de las <span className="text-ink">72 horas hábiles</span>. Hasta que
+                revisemos el comprobante, el pedido va a figurar como pendiente de pago.
+            </p>
+
+            <div>
+                <h3 className="font-medium text-ink">Comprobante</h3>
+                <p className="mb-2 text-xs">Un archivo PDF de hasta 5 MB</p>
+                <DragAndDrop options={{ accept: { "application/pdf": [] }, maxFiles: 1, maxSize: 5242880 }} setFiles={setComprobante} />
+                <button
+                    type="button"
+                    onClick={subirComprobante}
+                    disabled={!comprobante}
+                    className="mt-3 min-h-12 w-full rounded-full bg-amber-400 px-8 font-medium text-[color:var(--button-on-amber)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                    Enviar comprobante
+                </button>
+                <p role="status" className="mt-2 text-sm">
+                    {subido === true && <span className="text-sage-500">Recibimos tu comprobante</span>}
+                    {subido === false && <span className="text-terracotta-400">No se pudo subir el comprobante. Probá de nuevo.</span>}
                 </p>
-                <p className="text-xs text-ink-soft">
-                    Tamaño máximo permitido: <span className="font-semibold">5 MB</span>
-                </p>
-                <div className="mt-2">
-                    <DragAndDrop options={{ accept: { "application/pdf": [] }, maxFiles: 1, maxSize: 5242880 }} setFiles={setComprobante} />
-                    <button
-                        onClick={subirComprobante}
-                        className="w-full mt-2 justify-center p-3 bg-sage-300 text-white font-bold rounded-full cursor-pointer hover:bg-sage-400 transition-colors"
-                    >
-                        Subir Comprobante
-                    </button>
-                </div>
-                <div className="text-sage-700">{subido === true ? "Comprobante subido correctamente" : ""}</div>
-                <div className="text-terracotta-600">{subido === false ? "Error al subir el comprobante." : ""}</div>
             </div>
         </div>
     );
