@@ -89,7 +89,7 @@ export function ReviewForm({ productId, slug }: Props) {
     if (existing && !editing) {
         return (
             <div className="rounded-card border border-cream-300 bg-cream-100 p-4">
-                <p className="text-sm text-ink">Ya dejaste tu reseña. ¡Gracias!</p>
+                <p className="text-sm text-ink">Ya dejaste tu reseña. Gracias.</p>
                 {message?.ok && (
                     <p role="status" className="mt-1 text-sm text-ink-soft">
                         {message.text}

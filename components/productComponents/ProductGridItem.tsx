@@ -25,10 +25,10 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
     const categoryLabel = getCategoryByValue(product.category)?.label;
     const hasReviews = !!product.reviewCount && product.rating != null;
     const light = tone === "light";
-    const priceClass = light ? "text-[#9b6b2f]" : "text-amber-300";
+    const priceClass = light ? "text-[#8a5d26]" : "text-amber-300";
 
     return (
-        <article className={`group relative flex w-full flex-col overflow-hidden rounded-card border shadow-soft transition-all hover:-translate-y-1 hover:shadow-lift ${
+        <article className={`group relative flex w-full flex-col overflow-hidden rounded-card border shadow-soft transition-[border-color,box-shadow] duration-200 hover:shadow-lift ${
                 light ? "border-[#2b211a]/10 bg-[#fffaf2] hover:border-[#2b211a]/20" : "border-white/10 bg-[#151b17] hover:border-white/20"
             }`}>
             <Link
@@ -39,7 +39,7 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                 <Image
                     src={displayImage}
                     alt={product.name}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className="h-full w-full object-cover"
                     width={500}
                     height={500}
                     onMouseEnter={() => hasSecondImage && setDisplayImage(product.images[1])}
@@ -50,12 +50,12 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                 <div className="absolute top-3 left-3 z-10 flex flex-col items-start gap-1.5">
                     {isOutOfStock && (
                         <Badge tone="neutral" className="bg-brown-800 text-white">
-                            AGOTADO
+                            Agotado
                         </Badge>
                     )}
                     {/* La oferta se sigue mostrando aunque esté agotado, para que se note el precio especial. */}
-                    {product.onSale && <Badge tone="terracotta">{discount > 0 ? `-${discount}%` : "OFERTA"}</Badge>}
-                    {!isOutOfStock && product.isNew && <Badge tone="amber">NUEVO</Badge>}
+                    {product.onSale && <Badge tone="terracotta">{discount > 0 ? `-${discount}%` : "Oferta"}</Badge>}
+                    {!isOutOfStock && product.isNew && <Badge tone="amber">Nuevo</Badge>}
                 </div>
 
                 {/* Overlay cuando está agotado */}
@@ -90,9 +90,9 @@ export const ProductGridItem = ({ product, tone = "dark" }: Props) => {
                 </Link>
 
                 <div className="mt-auto flex flex-wrap items-baseline gap-x-2 pt-1">
-                    <span className={`text-lg font-semibold ${priceClass}`}>{formatPrice(displayPrice(product))}</span>
+                    <span className={`text-lg font-semibold tabular-nums ${priceClass}`}>{formatPrice(displayPrice(product))}</span>
                     {product.onSale && (
-                        <span className={`text-sm line-through ${light ? "text-[#2b211a]/70" : "text-ink-soft/60"}`}>
+                        <span className={`text-sm tabular-nums line-through ${light ? "text-[#2b211a]/70" : "text-ink-soft/60"}`}>
                             <span className="sr-only">Antes </span>
                             {formatPrice(product.price)}
                         </span>

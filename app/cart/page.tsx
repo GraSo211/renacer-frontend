@@ -8,22 +8,24 @@ import OrderSummary from "../../components/cartComponents/OrderSummary";
 
 export default function Page() {
     return (
-        <main className="flex justify-center px-6 sm:px-10">
-            <div className="flex flex-col w-full max-w-[1000px]">
-                <PageHeading eyebrow="Tu compra" title="Carrito" className="mt-8" />
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-10">
-                    {/* Carrito */}
-                    <section className="flex flex-col mt-5">
-                        <span className="text-xl font-semibold text-ink">Agregar más items</span>
-                        <Link href="/productos" className="underline text-amber-400 hover:text-amber-200 mb-4 w-fit">
-                            Continuar Comprando
+        <main className="flex justify-center px-6 pb-16 sm:px-10">
+            <div className="flex w-full max-w-[1000px] flex-col">
+                <PageHeading
+                    eyebrow="Tu compra"
+                    title="Carrito"
+                    className="mt-8"
+                    action={
+                        <Link href="/productos" className="text-sm text-amber-300 underline-offset-4 hover:underline">
+                            Seguir comprando
                         </Link>
-
+                    }
+                />
+                <div className="grid grid-cols-1 items-start gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+                    <section aria-label="Productos en el carrito">
                         <CartPriceSync />
                         <ProductsInCart />
                     </section>
 
-                    {/* Checkout */}
                     <OrderSummary />
                 </div>
             </div>

@@ -124,7 +124,7 @@ export default async function Page({ params }: Props) {
                 ]),
             ]}
         />
-        <main className="mx-auto mb-20 grid max-w-[1400px] grid-cols-1 gap-3 px-4 md:mt-5 md:grid-cols-3 md:p-5">
+        <main className="mx-auto mb-20 grid max-w-[1400px] grid-cols-1 gap-6 px-4 md:mt-5 md:grid-cols-3 md:gap-8 md:p-5">
             <div className="col-span-full">
                 <Breadcrumbs
                     items={[
@@ -145,19 +145,19 @@ export default async function Page({ params }: Props) {
 
             {/* Detalles */}
 
-            <div className="col-span-1 flex flex-col justify-between px-5 md:py-2">
+            <div className="col-span-1 flex flex-col px-1 md:sticky md:top-28 md:self-start md:px-0 md:py-2">
                 {/* Titulo */}
                 <div className="flex items-start justify-between gap-3">
                     <div>
                         {category ? (
                             <Link
                                 href={`/productos/${category.slug}`}
-                                className="mb-2 inline-block text-xs font-medium uppercase tracking-[0.18em] text-amber-300 underline-offset-4 hover:underline"
+                                className="mb-2 inline-block text-sm font-medium text-amber-300 underline-offset-4 hover:underline"
                             >
                                 {category.title}
                             </Link>
                         ) : (
-                            <span className="mb-2 block text-xs font-medium uppercase tracking-[0.18em] text-amber-300">{product.category}</span>
+                            <span className="mb-2 block text-sm font-medium text-amber-300 lowercase first-letter:uppercase">{product.category}</span>
                         )}
                         <h1 className="font-serif text-3xl leading-tight text-ink">{product.name}</h1>
                         {!!product.reviewCount && product.rating != null && (
@@ -174,17 +174,17 @@ export default async function Page({ params }: Props) {
                 </div>
 
                 {/* Badges + Categoria */}
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                    {product.stock === 0 && <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>}
-                    {product.onSale && <Badge tone="terracotta">{discountPercent(product) > 0 ? `-${discountPercent(product)}%` : "OFERTA"}</Badge>}
-                    {product.isNew && <Badge tone="amber">NUEVO</Badge>}
+                <div className="mt-3 flex flex-wrap items-center gap-2 empty:hidden">
+                    {product.stock === 0 && <Badge tone="neutral" className="bg-brown-800 text-white">Agotado</Badge>}
+                    {product.onSale && <Badge tone="terracotta">{discountPercent(product) > 0 ? `-${discountPercent(product)}%` : "Oferta"}</Badge>}
+                    {product.isNew && <Badge tone="amber">Nuevo</Badge>}
                 </div>
 
                 {/* Precio */}
-                <div className="mt-3 flex items-baseline gap-2">
-                    <p className="text-amber-300 text-2xl font-bold">{formatPrice(displayPrice(product))}</p>
+                <div className="mt-4 flex items-baseline gap-2">
+                    <p className="text-2xl font-semibold tabular-nums text-amber-300">{formatPrice(displayPrice(product))}</p>
                     {product.onSale && (
-                        <p className="text-lg text-ink-soft/60 line-through">
+                        <p className="text-lg tabular-nums text-ink-soft/60 line-through">
                             <span className="sr-only">Antes </span>
                             {formatPrice(product.price)}
                         </p>
@@ -194,10 +194,10 @@ export default async function Page({ params }: Props) {
                     <p className="mt-1 text-sm font-medium text-terracotta-300">Oferta válida hasta el {formatShortDate(product.saleEndsAt)}</p>
                 )}
 
-                <div className="my-4 h-px bg-cream-300"></div>
+                <div className="my-6 h-px bg-cream-300"></div>
 
                 {product.stock === 0 ? (
-                    <div className="rounded-card border border-cream-300 bg-cream-100 p-4 text-center font-semibold text-ink-soft">
+                    <div className="rounded-card border border-cream-300 bg-cream-100 p-4 text-center font-medium text-ink-soft">
                         Producto sin stock por el momento
                     </div>
                 ) : (
@@ -205,33 +205,46 @@ export default async function Page({ params }: Props) {
                 )}
 
                 {/* Descripcion */}
-                <h2 className="mt-6 font-serif text-2xl text-ink">Descripción</h2>
-                <p className="text-base text-ink-soft leading-relaxed">{product.description}</p>
+                <h2 className="mt-8 font-serif text-2xl text-ink">Descripción</h2>
+                <p className="mt-3 text-base leading-relaxed text-ink-soft">{product.description}</p>
             </div>
 
-            <div className="col-span-full bg-cream-300 h-[1px]"></div>
+            <div className="col-span-full h-px bg-cream-300"></div>
 
             <ProductReviews productId={product.id} slug={product.slug} rating={product.rating} reviewCount={product.reviewCount} />
 
-            <div className="col-span-full bg-cream-300 h-[1px]"></div>
+            <div className="col-span-full h-px bg-cream-300"></div>
 
-            <section className="col-span-full flex w-4/5 flex-col items-center justify-center space-y-6 rounded-card border border-cream-200 bg-cream-100 p-8 text-center shadow-soft xl:w-full">
-                <h2 className="font-serif text-3xl text-ink xl:text-4xl">Instrucciones de uso</h2>
-                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
-                    Para el primer uso, enciende la vela durante al menos <strong>tres horas</strong> o hasta que toda la superficie de cera se derrita por completo. Esto evita el efecto túnel y
-                    prolonga la vida útil de la vela.
-                </p>
-                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
-                    Si notas residuos de cera en los bordes, puedes removerlos suavemente con un utensilio o derretirlos cubriendo la vela con papel aluminio, dejando solo un pequeño orificio en la
-                    parte superior. Esto ayuda a que la cera se distribuya de manera uniforme.
-                </p>
-                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
-                    Antes de cada encendido, recorta el <strong>excedente del pabilo</strong> a no más de 5 mm para mantener una llama estable. Si la llama es demasiado débil, apaga la vela, deja que
-                    la cera se solidifique y limpia el pabilo.
-                </p>
-                <p className="w-11/12 md:w-3/4 text-lg text-ink-soft leading-relaxed">
-                    Si el pabilo queda sumergido en la cera al apagar la vela, usa un palillo o cuchara para levantarlo y centrarlo nuevamente.
-                </p>
+            <section aria-labelledby="instrucciones-titulo" className="col-span-full rounded-card border border-cream-200 bg-cream-100 p-6 sm:p-8">
+                <div className="max-w-3xl">
+                    <h2 id="instrucciones-titulo" className="font-serif text-3xl text-ink">
+                        Instrucciones de uso
+                    </h2>
+                    <ol className="mt-6 flex flex-col gap-5">
+                        {[
+                            <>
+                                Para el primer uso, encendé la vela durante al menos <strong className="font-medium text-ink">tres horas</strong> o hasta que toda la superficie de cera se
+                                derrita por completo. Esto evita el efecto túnel y prolonga la vida útil de la vela.
+                            </>,
+                            <>
+                                Si notás residuos de cera en los bordes, podés removerlos suavemente con un utensilio o derretirlos cubriendo la vela con papel aluminio, dejando solo un pequeño
+                                orificio en la parte superior. Esto ayuda a que la cera se distribuya de manera uniforme.
+                            </>,
+                            <>
+                                Antes de cada encendido, recortá el <strong className="font-medium text-ink">excedente del pabilo</strong> a no más de 5 mm para mantener una llama estable. Si la
+                                llama es demasiado débil, apagá la vela, dejá que la cera se solidifique y limpiá el pabilo.
+                            </>,
+                            <>Si el pabilo queda sumergido en la cera al apagar la vela, usá un palillo o cuchara para levantarlo y centrarlo nuevamente.</>,
+                        ].map((paso, i) => (
+                            <li key={i} className="grid grid-cols-[32px_1fr] gap-3">
+                                <span aria-hidden="true" className="font-serif text-xl leading-7 text-amber-300 tabular-nums">
+                                    {i + 1}
+                                </span>
+                                <p className="leading-7 text-ink-soft">{paso}</p>
+                            </li>
+                        ))}
+                    </ol>
+                </div>
             </section>
         </main>
         </div>

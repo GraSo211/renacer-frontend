@@ -15,9 +15,8 @@ export function Testimonials() {
         <section className="w-full px-6 py-20">
             <div className="mx-auto max-w-5xl">
                 <div className="mb-12 flex flex-col items-center gap-3 text-center">
-                    <span className="text-xs font-medium uppercase tracking-[.18em] text-[#9b6b2f]">Ustedes</span>
+                    <span className="text-sm font-medium text-[#8a5d26]">Ustedes</span>
                     <h2 className="font-serif text-4xl text-[#2b211a] sm:text-5xl">Lo que nos cuentan</h2>
-                    <span className="h-px w-12 bg-[#9b6b2f]" aria-hidden="true"></span>
                 </div>
 
                 <div className="grid grid-cols-1 gap-6 md:grid-cols-3">

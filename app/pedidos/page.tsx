@@ -1,10 +1,10 @@
 import { PageHeading } from "@/components/ui/PageHeading";
 import { getOrdersByUser } from "@/actions/order/getOrdersByUser";
 import type { Metadata } from "next";
-import clsx from "clsx";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { IoCardOutline } from "react-icons/io5";
+import OrderStatus from "@/components/pedidosComponents/OrderStatus";
+import { formatPrice } from "@/services/formatPrice";
 
 export const metadata: Metadata = {
     title: "Pedidos",
@@ -75,67 +75,73 @@ export default async function page() {
     }
     const orders: Order[] = res.orders ?? [];
     return (
-        <main className="flex flex-col p-4 gap-5 max-w-[1000px] mx-auto w-full">
-            <PageHeading eyebrow="Mi cuenta" title="Mis pedidos" className="mt-4 mb-0" />
+        <main className="mx-auto flex w-full max-w-[1000px] flex-col px-6 pb-16 sm:px-10">
+            <PageHeading eyebrow="Mi cuenta" title="Mis pedidos" className="mt-8" />
 
             {!res.ok ? (
-                <p role="alert" className="mb-10 rounded-card border border-terracotta-300 bg-night-card p-6 text-ink">
-                    {res.message ?? "No se pudieron cargar los pedidos."} Intente de nuevo en unos minutos.
+                <p role="alert" className="rounded-card border border-terracotta-300 bg-night-card p-6 text-ink">
+                    {res.message ?? "No se pudieron cargar los pedidos."} Probá de nuevo en unos minutos.
                 </p>
             ) : orders.length === 0 ? (
-                <div className="mb-10 flex flex-col items-start gap-3 rounded-card border border-cream-200 bg-night-card p-6 shadow-soft">
-                    <p className="text-ink">Todavía no hizo ningún pedido.</p>
-                    <Link href="/productos" className="font-semibold text-amber-300 hover:text-amber-200 hover:underline">
+                <div className="flex flex-col items-start gap-3 rounded-card border border-cream-200 bg-night-card p-6">
+                    <p className="text-ink">Todavía no hiciste ningún pedido.</p>
+                    <Link href="/productos" className="text-sm text-amber-300 underline-offset-4 hover:underline">
                         Ir a la tienda
                     </Link>
                 </div>
             ) : (
-
-            <div className="mb-10 overflow-x-auto rounded-card bg-night-card shadow-soft border border-cream-200">
-                <table className="min-w-full">
-                    <thead className="bg-cream-100 border-b border-cream-200">
-                        <tr>
-                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">
-                                #ID
-                            </th>
-                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">
-                                Nombre completo
-                            </th>
-                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">
-                                Estado
-                            </th>
-                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">
-                                Opciones
-                            </th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        {orders.map((order) => (
-                            <tr key={order.id} className="border-b border-white/5 transition duration-300 ease-in-out hover:bg-white/[0.03]">
-                                <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-ink">{order.id.split("-", 1)}</td>
-                                <td className="text-sm text-ink-soft font-light px-6 py-4 whitespace-nowrap">{order.orderAddress.nombre}</td>
-                                <td className="px-6 py-4 whitespace-nowrap">
-                                    <span
-                                        className={clsx(
-                                            "inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-semibold",
-                                            order.paid ? "bg-sage-100 text-sage-700" : "bg-terracotta-100 text-[color:var(--badge-terracotta-text)]"
-                                        )}
-                                    >
-                                        <IoCardOutline aria-hidden="true" />
-                                        {order.paid ? "Pagada" : "No Pagada"}
-                                    </span>
-                                </td>
-                                <td className="text-sm text-ink-soft font-light px-6">
-                                    <Link href={`/pedidos/${order.id}`} className="font-semibold text-amber-300 hover:text-amber-200 hover:underline">
-                                        Ver orden
-                                    </Link>
-                                </td>
+                <div className="overflow-x-auto rounded-card border border-cream-200 bg-night-card">
+                    <table className="min-w-full text-sm">
+                        <thead className="border-b border-cream-200 text-left text-ink-soft">
+                            <tr>
+                                <th scope="col" className="px-5 py-3 font-medium">
+                                    Pedido
+                                </th>
+                                <th scope="col" className="px-5 py-3 font-medium">
+                                    Fecha
+                                </th>
+                                <th scope="col" className="px-5 py-3 font-medium">
+                                    A nombre de
+                                </th>
+                                <th scope="col" className="px-5 py-3 font-medium">
+                                    Estado
+                                </th>
+                                <th scope="col" className="px-5 py-3 text-right font-medium">
+                                    Total
+                                </th>
+                                <th scope="col" className="px-5 py-3">
+                                    <span className="sr-only">Detalle</span>
+                                </th>
                             </tr>
-                        ))}
-                    </tbody>
-                </table>
-            </div>
+                        </thead>
+                        <tbody>
+                            {orders.map((order) => (
+                                <tr key={order.id} className="border-b border-cream-200 transition-colors last:border-0 hover:bg-cream-100">
+                                    <td className="whitespace-nowrap px-5 py-4 font-mono text-ink">#{order.id.split("-", 1)}</td>
+                                    <td className="whitespace-nowrap px-5 py-4 tabular-nums text-ink-soft">{formatDate(order.created_at)}</td>
+                                    <td className="whitespace-nowrap px-5 py-4 text-ink-soft">
+                                        {order.orderAddress.nombre} {order.orderAddress.apellido}
+                                    </td>
+                                    <td className="whitespace-nowrap px-5 py-4">
+                                        <OrderStatus paid={order.paid} controlled={order.controlled} />
+                                    </td>
+                                    <td className="whitespace-nowrap px-5 py-4 text-right tabular-nums text-ink">{formatPrice(order.total)}</td>
+                                    <td className="whitespace-nowrap px-5 py-4 text-right">
+                                        <Link href={`/pedidos/${order.id}`} className="text-amber-300 underline-offset-4 hover:underline">
+                                            Ver pedido
+                                        </Link>
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
             )}
         </main>
     );
 }
+
+const formatDate = (iso: string) => {
+    const date = new Date(iso);
+    return Number.isNaN(date.getTime()) ? "—" : date.toLocaleDateString("es-AR", { day: "numeric", month: "short", year: "numeric" });
+};

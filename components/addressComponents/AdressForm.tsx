@@ -78,11 +78,10 @@ export default function AdressForm({}: Props) {
     };
 
     return (
-        <div className="w-full xl:w-[1000px] flex flex-col justify-center text-left px-4 sm:px-0">
-            <PageHeading eyebrow="Checkout" title="Dirección" className="mb-2" />
-            <h2 className="text-xl font-bold text-ink mt-1">Dirección de entrega</h2>
+        <div className="flex w-full max-w-[1000px] flex-col">
+            <PageHeading eyebrow="Checkout" title="Dirección de entrega" className="mt-8" />
 
-            <form className="grid grid-cols-1 gap-4 sm:gap-5 sm:grid-cols-2 mt-4" onSubmit={handleSubmit(onSubmit)}>
+            <form className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5" onSubmit={handleSubmit(onSubmit)}>
                 <Field label="Nombre" htmlFor="nombre" required>
                     <Input id="nombre" type="text" autoFocus {...register("nombre", { required: true })} />
                 </Field>
@@ -105,7 +104,7 @@ export default function AdressForm({}: Props) {
 
                 <Field label="Provincia" htmlFor="provincia" required>
                     <Select id="provincia" {...register("provincia", { required: true })} defaultValue="">
-                        <option value="">[ Seleccione ]</option>
+                        <option value="">Elegí una provincia</option>
                         {provincias.map((provincia) => (
                             <option key={provincia.id} value={provincia.id}>
                                 {provincia.nombre}
@@ -116,7 +115,6 @@ export default function AdressForm({}: Props) {
 
                 <Field label="País" htmlFor="pais" required>
                     <Select id="pais" defaultValue={"ARG"} disabled {...register("pais", { required: true })} className="cursor-not-allowed text-ink-soft/60">
-                        <option value="">[ Seleccione ]</option>
                         <option value="ARG">Argentina</option>
                     </Select>
                 </Field>
@@ -125,21 +123,21 @@ export default function AdressForm({}: Props) {
                     <Input id="telefono" type="tel" {...register("telefono", { required: true })} />
                 </Field>
 
-                <div className="inline-flex items-center gap-3 col-span-2 py-2">
+                <div className="flex items-center gap-3 py-2 sm:col-span-2">
                     <input
                         type="checkbox"
                         id="recordarDireccion"
-                        className="h-5 w-5 accent-amber-500"
+                        className="size-5 accent-amber-500"
                         {...register("recordarDireccion", { required: false })}
                     />
                     <label htmlFor="recordarDireccion" className="text-ink">
-                        ¿Recordar dirección?
+                        Guardar esta dirección para próximas compras
                     </label>
                 </div>
 
-                <div className="col-span-2">
-                    <Button type="submit" disabled={!isValid} size="lg" className="w-full md:w-1/2">
-                        Siguiente
+                <div className="sm:col-span-2">
+                    <Button type="submit" disabled={!isValid} size="lg" className="w-full sm:w-auto sm:px-12">
+                        Continuar
                     </Button>
                 </div>
             </form>

@@ -40,7 +40,7 @@ export default function Header() {
     return (
         <header
             className={clsx(
-                "z-50 w-full transition-all duration-500",
+                "z-50 w-full transition-[background-color,border-color,box-shadow] duration-500",
                 isHome ? "fixed top-0" : "sticky top-0",
                 !isHome || scroll
                     ? "border-b border-white/5 bg-[#090c0a]/90 shadow-soft backdrop-blur-xl"
@@ -74,7 +74,6 @@ export default function Header() {
                             </Link>
                         );
                     })}
-                    <a href="mailto:renacervelasyaromas@gmail.com" className="text-sm text-white/70 transition-colors hover:text-white">Contacto</a>
                 </nav>
 
                 <div className="flex items-center gap-1 sm:gap-2">

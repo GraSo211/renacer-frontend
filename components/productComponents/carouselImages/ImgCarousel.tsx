@@ -9,7 +9,7 @@ interface Props {
 
 import { Swiper as SwiperObject } from "swiper";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Navigation, Thumbs, Autoplay } from "swiper/modules";
+import { FreeMode, Navigation, Thumbs } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/navigation";
@@ -32,8 +32,7 @@ export default function ImgCarousel({ images, title, className }: Props) {
                 spaceBetween={10}
                 navigation={true}
                 thumbs={{ swiper: thumbsSwiper }}
-                autoplay={{ delay: 5000 }}
-                modules={[FreeMode, Navigation, Thumbs, Autoplay]}
+                modules={[FreeMode, Navigation, Thumbs]}
                 className="mySwiper2"
             >
                 {images.map((image, index) => (

@@ -418,14 +418,14 @@ export default function Carrousel() {
                         href={slide.href}
                         className="mt-8 inline-flex min-h-12 items-center justify-center rounded-full border border-[var(--hero-button-border)] px-9 text-[13px] font-medium text-[var(--hero-title)] transition-colors duration-300 hover:border-white hover:bg-white hover:text-[#111] wide:mt-[2.6cqw] wide:h-[3.9cqw] wide:min-h-10 wide:w-[13.9cqw] wide:min-w-[150px] wide:px-0 wide:text-[max(12px,1.02cqw)]"
                     >
-                        Descubrir Aroma
+                        Descubrir aroma
                     </Link>
                 </div>
 
                 {/* Columna derecha: detalle + selector */}
                 <div className="relative z-30 order-3 mt-10 w-full max-w-[420px] tablet:mt-6 tablet:justify-self-end wide:absolute wide:left-[65.6%] wide:top-[44.3%] wide:mt-0 wide:w-[29.4%] wide:max-w-none">
                     <div key={`detail-${slide.id}`} className="animate-[hero-arrive_.7s_ease-out_both]">
-                        <p className="font-serif text-[clamp(1.4rem,6vw,1.7rem)] italic leading-tight text-[var(--hero-title)] wide:text-[2.05cqw]">
+                        <p className="font-serif text-[clamp(1.4rem,6vw,1.7rem)] leading-tight text-[var(--hero-title)] wide:text-[2.05cqw]">
                             {slide.tagline}
                         </p>
                         <p className="mt-3 max-w-[300px] text-[13px] leading-[1.65] text-[var(--hero-muted)] wide:mt-[1.6cqw] wide:max-w-[21cqw] wide:text-[max(12px,1.02cqw)]">
@@ -444,9 +444,9 @@ export default function Carrousel() {
                                     aria-selected={selected}
                                     aria-label={`${s.title[0]} ${s.title[1]}`}
                                     onClick={() => setActive(index)}
-                                    className={`relative aspect-[84/116] overflow-hidden rounded-lg border transition-all duration-300 wide:rounded-[.7cqw] ${
+                                    className={`relative aspect-[84/116] overflow-hidden rounded-lg border transition-colors duration-300 wide:rounded-[.7cqw] ${
                                         selected
-                                            ? "border-[var(--hero-accent)] shadow-[0_0_18px_color-mix(in_srgb,var(--hero-accent)_35%,transparent)]"
+                                            ? "border-[var(--hero-accent)]"
                                             : "border-white/20 hover:border-white/50"
                                     }`}
                                     style={{ background: sceneBackground(s) } as CSSProperties}

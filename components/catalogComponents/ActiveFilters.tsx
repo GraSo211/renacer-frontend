@@ -41,7 +41,7 @@ export function ActiveFilters() {
 
     return (
         <div className="flex flex-wrap items-center gap-2">
-            <span className="text-sm text-ink-soft">Filtros activos:</span>
+            <span className="text-sm text-ink-soft">Filtros activos</span>
             <ul className="contents">
                 {chips.map((chip) => (
                     <li key={chip.key}>
@@ -49,7 +49,7 @@ export function ActiveFilters() {
                             type="button"
                             onClick={chip.remove}
                             aria-label={`Quitar filtro ${chip.label}`}
-                            className="inline-flex min-h-8 items-center gap-1.5 rounded-full bg-amber-400 py-1 pr-2.5 pl-3.5 text-xs font-semibold text-[color:var(--button-on-amber)] transition-colors hover:bg-amber-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
+                            className="inline-flex min-h-8 items-center gap-1.5 rounded-full border border-amber-400/40 bg-cream-100 py-1 pr-2.5 pl-3.5 text-xs font-medium text-ink transition-colors hover:border-amber-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400"
                         >
                             {chip.label}
                             <IoClose size={14} aria-hidden="true" />

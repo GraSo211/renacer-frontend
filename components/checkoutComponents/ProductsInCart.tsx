@@ -1,21 +1,9 @@
 "use client";
-import Image from "next/image";
 import React, { useEffect, useState } from "react";
 import { useCart } from "@/services/stores/cart";
 import { useRouter } from "next/navigation";
 import { Spinner } from "../ui/Spinner";
-
-const colorNames: Record<string, string> = {
-    white: "Blanco",
-    red: "Rojo",
-    blue: "Azul",
-    black: "Negro",
-    green: "Verde",
-    yellow: "Amarillo",
-    purple: "Violeta",
-    pink: "Rosa",
-    orange: "Naranja",
-};
+import { OrderLine } from "../orderComponents/OrderLine";
 
 export default function ProductsInCart() {
     const router = useRouter();
@@ -40,33 +28,17 @@ export default function ProductsInCart() {
     }
 
     return (
-        <ul className="flex flex-col gap-4">
+        <ul className="flex flex-col gap-3">
             {productsInCart.map((product, index) => (
-                <li
+                <OrderLine
                     key={`${product.id}-${product.color}-${product.fragrance}-${index}`}
-                    className="flex gap-4 rounded-card border border-cream-200 bg-night-card p-3 shadow-soft"
-                >
-                    <span className="shrink-0 rounded-lg">
-                        <Image src={product.images[0]} width={1000} height={1000} alt={product.name} className="rounded-lg w-[100px] h-[100px] object-cover" />
-                    </span>
-                    <div className="w-full flex flex-col gap-1">
-                        <span className="flex justify-between gap-2">
-                            <p className="font-semibold text-ink">{product.name}</p>
-                            <p className="font-semibold text-ink">x{product.quantity}</p>
-                        </span>
-                        <div className="flex items-center gap-2 text-sm text-ink-soft">
-                            <span
-                                className="inline-block h-5 w-5 rounded-full border border-cream-300"
-                                style={{ backgroundColor: product.color }}
-                                role="img"
-                                aria-label={`Color ${colorNames[product.color] ?? product.color}`}
-                            ></span>
-                            <span>{product.fragrance}</span>
-                        </div>
-
-                        <p className="font-bold text-terracotta-600">$ {(product.price * product.quantity).toFixed(2)}</p>
-                    </div>
-                </li>
+                    name={product.name}
+                    image={product.images[0]}
+                    color={product.color}
+                    aroma={product.fragrance}
+                    price={product.price}
+                    quantity={product.quantity}
+                />
             ))}
         </ul>
     );

@@ -76,7 +76,7 @@ export default async function Page({ params }: Props) {
     return (
         <div className="flex justify-center items-start px-6 sm:px-10">
             <div className="flex flex-col w-full max-w-[1000px]">
-                <PageHeading eyebrow="Detalle del pedido" title={<>Pedido #{id.split("-", 1)}</>} className="mt-8" />
+                <PageHeading eyebrow="Mi cuenta" title={<>Pedido #{id.split("-", 1)}</>} className="mt-8" />
 
                 <DataPedido order={order} />
             </div>
