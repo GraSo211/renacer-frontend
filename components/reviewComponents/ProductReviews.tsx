@@ -17,7 +17,7 @@ export async function ProductReviews({ productId, slug, rating, reviewCount }: P
 
     return (
         <section id="resenas" aria-labelledby="resenas-titulo" className="col-span-full scroll-mt-24 py-6">
-            <div className="mx-auto grid max-w-5xl gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)]">
+            <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] md:gap-12">
                 <div>
                     <h2 id="resenas-titulo" className="font-serif text-3xl text-ink">
                         Reseñas
@@ -34,7 +34,7 @@ export async function ProductReviews({ productId, slug, rating, reviewCount }: P
                             </div>
                         </div>
                     ) : (
-                        <p className="mt-3 text-ink-soft">Todavía no hay reseñas. ¡Si lo compraste, contanos qué te pareció!</p>
+                        <p className="mt-3 text-ink-soft">Todavía no hay reseñas. Si lo compraste, contanos qué te pareció.</p>
                     )}
 
                     <div className="mt-6">

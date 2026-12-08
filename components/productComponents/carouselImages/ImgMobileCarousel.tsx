@@ -8,7 +8,7 @@ interface Props {
 }
 
 import { Swiper, SwiperSlide } from "swiper/react";
-import { FreeMode, Pagination, Autoplay } from "swiper/modules";
+import { FreeMode, Pagination } from "swiper/modules";
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
@@ -24,9 +24,8 @@ export default function ImgMobileCarousel({ images, title, className }: Props) {
                     width: "100vw",
                     height: "500px",
                 }}
-                autoplay={{ delay: 5000 }}
                 pagination={{ clickable: true }}
-                modules={[FreeMode, Autoplay, Pagination]}
+                modules={[FreeMode, Pagination]}
                 className="mySwiper2"
             >
                 {images.map((image, index) => (

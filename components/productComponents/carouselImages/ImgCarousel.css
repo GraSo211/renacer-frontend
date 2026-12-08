@@ -59,3 +59,15 @@
     height: 100%;
     object-fit: cover;
 }
+
+/* Miniaturas cuadradas: fotos con distinta proporción no desalinean la fila */
+.mySwiper .swiper-slide {
+    aspect-ratio: 1 / 1;
+    height: auto;
+    transition: opacity 0.2s ease-out;
+}
+
+.mySwiper2 .swiper-button-next::after,
+.mySwiper2 .swiper-button-prev::after {
+    font-weight: 500;
+}
