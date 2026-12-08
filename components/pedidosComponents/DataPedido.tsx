@@ -6,6 +6,7 @@ import clsx from "clsx";
 import MercadoPago from "@/components/pagosComponents/mercado-pago/MercadoPago";
 import { getPreference } from "@/actions/payment/mercado-pago/getPreference";
 import OrderStatus from "./OrderStatus";
+import { ORDER_STATUS_LABEL, type OrderStatus as OrderStatusValue } from "@/types/order";
 import Transferencia from "../pagosComponents/transferencia/Transferencia";
 import MercadoPagoLogo from "../pagosComponents/mercado-pago/MercadoPagoLogo";
 import { OrderLine } from "../orderComponents/OrderLine";
@@ -26,6 +27,9 @@ interface Order {
     paid: boolean;
     ok?: boolean;
     controlled: boolean;
+    status?: OrderStatusValue;
+    couponCode?: string | null;
+    discountPercent?: number | null;
 }
 interface User {
     id: string;
@@ -103,6 +107,11 @@ export default function DataPedido({ order }: Props) {
             {!pagar ? (
                 <section aria-label="Productos del pedido" className="flex flex-col gap-4">
                     <OrderStatus paid={order.paid} controlled={order.controlled} />
+                    {(order.paid || order.controlled) && order.status && (
+                        <p className="text-sm text-ink-soft">
+                            Estado del envío: <strong className="text-ink">{ORDER_STATUS_LABEL[order.status]}</strong>
+                        </p>
+                    )}
 
                     <ul className="flex flex-col gap-3">
                         {order.orderItems.map((orderItem) => (
@@ -191,7 +200,14 @@ export default function DataPedido({ order }: Props) {
                 <div className="my-6 h-px bg-cream-200" />
 
                 <h2 className="mb-5 font-serif text-2xl text-ink">Resumen</h2>
-                <OrderTotals count={order.itemsInOrder} subTotal={order.subTotal} tax={order.tax} total={order.total} />
+                <OrderTotals
+                    count={order.itemsInOrder}
+                    subTotal={order.subTotal}
+                    tax={order.tax}
+                    total={order.total}
+                    couponCode={order.couponCode}
+                    discountPercent={order.discountPercent}
+                />
 
                 <div className="mt-6">
                     {!order.controlled ? (

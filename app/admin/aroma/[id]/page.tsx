@@ -1,6 +1,8 @@
 import { PageHeading } from "@/components/ui/PageHeading";
 import { getFragranceById } from "@/actions/fragrances/getFragranceById";
 import { FragranceForm } from "@/components/adminComponents/fragrancesComponents/FragranceForm";
+import { DeleteEntityButton } from "@/components/adminComponents/DeleteEntityButton";
+import { deleteFragrance } from "@/actions/fragrances/deleteFragrance";
 import {  redirect } from "next/navigation";
 import React from "react";
 
@@ -33,7 +35,18 @@ export default async function page({ params }: Props) {
     return (
         <main>
             <div className="py-2 px-5">
-                <PageHeading eyebrow="Administración" title={title} className="mb-2" />
+                <div className="flex items-start justify-between gap-3">
+                    <PageHeading eyebrow="Administración" title={title} className="mb-2" />
+                    {fragrance && (
+                        <DeleteEntityButton
+                            label="Borrar aroma"
+                            confirmMessage={`¿Borrar el aroma «${fragrance.name}»? No se puede deshacer.`}
+                            successMessage="Aroma borrado."
+                            redirectTo="/admin/aromas"
+                            action={deleteFragrance.bind(null, fragrance.id)}
+                        />
+                    )}
+                </div>
                 <FragranceForm fragrance={fragrance} />
             </div>
         </main>

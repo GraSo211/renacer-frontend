@@ -21,7 +21,7 @@ interface Address {
     pais: string;
     telefono: string;
 }
-export const placeOrder = async (products: ProductToOrder[], address: Address) => {
+export const placeOrder = async (products: ProductToOrder[], address: Address, couponCode?: string) => {
     const session = await auth();
     if (!session?.user) {
         return {
@@ -42,6 +42,8 @@ export const placeOrder = async (products: ProductToOrder[], address: Address) =
         })),
 
         orderAddress: address,
+        // El descuento lo define el cupón en el backend: acá solo viaja el código.
+        couponCode: couponCode || undefined,
     };
     const orderRes = await fetch(`${process.env.BACKEND_URL}/api/orders/`, {
         method: "POST",

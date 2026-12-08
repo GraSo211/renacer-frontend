@@ -12,13 +12,9 @@ export const authConfig: NextAuthConfig = {
     },
     callbacks: {
         async authorized({ auth, request: { nextUrl } }) {
-            const isLoggedIn = !!auth?.user;
-            const isOnProductPage = nextUrl.pathname.startsWith("/admin");
-            if (isOnProductPage) {
-                if (isLoggedIn) return true;
-                return false; // Redirect unauthenticated users to login page
-            } else if (isLoggedIn) {
-            }
+            const isOnAdmin = nextUrl.pathname.startsWith("/admin");
+            // Las rutas de admin exigen sesión de administrador; si no, se redirige al login.
+            if (isOnAdmin) return auth?.user?.role === "ADMIN";
             return true;
         },
 
