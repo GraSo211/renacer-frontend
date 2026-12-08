@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import { GiCandleHolder } from "react-icons/gi";
 import { BiSolidSprayCan } from "react-icons/bi";
-import { IoGridOutline, IoHelpCircleOutline, IoStarOutline, IoTicketOutline } from "react-icons/io5";
+import { IoGridOutline, IoHelpCircleOutline, IoPricetagOutline, IoStarOutline, IoTicketOutline } from "react-icons/io5";
 import { FaUsers } from "react-icons/fa6";
 
 const ITEMS = [
@@ -14,6 +14,7 @@ const ITEMS = [
     { href: "/admin/aromas", label: "Aromas", Icon: BiSolidSprayCan },
     { href: "/admin/pedidos", label: "Pedidos", Icon: IoTicketOutline },
     { href: "/admin/usuarios", label: "Usuarios", Icon: FaUsers },
+    { href: "/admin/cupones", label: "Cupones", Icon: IoPricetagOutline },
     { href: "/admin/resenas", label: "Reseñas", Icon: IoStarOutline },
     { href: "/admin/preguntas", label: "Preguntas", Icon: IoHelpCircleOutline },
 ];
