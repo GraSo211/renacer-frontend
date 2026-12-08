@@ -2,6 +2,9 @@
 import { changeUserRole } from "@/actions/user/changeUserRole";
 import React from "react";
 import { Select } from "@/components/ui/Select";
+import { setUserActive } from "@/actions/user/setUserActive";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
 import { useToast } from "@/components/ui/Toast";
 
 interface Props {
@@ -13,6 +16,7 @@ interface User {
     username: string;
     email: string;
     role: string;
+    active?: boolean;
 }
 
 export const UsersTable = ({ users }: Props) => {
@@ -22,6 +26,13 @@ export const UsersTable = ({ users }: Props) => {
         if (res.ok) toast("success", `Rol de ${user.username} actualizado.`);
         else toast("error", res.message ?? "No se pudo cambiar el rol.");
     };
+    const onActiveChange = async (user: User) => {
+        const next = user.active === false;
+        if (!next && !confirm(`¿Desactivar la cuenta de ${user.username}? No va a poder iniciar sesión.`)) return;
+        const res = await setUserActive(user.id, next);
+        if (res.ok) toast("success", next ? `Cuenta de ${user.username} activada.` : `Cuenta de ${user.username} desactivada.`);
+        else toast("error", res.message ?? "No se pudo cambiar el estado de la cuenta.");
+    };
     return (
         <div className="w-full overflow-x-auto rounded-card bg-night-card p-4 shadow-soft border border-cream-200">
             <table className="min-w-full">
@@ -30,6 +41,7 @@ export const UsersTable = ({ users }: Props) => {
                         <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Email</th>
                         <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Username</th>
                         <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Rol</th>
+                        <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Cuenta</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -47,6 +59,14 @@ export const UsersTable = ({ users }: Props) => {
                                     <option value="USER">Usuario</option>
                                     <option value="ADMIN">Administrador</option>
                                 </Select>
+                            </td>
+                            <td className="px-6 py-4">
+                                <div className="flex items-center gap-3">
+                                    <Badge tone={user.active === false ? "terracotta" : "sage"}>{user.active === false ? "Desactivada" : "Activa"}</Badge>
+                                    <Button variant="ghost" size="sm" onClick={() => onActiveChange(user)}>
+                                        {user.active === false ? "Activar" : "Desactivar"}
+                                    </Button>
+                                </div>
                             </td>
                         </tr>
                     ))}

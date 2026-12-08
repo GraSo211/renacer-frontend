@@ -1,4 +1,14 @@
+export type OrderStatus = "RECEIVED" | "PREPARING" | "SHIPPED" | "DELIVERED";
+
+export const ORDER_STATUS_LABEL: Record<OrderStatus, string> = {
+    RECEIVED: "Recibido",
+    PREPARING: "En preparación",
+    SHIPPED: "Enviado",
+    DELIVERED: "Entregado",
+};
+
 export interface AdminOrder {
+    status?: OrderStatus;
     id: string;
     subTotal: number;
     tax: number;

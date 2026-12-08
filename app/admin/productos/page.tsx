@@ -9,6 +9,7 @@ import { displayPrice } from "@/lib/productPromo";
 import type { ProductPage, Promo } from "@/types/product";
 import clsx from "clsx";
 import { Button } from "@/components/ui/Button";
+import { StockEditor } from "@/components/adminComponents/productsComponents/StockEditor";
 
 import Image from "next/image";
 import Link from "next/link";
@@ -117,11 +118,10 @@ export default async function page({ searchParams }: Props) {
                                     )}
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
-                                    {product.stock === 0 ? (
-                                        <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>
-                                    ) : (
-                                        <span className="text-sm font-medium text-ink">{product.stock ?? 0}</span>
-                                    )}
+                                    <div className="flex items-center gap-2">
+                                        <StockEditor productId={product.id} stock={product.stock ?? 0} name={product.name} />
+                                        {product.stock === 0 && <Badge tone="neutral" className="bg-brown-800 text-white">AGOTADO</Badge>}
+                                    </div>
                                 </td>
                                 <td className="px-6 py-4 whitespace-nowrap">
                                     <PromoStatusChips product={product} />

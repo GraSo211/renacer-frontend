@@ -6,6 +6,7 @@ import clsx from "clsx";
 import MercadoPago from "@/components/pagosComponents/mercado-pago/MercadoPago";
 import { getPreference } from "@/actions/payment/mercado-pago/getPreference";
 import OrderStatus from "./OrderStatus";
+import { ORDER_STATUS_LABEL, type OrderStatus as OrderStatusValue } from "@/types/order";
 import Transferencia from "../pagosComponents/transferencia/Transferencia";
 import MercadoPagoLogo from "../pagosComponents/mercado-pago/MercadoPagoLogo";
 import { OrderLine } from "../orderComponents/OrderLine";
@@ -26,6 +27,7 @@ interface Order {
     paid: boolean;
     ok?: boolean;
     controlled: boolean;
+    status?: OrderStatusValue;
 }
 interface User {
     id: string;
@@ -103,6 +105,11 @@ export default function DataPedido({ order }: Props) {
             {!pagar ? (
                 <section aria-label="Productos del pedido" className="flex flex-col gap-4">
                     <OrderStatus paid={order.paid} controlled={order.controlled} />
+                    {(order.paid || order.controlled) && order.status && (
+                        <p className="text-sm text-ink-soft">
+                            Estado del envío: <strong className="text-ink">{ORDER_STATUS_LABEL[order.status]}</strong>
+                        </p>
+                    )}
 
                     <ul className="flex flex-col gap-3">
                         {order.orderItems.map((orderItem) => (

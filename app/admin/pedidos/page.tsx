@@ -9,6 +9,8 @@ import { IoCardOutline } from "react-icons/io5";
 import HabilitarPedido from "@/components/adminComponents/orderComponents/HabilitarPedido";
 import { formatPrice } from "@/services/formatPrice";
 import { Button } from "@/components/ui/Button";
+import OrderStatusSelect from "@/components/adminComponents/orderComponents/OrderStatusSelect";
+import type { OrderStatus } from "@/types/order";
 import { AdminSearchForm } from "@/components/adminComponents/AdminSearchForm";
 
 export const metadata = {
@@ -42,6 +44,7 @@ interface Order {
     orderAddress: OrderAddress;
     paid: boolean;
     controlled: boolean;
+    status?: OrderStatus;
 }
 interface User {
     id: string;
@@ -149,13 +152,14 @@ export default async function page({ searchParams }: Props) {
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Total</th>
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Estado</th>
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Aprobar</th>
+                            <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Envío</th>
                             <th scope="col" className="text-sm font-semibold text-ink px-6 py-4 text-left">Opciones</th>
                         </tr>
                     </thead>
                     <tbody>
                         {orders.content.length === 0 && (
                             <tr>
-                                <td colSpan={7} className="px-6 py-10 text-center text-sm text-ink-soft">{q || status ? "No hay pedidos con esos filtros." : "Todavía no hay pedidos."}</td>
+                                <td colSpan={8} className="px-6 py-10 text-center text-sm text-ink-soft">{q || status ? "No hay pedidos con esos filtros." : "Todavía no hay pedidos."}</td>
                             </tr>
                         )}
                         {orders.content.map((order) => (
@@ -177,6 +181,9 @@ export default async function page({ searchParams }: Props) {
                                 </td>
                                 <td>
                                     <HabilitarPedido idPedido={order.id} estado={order.controlled} />
+                                </td>
+                                <td className="px-6">
+                                    <OrderStatusSelect orderId={order.id} status={order.status ?? "RECEIVED"} />
                                 </td>
                                 <td className="text-sm text-ink-soft px-6">
                                     <Link href={`/pedidos/${order.id}`} className="font-semibold text-amber-300 hover:text-amber-200 hover:underline">
