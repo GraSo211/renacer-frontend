@@ -74,7 +74,6 @@ export default function Header() {
                             </Link>
                         );
                     })}
-                    <a href="mailto:renacervelasyaromas@gmail.com" className="text-sm text-white/70 transition-colors hover:text-white">Contacto</a>
                 </nav>
 
                 <div className="flex items-center gap-1 sm:gap-2">
