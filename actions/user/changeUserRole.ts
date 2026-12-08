@@ -19,8 +19,11 @@ export const changeUserRole = async (id: string, role: "ADMIN" | "USER") => {
             }
         });
 
+        if (!response.ok) {
+            return { ok: false, message: "El servidor rechazó el cambio de rol." };
+        }
+
         revalidatePath("/admin/usuarios");
-        console.log(response);
         return {
             ok: true,
         };

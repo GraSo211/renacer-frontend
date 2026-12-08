@@ -2,6 +2,7 @@
 import { changeUserRole } from "@/actions/user/changeUserRole";
 import React from "react";
 import { Select } from "@/components/ui/Select";
+import { useToast } from "@/components/ui/Toast";
 
 interface Props {
     users: User[];
@@ -15,6 +16,12 @@ interface User {
 }
 
 export const UsersTable = ({ users }: Props) => {
+    const toast = useToast();
+    const onRoleChange = async (user: User, role: "ADMIN" | "USER") => {
+        const res = await changeUserRole(user.id, role);
+        if (res.ok) toast("success", `Rol de ${user.username} actualizado.`);
+        else toast("error", res.message ?? "No se pudo cambiar el rol.");
+    };
     return (
         <div className="w-full overflow-x-auto rounded-card bg-night-card p-4 shadow-soft border border-cream-200">
             <table className="min-w-full">
@@ -33,7 +40,7 @@ export const UsersTable = ({ users }: Props) => {
                             <td className="text-sm text-ink-soft px-6 py-4">
                                 <Select
                                     value={user.role}
-                                    onChange={(e) => changeUserRole(user.id, e.target.value as "ADMIN" | "USER")}
+                                    onChange={(e) => onRoleChange(user, e.target.value as "ADMIN" | "USER")}
                                     aria-label={`Rol de ${user.username}`}
                                     className="w-44"
                                 >
