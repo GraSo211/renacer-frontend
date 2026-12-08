@@ -10,9 +10,8 @@ export async function Intentions() {
         <section className="w-full px-6 py-20">
             <div className="mx-auto max-w-5xl">
                 <div className="mb-12 flex flex-col items-center gap-3 text-center">
-                    <span className="text-xs font-medium uppercase tracking-[.18em] text-[#9b6b2f]">Intenciones</span>
+                    <span className="text-sm font-medium text-[#8a5d26]">Intenciones</span>
                     <h2 className="font-serif text-4xl text-[#2b211a] sm:text-5xl">¿Qué querés atraer hoy?</h2>
-                    <span className="h-px w-12 bg-[#9b6b2f]" aria-hidden="true"></span>
                     <p className="max-w-xl text-[#2b211a]/70">Cada aroma tiene un propósito. Elegí el tuyo y encendé tu intención.</p>
                 </div>
 
@@ -21,14 +20,14 @@ export async function Intentions() {
                         <li key={f.id} className="w-[calc(50%-0.5rem)] sm:w-[calc(50%-0.75rem)] md:w-[calc((100%-3rem)/3)]">
                             <Link
                                 href="/productos"
-                                className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-[#1a1512] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f]"
+                                className="group relative block aspect-[4/5] overflow-hidden rounded-card bg-[#1a1512] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] transition-shadow hover:shadow-[0_18px_40px_-18px_rgb(43_33_26/.65)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f]"
                             >
                                 <Image
                                     src={f.image}
                                     alt=""
                                     fill
                                     sizes="(max-width: 768px) 50vw, 320px"
-                                    className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                    className="object-cover"
                                 />
                                 <span
                                     aria-hidden="true"

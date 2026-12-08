@@ -4,9 +4,6 @@ import Link from "next/link";
 export default function Footer() {
     return (
         <footer className="relative mt-auto w-full border-t border-white/10 bg-[#090c0a] text-white">
-            {/* Línea decorativa superior */}
-            <div className="h-[3px] w-full bg-gradient-to-r from-transparent via-amber-400 to-transparent"></div>
-
             <div className="mx-auto flex w-full max-w-6xl flex-col items-center gap-8 px-6 py-12">
                 {/* Marca */}
                 <div className="flex flex-col items-center gap-2 text-center">
@@ -18,7 +15,7 @@ export default function Footer() {
                 <div className="flex flex-row gap-4">
                     <a
                         href={"https://instagram.com/renacer.velasyaromas"}
-                        className="grid h-12 w-12 place-content-center rounded-full border border-cream-200/20 bg-white/5 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-amber-500"
+                        className="grid h-12 w-12 place-content-center rounded-full border border-cream-200/20 bg-white/5 text-white transition-colors duration-200 hover:border-amber-400/60 hover:bg-white/10"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Seguinos en Instagram"
@@ -26,8 +23,8 @@ export default function Footer() {
                         <Image src="/images/instagram.svg" alt="" className="w-6" width={40} height={40} />
                     </a>
                     <a
-                        href={"https://wa.me/??changeinfuture"}
-                        className="grid h-12 w-12 place-content-center rounded-full border border-cream-200/20 bg-white/5 text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-amber-400 hover:bg-amber-500"
+                        href={"https://wa.me/5493512237436"}
+                        className="grid h-12 w-12 place-content-center rounded-full border border-cream-200/20 bg-white/5 text-white transition-colors duration-200 hover:border-amber-400/60 hover:bg-white/10"
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Escribinos por WhatsApp"
@@ -63,7 +60,7 @@ export default function Footer() {
                     >
                         renacervelasyaromas@gmail.com
                     </a>
-                    <p className="text-xs text-white/50">© Copyright RENACER - Velas y Aromas - 2024</p>
+                    <p className="text-xs text-white/50">© 2024 Renacer · Velas y aromas</p>
                 </div>
             </div>
         </footer>

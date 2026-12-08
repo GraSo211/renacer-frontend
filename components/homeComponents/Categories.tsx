@@ -49,7 +49,7 @@ export async function Categories() {
                         <li key={card.href}>
                             <Link
                                 href={card.href}
-                                className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-card bg-[#2b211a] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f] lg:aspect-[4/5]"
+                                className="group relative flex aspect-[4/3] flex-col justify-end overflow-hidden rounded-card bg-[#2b211a] shadow-[0_14px_34px_-18px_rgb(43_33_26/.5)] transition-shadow hover:shadow-[0_18px_40px_-18px_rgb(43_33_26/.65)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#9b6b2f] lg:aspect-[4/5]"
                             >
                                 {card.image ? (
                                     <Image
@@ -57,17 +57,17 @@ export async function Categories() {
                                         alt=""
                                         fill
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 380px"
-                                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                                        className="object-cover"
                                     />
                                 ) : (
                                     <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(circle_at_50%_35%,#9b6b2f_0%,#2b211a_70%)]" />
                                 )}
                                 <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent" />
                                 <span className="relative flex flex-col gap-1.5 p-5 sm:p-6">
-                                    <span className="text-xs font-medium uppercase tracking-[.18em] text-[#e6c77e]">{card.meta}</span>
+                                    <span className="text-sm font-medium text-[#e6c77e]">{card.meta}</span>
                                     <span className="font-serif text-2xl text-white sm:text-3xl">{card.title}</span>
                                     <span className="text-sm text-white/80">{card.description}</span>
-                                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-[#e6c77e]">
+                                    <span className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-[#e6c77e]">
                                         Ver colección
                                         <IoArrowForward aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
                                     </span>

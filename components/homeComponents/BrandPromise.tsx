@@ -26,7 +26,7 @@ export function BrandPromise() {
     return (
         <section className="w-full bg-[#f6efe4] text-[#2b211a]">
             {/* El degradé queda detrás del título; los ítems van siempre sobre crema para leerse bien */}
-            <div className="bg-[linear-gradient(180deg,#0a0908_0%,#2a1c10_30%,#7a5c3c_62%,#d9c6aa_86%,#f6efe4_100%)] px-6 pb-20 pt-28 text-center sm:pb-24 sm:pt-36">
+            <div className="bg-[linear-gradient(180deg,#0a0908_0%,#2a1c10_20%,#7a5c3c_54%,#d9c6aa_82%,#f6efe4_100%)] px-6 pb-16 pt-20 text-center sm:pb-20 sm:pt-24">
                 <h2 className="font-script text-5xl leading-tight text-[#f6efe4] [text-shadow:0_2px_18px_rgb(0_0_0/.35)] sm:text-6xl">
                     Hechas con luz e intención
                 </h2>
@@ -36,7 +36,7 @@ export function BrandPromise() {
                 {promesas.map(({ Icono, titulo, texto }) => (
                     <li key={titulo} className="flex flex-col items-center gap-3">
                         <span className="grid h-14 w-14 place-content-center rounded-full border border-[#9b6b2f]/40 bg-[#fffaf2]/70 text-[#9b6b2f]">
-                            <Icono size={24} aria-hidden="true" />
+                            <Icono size={20} aria-hidden="true" />
                         </span>
                         <h3 className="font-serif text-xl text-[#2b211a]">{titulo}</h3>
                         <p className="max-w-[260px] text-sm leading-relaxed text-[#2b211a]/75">{texto}</p>
