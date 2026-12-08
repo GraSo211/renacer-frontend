@@ -8,7 +8,7 @@ interface Props{
 
 export const Provider =({children}:Props)=>{
     return(
-        <SessionProvider>
+        <SessionProvider refetchInterval={60} refetchOnWindowFocus>
             {children}
         </SessionProvider>
     );

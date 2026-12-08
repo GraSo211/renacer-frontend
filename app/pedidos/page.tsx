@@ -90,7 +90,28 @@ export default async function page() {
                     </Link>
                 </div>
             ) : (
-                <div className="overflow-x-auto rounded-card border border-cream-200 bg-night-card">
+                <>
+                <ul className="flex flex-col gap-3 md:hidden">
+                    {orders.map((order) => (
+                        <li key={order.id} className="rounded-card border border-cream-200 bg-night-card p-4">
+                            <div className="flex items-center justify-between gap-3">
+                                <span className="font-mono text-ink">#{order.id.split("-", 1)}</span>
+                                <span className="text-sm tabular-nums text-ink-soft">{formatDate(order.created_at)}</span>
+                            </div>
+                            <p className="mt-1 truncate text-sm text-ink-soft">
+                                {order.orderAddress.nombre} {order.orderAddress.apellido}
+                            </p>
+                            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                                <OrderStatus paid={order.paid} controlled={order.controlled} />
+                                <span className="tabular-nums text-ink">{formatPrice(order.total)}</span>
+                            </div>
+                            <Link href={`/pedidos/${order.id}`} className="mt-3 inline-block text-sm text-amber-300 underline-offset-4 hover:underline">
+                                Ver pedido
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+                <div className="hidden overflow-x-auto rounded-card border border-cream-200 bg-night-card md:block">
                     <table className="min-w-full text-sm">
                         <thead className="border-b border-cream-200 text-left text-ink-soft">
                             <tr>
@@ -136,6 +157,7 @@ export default async function page() {
                         </tbody>
                     </table>
                 </div>
+                </>
             )}
         </main>
     );

@@ -60,7 +60,7 @@ export default function Footer() {
                     >
                         renacervelasyaromas@gmail.com
                     </a>
-                    <p className="text-xs text-white/50">© 2024 Renacer · Velas y aromas</p>
+                    <p className="text-xs text-white/50">© {new Date().getFullYear()} Renacer · Velas y aromas</p>
                 </div>
             </div>
         </footer>

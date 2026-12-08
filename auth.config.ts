@@ -28,6 +28,14 @@ export const authConfig: NextAuthConfig = {
                 token.exp = jwtDecode((user as CustomUser).jwt).exp;
             }
 
+            // El JWT del backend venció: devolver null hace que NextAuth borre la cookie de sesión.
+            // (token.exp lo pisa NextAuth al re-firmar la cookie, por eso se decodifica el jwt del backend.)
+            const backendJwt = (token.data as { jwt?: string } | undefined)?.jwt;
+            if (backendJwt) {
+                const exp = jwtDecode(backendJwt).exp;
+                if (exp && exp * 1000 <= Date.now()) return null;
+            }
+
             return token;
         },
         async session({ session, token }) {
