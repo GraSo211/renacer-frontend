@@ -7,7 +7,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { FaqAnswer } from "@/components/faqComponents/FaqAnswer";
 import { getFaqs } from "@/actions/faqs/getFaqs";
 import { groupBySection, plainAnswer } from "@/lib/faq";
-import { CONTACT_EMAIL, breadcrumbJsonLd } from "@/lib/seo";
+import { CONTACT_EMAIL, SHARE_IMAGES, breadcrumbJsonLd } from "@/lib/seo";
 
 const title = "Preguntas frecuentes";
 const description =
@@ -17,8 +17,8 @@ export const metadata: Metadata = {
     title,
     description,
     alternates: { canonical: "/preguntas-frecuentes" },
-    openGraph: { title, description, url: "/preguntas-frecuentes" },
-    twitter: { title, description },
+    openGraph: { title, description, url: "/preguntas-frecuentes", images: SHARE_IMAGES },
+    twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
 };
 
 const WHATSAPP_URL = `https://wa.me/5493512237436?text=${encodeURIComponent("¡Hola Renacer! Tengo una consulta.")}`;

@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { CatalogView } from "@/components/catalogComponents/CatalogView";
 import { getCategoryBySlug } from "@/data/categories";
 import { parseCatalogFilters } from "@/lib/catalogFilters";
-import { breadcrumbJsonLd, noIndex, truncate } from "@/lib/seo";
+import { SHARE_IMAGES, breadcrumbJsonLd, noIndex, truncate } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const revalidate = 3600;
@@ -22,8 +22,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         title: `${category.title} artesanales`,
         description,
         alternates: { canonical: url },
-        openGraph: { title: category.title, description, url },
-        twitter: { title: category.title, description },
+        openGraph: { title: category.title, description, url, images: SHARE_IMAGES },
+        twitter: { card: "summary_large_image", title: category.title, description, images: SHARE_IMAGES },
     };
 }
 

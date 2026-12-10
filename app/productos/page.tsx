@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { SHARE_IMAGES } from "@/lib/seo";
 import { CatalogView } from "@/components/catalogComponents/CatalogView";
 import { parseCatalogFilters } from "@/lib/catalogFilters";
 
@@ -10,8 +11,8 @@ export const metadata: Metadata = {
     title,
     description,
     alternates: { canonical: "/productos" },
-    openGraph: { title, description, url: "/productos" },
-    twitter: { title, description },
+    openGraph: { title, description, url: "/productos", images: SHARE_IMAGES },
+    twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
 };
 
 export const revalidate = 3600;

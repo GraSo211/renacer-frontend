@@ -9,7 +9,6 @@ import { Analytics } from "@vercel/analytics/react";
 import { JsonLd } from "@/components/seo/JsonLd";
 import {
     CONTACT_EMAIL,
-    DEFAULT_OG_IMAGE,
     INSTAGRAM_URL,
     KEYWORDS,
     SITE_DESCRIPTION,
@@ -54,13 +53,11 @@ export const metadata: Metadata = {
         siteName: SITE_NAME,
         title: `${SITE_NAME} | Velas artesanales de soja`,
         description: SITE_DESCRIPTION,
-        images: [{ url: DEFAULT_OG_IMAGE, alt: "Velas artesanales Renacer" }],
     },
     twitter: {
         card: "summary_large_image",
         title: `${SITE_NAME} | Velas artesanales de soja`,
         description: SITE_DESCRIPTION,
-        images: [DEFAULT_OG_IMAGE],
     },
     robots: {
         index: true,

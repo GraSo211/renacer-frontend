@@ -1,6 +1,6 @@
 # Renacer — Frontend
 
-Tienda online de **Renacer** (velas y aromas): catálogo, carrito, checkout con Mercado Pago, pedidos, reseñas, favoritos y un panel de administración. Consume la [API en Spring Boot](https://github.com/GraSo211/renacer-backend).
+Tienda online de **Renacer** (velas y aromas): catálogo, carrito, checkout con Mercado Pago (con cupones de descuento), pedidos con estado de envío, reseñas, favoritos y un panel de administración completo. Consume la [API en Spring Boot](https://github.com/GraSo211/renacer-backend).
 
 ## Stack
 
@@ -18,10 +18,11 @@ app/          # rutas (App Router)
 ├── productos/[category]   # catálogo por categoría
 ├── producto/[slug]        # detalle de producto
 ├── aromas, buscar, favoritos, preguntas-frecuentes
-├── cart, checkout/        # carrito y compra
+├── cart, checkout/        # carrito y compra (con campo de cupón)
 ├── pedidos/               # historial y detalle de pedidos
 ├── perfil, auth/          # cuenta, login, registro, recuperación
-└── admin/                 # panel: productos, aromas, pedidos, usuarios, preguntas
+└── admin/                 # panel: resumen, productos, aromas, pedidos (filtros, estado de envío,
+                           #   comprobantes, export CSV), usuarios, reseñas, cupones, preguntas
 actions/      # server actions: única puerta de acceso al backend
 components/   # componentes de UI agrupados por sección
 services/     # stores de Zustand y utilidades
@@ -32,6 +33,13 @@ types/, data/ # tipos y datos estáticos (categorías, provincias)
 Los componentes nunca llaman al backend directamente: todo pasa por las server actions de `actions/`, que hacen `fetch` a `${BACKEND_URL}/api/...` usando el JWT de la sesión.
 
 `middleware.ts` + `auth.config.ts` protegen las rutas de `/admin`.
+
+## SEO y vista previa al compartir
+
+- Metadata global (título, descripción, keywords, Open Graph, Twitter, robots, íconos) en `app/layout.tsx`; los datos compartidos (nombre, descripción, URL del sitio, JSON-LD) en `lib/seo.ts`. Cada página define su `title`, `description` y `canonical`.
+- La imagen que se ve al copiar el link (WhatsApp, Facebook, X, etc.) es `app/opengraph-image.jpg` (y su copia `app/twitter-image.jpg`), de 1200×630. Next la publica y la agrega a los meta tags solo. Las páginas que definen su propio `openGraph`/`twitter` reutilizan `SHARE_IMAGES` de `lib/seo.ts`; las de producto usan sus propias fotos.
+- `app/sitemap.ts`, `app/robots.ts` y `app/manifest.ts` generan sitemap, robots y manifest.
+- Las redes cachean la vista previa: tras cambiar la imagen, refrescarla con el depurador de Facebook (Sharing Debugger).
 
 ## Variables de entorno
 

@@ -15,8 +15,8 @@ export const SITE_NAME = "Renacer Velas y Aromas";
 export const SITE_DESCRIPTION =
     "Velas artesanales de cera de soja hechas a mano en Argentina. Velas aromáticas en envase y de molde con fragancias únicas para tu hogar. Comprá online.";
 
-export const DEFAULT_OG_IMAGE =
-    "https://res.cloudinary.com/dwseaaok1/image/upload/v1742997262/renacer/cip6urthyxzw9owfwom0.png";
+/** Imagen social por defecto (1200x630, app/opengraph-image.jpg). Las páginas que definen su propio openGraph/twitter deben repetirla. */
+export const SHARE_IMAGES = [{ url: "/opengraph-image.jpg", width: 1200, height: 630, alt: "Vela artesanal de soja Renacer sobre un tronco con piñas" }];
 
 export const INSTAGRAM_URL = "https://instagram.com/renacer.velasyaromas";
 export const CONTACT_EMAIL = "renacervelasyaromas@gmail.com";

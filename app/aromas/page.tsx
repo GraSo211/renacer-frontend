@@ -7,6 +7,7 @@ interface Aroma {
 
 //chsn
 import type { Metadata } from "next";
+import { SHARE_IMAGES } from "@/lib/seo";
 
 import { getFragrances } from "../../actions/fragrances/getFragrances";
 
@@ -18,8 +19,8 @@ export const metadata: Metadata = {
     title,
     description,
     alternates: { canonical: "/aromas" },
-    openGraph: { title, description, url: "/aromas" },
-    twitter: { title, description },
+    openGraph: { title, description, url: "/aromas", images: SHARE_IMAGES },
+    twitter: { card: "summary_large_image", title, description, images: SHARE_IMAGES },
 };
 
 interface Res {
