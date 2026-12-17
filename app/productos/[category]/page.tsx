@@ -7,6 +7,9 @@ import { SHARE_IMAGES, breadcrumbJsonLd, noIndex, truncate } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const revalidate = 3600;
+// El backend en Koyeb (plan gratis) se duerme tras 1 h sin tráfico y tarda en despertar:
+// darle a la página hasta 60 s (máximo de Vercel Hobby) en vez de cortar a los 10 s.
+export const maxDuration = 60;
 
 interface Props {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>;

@@ -16,6 +16,9 @@ export const metadata: Metadata = {
 
 // Las ofertas vencen por fecha: refrescar seguido para no mostrar una vencida por mucho tiempo.
 export const revalidate = 600;
+// El backend en Koyeb (plan gratis) se duerme tras 1 h sin tráfico y tarda en despertar:
+// darle a la página hasta 60 s (máximo de Vercel Hobby) en vez de cortar a los 10 s.
+export const maxDuration = 60;
 
 /**
  * Portada "de la noche a la luz": el hero oscuro y, al bajar, las secciones

@@ -1,0 +1,27 @@
+# Mantiene despierto el backend de Koyeb (plan gratis): se duerme tras 1 h sin tráfico
+# y el primer pedido después tarda más que el límite de las páginas en Vercel.
+# Requiere el secreto BACKEND_URL en Settings > Secrets and variables > Actions.
+name: Mantener despierto el backend
+
+on:
+  schedule:
+    - cron: "*/30 * * * *" # cada 30 minutos (GitHub puede demorarlo unos minutos)
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Pedir las preguntas frecuentes al backend
+        env:
+          BACKEND_URL: ${{ secrets.BACKEND_URL }}
+        run: |
+          if [ -z "$BACKEND_URL" ]; then
+            echo "Falta el secreto BACKEND_URL" >&2
+            exit 1
+          fi
+          curl --silent --show-error --fail --max-time 90 \
+            --retry 2 --retry-delay 10 \
+            --output /dev/null --write-out "HTTP %{http_code} en %{time_total}s\n" \
+            "$BACKEND_URL/api/faqs/"
