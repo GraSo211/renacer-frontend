@@ -1,4 +1,7 @@
 export const revalidate = 10;
+// El backend en Koyeb (plan gratis) se duerme tras 1 h sin tráfico y tarda en despertar:
+// darle a la página hasta 60 s (máximo de Vercel Hobby) en vez de cortar a los 10 s.
+export const maxDuration = 60;
 
 import Link from "next/link";
 import type { Product } from "@/types/product";

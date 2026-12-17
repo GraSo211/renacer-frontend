@@ -5,6 +5,9 @@ import { absoluteUrl, toHttps } from "@/lib/seo";
 import type { Product, ProductPage } from "@/types/product";
 
 export const revalidate = 3600;
+// El backend en Koyeb (plan gratis) se duerme tras 1 h sin tráfico y tarda en despertar:
+// darle a la página hasta 60 s (máximo de Vercel Hobby) en vez de cortar a los 10 s.
+export const maxDuration = 60;
 
 const PAGE_SIZE = 100;
 const MAX_PAGES = 50;
